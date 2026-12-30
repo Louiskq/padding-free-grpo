@@ -29,3 +29,11 @@ noise. If it stays near 1.05, it is bias, and that needs fixing before anything 
 
 Speeds are samples per second. Every check passed at both points. `6144x1` fell just below the predicted range, and well
 inside the noise margin. Only the first launch in the container was clearly slow (4.006, a discarded warm-up).
+
+### What Gate 0 taught me
+
+**Added:** 2026-12-30. In Louis's words, lightly spell-checked:
+
+> We compared identical code to get an idea of how much drift and warm-up there is, so that we could recognise when
+> speedups were real or just noise. The benchmark decides whether it's real or not if the speedup is larger than the
+> margin of error for noise.
