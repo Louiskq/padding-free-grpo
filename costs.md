@@ -1,0 +1,10 @@
+# Modal costs
+
+Budget: $25 in total. Stop and report at $20.
+
+Rates from `modal billing rates` on 2026-12-30: H200 $4.99/h, CPU $0.0473 per core-hour, memory $0.008 per GiB-hour.
+A GPU job asks for 8 cores and 64 GiB, so it costs $5.88/h. A CPU job asks for 4 cores and 16 GiB, $0.32/h.
+"Estimate" is container seconds times the rate. "Billed" comes from `modal billing report`, once Modal shows it.
+
+| Date | Job | Container seconds | Estimate | Billed | Running total |
+|---|---|---|---|---|---|
