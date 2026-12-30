@@ -7,3 +7,5 @@ __pycache__/
 results/**/data/
 results/**/datasets-cache/
 results/**/output/
+# File listing of the image, about 87,000 entries. Kept on the Modal Volume.
+results/**/interpreter.json
