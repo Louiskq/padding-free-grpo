@@ -17,3 +17,15 @@ Each entry is written before its measurement. What happened is added below it af
 noise. If it stays near 1.05, it is bias, and that needs fixing before anything else is measured.
 
 **What happened:** see the result entry below, added after the run.
+
+### Result of claim 1
+
+**Added:** 2026-12-30, after the run. **Source:** `results/g0-base-vs-base/compare/result.json`.
+
+| Point | Base median | Head median | Raw ratio | Noise margin | Reported speedup | Prediction |
+|---|---|---|---|---|---|---|
+| `6144x1` | 4.467 | 4.368 | 0.978 | 8.3% | 1.000 | missed |
+| `6144x8` | 11.384 | 11.421 | 1.003 | 1.1% | 1.000 | held |
+
+Speeds are samples per second. Every check passed at both points. `6144x1` fell just below the predicted range, and well
+inside the noise margin. Only the first launch in the container was clearly slow (4.006, a discarded warm-up).
