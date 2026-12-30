@@ -1,0 +1,11 @@
+.env*
+*.pem
+.modal.toml
+__pycache__/
+.DS_Store
+# Rebuilt from pinned revisions by `compare.py data`; too large to keep.
+results/**/data/
+results/**/datasets-cache/
+results/**/output/
+# File listing of the image, about 87,000 entries. Kept on the Modal Volume.
+results/**/interpreter.json
