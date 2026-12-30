@@ -5,5 +5,5 @@ __pycache__/
 .DS_Store
 # Rebuilt from pinned revisions by `compare.py data`; too large to keep.
 results/**/data/
-results/**/datasets/
+results/**/datasets-cache/
 results/**/output/

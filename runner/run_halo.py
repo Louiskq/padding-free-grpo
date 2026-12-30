@@ -109,7 +109,8 @@ def _save(name: str) -> None:
         paths = [Path(directory) / entry for entry in entries]
         drop = [p.name for p in paths if p.is_file() and p.stat().st_size > MAX_SAVED_BYTES]
         skipped.extend(f"{directory}/{entry}" for entry in drop)
-        return {*drop, "datasets_cache", "__pycache__"}
+        # Each launch's model output and dataset cache: many GB, and rebuilt by any rerun.
+        return {*drop, *({"output", "datasets-cache", "__pycache__"} & set(entries))}
 
     shutil.copytree(OUT, f"{VOL}/results/{name}", dirs_exist_ok=True, ignore=ignore)
     volume.commit()
