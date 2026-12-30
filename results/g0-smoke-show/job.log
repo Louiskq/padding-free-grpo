@@ -1,0 +1,51 @@
+steps: 100
+max_batch_probe: 6
+checks:
+- batch_digests
+- step1_loss
+- loss_mean
+id: qwen3-4b-offline-grpo-1gpu
+category: step-time
+method: grpo-offline
+script: scripts/training/grpo/offline.py
+recipe: examples/grpo/offline/ministral3/offline-grpo-ministral3-8b-gsm8k.yaml
+config: scripts/benchmarks/reference/configs/qwen3-4b-offline-grpo-1gpu.yaml
+launcher: python
+nproc: 1
+dp: 1
+unit: samples
+env:
+  PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+model:
+  id: Qwen/Qwen3-4B-Instruct-2507
+  revision: cdbee75f17c01a7cc42f958dc650907174af0554
+dataset:
+  id: openbmb/UltraFeedback
+  config: null
+  split: train
+  revision: 40b436560ca83a8dba36114c22ab3c66e43f6d5e
+  file: ultrachat.jsonl
+  groups: 2048
+  sha256: 41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5
+points:
+- seq: 6144
+  batch: 1
+- seq: 6144
+  batch: 8
+status: ready
+fits: 'One launch at 6,144 max tokens and batch 8 on one B300, Halo 1.3.0: 26.9 samples/s, 31.4 GiB peak allocated, 71 s.
+  Batch 1 ran there too; its peak memory was not recorded.'
+notes: 'The small offline GRPO row. No Qwen3 dense offline recipe ships: the config takes the offline GRPO keys of the Ministral
+  3 recipe, the dense one without EP. The data is the rollout set of nemotron-3.5-lightning-offline-grpo-ep8; with this tokenizer
+  the completion texts run 328 tokens at the median and 1,083 at most, and 125 prompt texts pass the 512-token prompt cap.
+  Batch 8 is 8 completion rows per step in the order of the group sampler''s shuffle at data_seed 42. The rate is trained
+  completions per second per GPU.'
+
+A full run at 3 repeats is 12 measured launches and 4 discarded warm-up launches, each a model load and 100 steps.
+[compare] scratch root /root/scratch/reference (from REF_ROOT)
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12/30/2026 02:33:59 - WARNING - huggingface_hub.utils._http - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[data] qwen3-4b-offline-grpo-1gpu seq 6144: 1 data-parallel ranks, sha256 41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5
+[compare] qwen3-4b-offline-grpo-1gpu 6144: sha256 41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5

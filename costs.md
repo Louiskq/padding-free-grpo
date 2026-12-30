@@ -8,3 +8,4 @@ A GPU job asks for 8 cores and 64 GiB, so it costs $5.88/h. A CPU job asks for 4
 
 | Date | Job | Container seconds | Estimate | Billed | Running total |
 |---|---|---|---|---|---|
+| 2026-12-30 | g0-smoke-show (CPU) | 83 | $0.007 | $0.006 | $0.01 |
