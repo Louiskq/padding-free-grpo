@@ -6,6 +6,7 @@
 The image supplies Python, CUDA and the packages. Halo itself comes from a git bundle of my local clone, never from
 the image's /workspace: the job stops before the command if `import halo` resolves anywhere else. Commands write
 their results to $OUT, which is saved to the Volume (even when the command fails) and downloaded to results/<name>/.
+--script sends one file of mine along, which the command finds at $OUT/script.py.
 """
 
 import json
@@ -117,7 +118,7 @@ def _save(name: str) -> None:
     print(f"[runner] saved to the Volume: results/{name}" + (f", skipped {skipped}" if skipped else ""), flush=True)
 
 
-def _job(name: str, commit: str, bundle: str, command: str, gpu: str, timeout_s: int) -> dict:
+def _job(name: str, commit: str, bundle: str, command: str, gpu: str, timeout_s: int, script: str | None) -> dict:
     started = time.time()
     target = Path(VOL, "results", name)
     if target.exists():
@@ -135,6 +136,9 @@ def _job(name: str, commit: str, bundle: str, command: str, gpu: str, timeout_s:
             meta["nvidia_smi"] = _sh(["nvidia-smi", query, "--format=csv,noheader"])
             print(f"[runner] gpu      {meta['nvidia_smi']}")
         _checkout(commit, bundle)
+        if script is not None:
+            # Kept beside the results, and outside the checkout, which has to stay exactly the commit.
+            Path(OUT, "script.py").write_text(script)
         print(f"[runner] command  {command}", flush=True)
         meta["exit_code"] = _run(command, Path(OUT, "job.log"), timeout_s)
     except Exception as error:
@@ -194,7 +198,7 @@ def _download(name: str, destination: Path) -> None:
 
 
 @app.local_entrypoint()
-def main(name: str, commit: str, cmd: str, gpu: str = "none", repo: str = "../halo"):
+def main(name: str, commit: str, cmd: str, gpu: str = "none", repo: str = "../halo", script: str = ""):
     here = Path(__file__).resolve().parents[1]
     source = (here / repo).resolve()
     if gpu not in ("none", "h200"):
@@ -202,12 +206,13 @@ def main(name: str, commit: str, cmd: str, gpu: str = "none", repo: str = "../ha
     destination = here / "results" / name
     if destination.exists():
         raise SystemExit(f"{destination} exists: every job gets its own --name")
+    text = Path(script).read_text() if script else None
     commit = _sh(["git", "rev-parse", "--verify", f"{commit}^{{commit}}"], cwd=source)
     bundle = _upload_bundle(source, commit)
     function = cpu_job if gpu == "none" else gpu_job
     try:
         meta = function.remote(
-            name=name, commit=commit, bundle=bundle, command=cmd, gpu=gpu, timeout_s=TIMEOUT_MIN * 60
+            name=name, commit=commit, bundle=bundle, command=cmd, gpu=gpu, timeout_s=TIMEOUT_MIN * 60, script=text
         )
     finally:
         _download(name, destination)

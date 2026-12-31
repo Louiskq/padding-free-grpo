@@ -1,0 +1,20 @@
+{
+ "1": {
+  "batches_matching_the_benchmark": 100,
+  "real_tokens": 48978,
+  "padding_tokens": 0,
+  "all_cells": 48978,
+  "padding_share_overall": 0.0,
+  "padding_share_lowest": 0.0,
+  "padding_share_highest": 0.0
+ },
+ "8": {
+  "batches_matching_the_benchmark": 100,
+  "real_tokens": 386346,
+  "padding_tokens": 496558,
+  "all_cells": 882904,
+  "padding_share_overall": 0.5624144867392151,
+  "padding_share_lowest": 0.3264877102199224,
+  "padding_share_highest": 0.6994611365120835
+ }
+}
