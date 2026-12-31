@@ -37,3 +37,18 @@ inside the noise margin. Only the first launch in the container was clearly slow
 > We compared identical code to get an idea of how much drift and warm-up there is, so that we could recognise when
 > speedups were real or just noise. The benchmark decides whether it's real or not if the speedup is larger than the
 > margin of error for noise.
+
+### What Gate 1 taught me
+
+**Added:** 2026-12-31. In Louis's words, lightly spell-checked:
+
+> I have a question and some scored answers. The scores of the answers get ranked and then pushed to between 0 and 1 so
+> that the top answers are positive and the bottom answers are negative. These are called the advantages. We then want
+> to get the log probs for each token in each answer and multiply them with the advantages. To do this we assemble the
+> batches with padding the same way the loss expects. Before the log probs are calculated though we throw out the
+> padding and take the tokens in rows. This provides a speedup compared to with padding. After multiplying each
+> advantage with each log prob we average over each answer to get the loss.
+
+Corrected afterwards: advantages end up spread around zero, not between 0 and 1; the loss uses minus the probability
+times the advantage, averaged over all real tokens in the batch; removing the padding is our planned fix, not today's
+code; then backpropagation finds the gradients and the optimizer uses them to change the weights.
