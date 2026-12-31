@@ -52,3 +52,18 @@ inside the noise margin. Only the first launch in the container was clearly slow
 Corrected afterwards: advantages end up spread around zero, not between 0 and 1; the loss uses minus the probability
 times the advantage, averaged over all real tokens in the batch; removing the padding is our planned fix, not today's
 code; then backpropagation finds the gradients and the optimizer uses them to change the weights.
+
+## 2. B to C: the padding effect (Gate 2)
+
+**Written:** 2026-12-31, before versions B and C exist. **By:** Louis.
+**Setup:** `qwen3-4b-offline-grpo-1gpu`. B is padded, C has the padding removed. Both use FlashAttention 3 and the
+chunked fp32 scoring.
+
+| Point | Predicted speedup |
+|---|---|
+| `6144x8` | about 1.3x |
+| `6144x1` | barely anything, so about 1.0x |
+
+**Known when predicting:** 56.2% of the cells at `6144x8` are padding and none at `6144x1` (`gate2/summary.json`). The
+optimizer and CPU work do not shrink, and B already skips padding inside attention. 1.3x would mean that about 41% of
+B's step can shrink.
