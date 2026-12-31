@@ -37,7 +37,7 @@ def main() -> None:
 
     out, template = Path(os.environ["OUT"]), Path(f"scripts/benchmarks/reference/configs/{ROW}.yaml").read_text()
     data = Path(os.environ["REF_ROOT"], "data", ROW, f"s{SEQ}", "canonical.jsonl")
-    for variant in ("light", "stack"):
+    for variant in os.environ.get("VARIANTS", "light stack").split():
         run = out / variant
         run.mkdir()
         values = {"REF_SEQ": SEQ, "REF_BATCH": BATCH, "REF_STEPS": 10, "REF_DATA": data, "REF_OUTPUT_DIR": run / "output"}

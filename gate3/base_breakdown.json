@@ -1,0 +1,40 @@
+{
+ "gpu_ms_all_steps": 2222.944372000003,
+ "gpu_busy_share": 0.9490293106119493,
+ "by_part": {
+  "attention": 0.5845,
+  "mlp": 0.3248,
+  "optimizer": 0.0253,
+  "other model work": 0.0236,
+  "output layer": 0.0221,
+  "gradient clipping": 0.0116,
+  "log-probabilities and loss": 0.0079,
+  "other": 0.0002
+ },
+ "by_phase": {
+  "backward": 0.534,
+  "forward": 0.2345,
+  "recomputation": 0.1945,
+  "optimizer": 0.0253,
+  "gradient clipping": 0.0116
+ },
+ "by_part_and_phase_ms": {
+  "attention | backward": 722.63,
+  "mlp | backward": 386.49,
+  "attention | forward": 289.19,
+  "attention | recomputation": 287.58,
+  "mlp | forward": 197.44,
+  "mlp | recomputation": 138.05,
+  "optimizer | optimizer": 56.24,
+  "output layer | backward": 32.0,
+  "other model work | backward": 31.45,
+  "gradient clipping | gradient clipping": 25.83,
+  "output layer | forward": 17.17,
+  "log-probabilities and loss | backward": 14.57,
+  "other model work | forward": 14.25,
+  "other model work | recomputation": 6.78,
+  "log-probabilities and loss | forward": 2.94,
+  "other | forward": 0.35,
+  "other | backward": 0.01
+ }
+}

@@ -1,6 +1,6 @@
 """Run one shell command on Modal from an exact commit of my own Halo checkout.
 
-    modal run runner/run_halo.py --name smoke --gpu none --commit <sha> \
+    caffeinate -i modal run --detach runner/run_halo.py --name smoke --gpu none --commit <sha> \
         --cmd 'python scripts/benchmarks/reference/compare.py show qwen3-4b-offline-grpo-1gpu'
 
 The image supplies Python, CUDA and the packages. Halo itself comes from a git bundle of my local clone, never from

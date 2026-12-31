@@ -94,3 +94,18 @@ part of the model each piece of GPU work belongs to.
 | Takes the least | The optimizer |
 | Shrinks without padding | The forward pass and backpropagation |
 | Does not shrink | The optimizer |
+
+### Result of claim 3
+
+"light" took 0.906, 0.596 and 0.841 s: 2%, 9% and 3% longer than Gate 0, inside the 15%. "stack" took 6%, 17% and 6%
+longer. The claim held. The first job was cut off when the laptop slept, so "stack" ran as a second job
+(`results/g3-profile-base`, `results/g3-profile-base-stack`).
+
+### Result of claim 4
+
+From `gate3/base_breakdown.json`, as shares of GPU working time. The GPU was working 94.9% of the time.
+
+- **Most time: backpropagation. Right.** It is 53%, or 73% with the recomputation that runs during it.
+- **Least time: the optimizer. Nearly.** It is only 2.5%, but the output layer (2.2%), gradient clipping (1.2%) and the
+  log-probabilities and loss (0.8%) are smaller.
+- **What shrinks:** not tested by this profile. Gate 5 measures it.

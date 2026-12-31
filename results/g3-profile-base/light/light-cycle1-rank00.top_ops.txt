@@ -1,0 +1,31 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    Command Buffer Full        19.82%     710.548ms        19.82%     710.548ms     478.484us        3.062s       137.73%        3.062s       2.062ms          1485  
+                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us        2.340s       105.28%        2.340s     780.078ms             3  
+                                               aten::mm         8.59%     308.057ms        16.23%     582.003ms     191.890us     973.186ms        43.78%     973.545ms     320.984us          3033  
+                    aten::_efficient_attention_backward         0.10%       3.461ms         0.32%      11.542ms     106.868us     525.081ms        23.62%     530.531ms       4.912ms           108  
+fmha_cutlassB_bf16_aligned_128x128_k128_sm80(PyTorch...         0.00%       0.000us         0.00%       0.000us       0.000us     525.081ms        23.62%     525.081ms       4.862ms           108  
+                     aten::_efficient_attention_forward         0.11%       3.973ms         0.30%      10.908ms      50.502us     359.166ms        16.16%     359.166ms       1.663ms           216  
+fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMem...         0.00%       0.000us         0.00%       0.000us       0.000us     359.166ms        16.16%     359.166ms       1.663ms           216  
+         nvjet_sm90_tst_256x160_64x4_1x2_h_bz_coopA_TNT         0.00%       0.000us         0.00%       0.000us       0.000us     270.304ms        12.16%     270.304ms     395.181us           684  
+         nvjet_sm90_tst_128x256_64x4_2x1_v_bz_coopA_NTN         0.00%       0.000us         0.00%       0.000us       0.000us     179.335ms         8.07%     179.335ms     553.502us           324  
+         nvjet_sm90_tst_256x160_64x4_1x2_h_bz_coopA_NNT         0.00%       0.000us         0.00%       0.000us       0.000us     121.525ms         5.47%     121.525ms     373.923us           325  
+                          Optimizer.step#AdamWBF16.step         0.00%       0.000us         0.00%       0.000us       0.000us     111.384ms         5.01%     111.384ms      37.128ms             3  
+                                            aten::copy_         0.75%      26.995ms         6.88%     246.837ms      39.672us      74.342ms         3.34%      74.544ms      11.981us          6222  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      68.772ms         3.09%      68.772ms      78.686us           874  
+         nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_NTT         0.00%       0.000us         0.00%       0.000us       0.000us      66.713ms         3.00%      66.713ms     304.627us           219  
+         nvjet_sm90_tst_192x192_64x4_1x2_h_bz_coopB_TNN         0.00%       0.000us         0.00%       0.000us       0.000us      65.986ms         2.97%      65.986ms     458.233us           144  
+         nvjet_sm90_tst_128x288_64x4_2x1_v_bz_coopA_NNT         0.00%       0.000us         0.00%       0.000us       0.000us      58.830ms         2.65%      58.830ms     326.836us           180  
+                                   _adam_bf16_sr_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      53.893ms         2.42%      53.893ms      45.136us          1194  
+                           LigerRMSNormFunctionBackward         2.01%      72.226ms         3.54%     126.842ms     291.590us      50.528ms         2.27%      53.552ms     123.108us           435  
+         nvjet_sm90_tst_256x144_64x4_1x2_h_bz_coopA_NNT         0.00%       0.000us         0.00%       0.000us       0.000us      47.084ms         2.12%      47.084ms     260.135us           181  
+         nvjet_sm90_tst_128x288_64x4_2x1_v_bz_coopA_TNT         0.00%       0.000us         0.00%       0.000us       0.000us      42.894ms         1.93%      42.894ms     397.166us           108  
+                        _block_rms_norm_backward_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      31.032ms         1.40%      31.032ms     143.667us           216  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us      30.303ms         1.36%      30.303ms      34.952us           867  
+         nvjet_sm90_tst_256x144_64x4_1x2_h_bz_coopA_TNT         0.00%       0.000us         0.00%       0.000us       0.000us      29.037ms         1.31%      29.037ms     268.862us           108  
+                                   LigerSiLUMulFunction         0.74%      26.455ms         0.94%      33.721ms     156.116us      27.495ms         1.24%      27.495ms     127.290us           216  
+                                 _swiglu_forward_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      27.495ms         1.24%      27.495ms     127.290us           216  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 3.586s
+Self CUDA time total: 2.223s
