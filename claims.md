@@ -67,3 +67,9 @@ chunked fp32 scoring.
 **Known when predicting:** 56.2% of the cells at `6144x8` are padding and none at `6144x1` (`gate2/summary.json`). The
 optimizer and CPU work do not shrink, and B already skips padding inside attention. 1.3x would mean that about 41% of
 B's step can shrink.
+
+### Note on claim 2: the reasoning
+
+**Added:** 2026-12-31, after the numbers above. Louis chose the numbers and asked to use the reasoning already discussed,
+so this part is not in his own words: over half the cells are padding, but the optimizer and CPU work stay the same and
+B already skips padding inside attention, so well under the full 56% can turn into saved time.
