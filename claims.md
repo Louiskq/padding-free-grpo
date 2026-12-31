@@ -109,3 +109,9 @@ From `gate3/base_breakdown.json`, as shares of GPU working time. The GPU was wor
 - **Least time: the optimizer. Nearly.** It is only 2.5%, but the output layer (2.2%), gradient clipping (1.2%) and the
   log-probabilities and loss (0.8%) are smaller.
 - **What shrinks:** not tested by this profile. Gate 5 measures it.
+
+### What Gate 3 taught me
+
+Backprop takes the most time, and the optimizer takes very little. The forward pass and backprop should shrink when the
+padding is removed, but the optimizer is fixed, so it does not. Each layer's forward pass runs twice: turning that off
+would make a step faster but use more memory. A gap in the GPU's row means the GPU is waiting for the CPU.
