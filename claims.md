@@ -115,3 +115,6 @@ From `gate3/base_breakdown.json`, as shares of GPU working time. The GPU was wor
 Backprop takes the most time, and the optimizer takes very little. The forward pass and backprop should shrink when the
 padding is removed, but the optimizer is fixed, so it does not. Each layer's forward pass runs twice: turning that off
 would make a step faster but use more memory. A gap in the GPU's row means the GPU is waiting for the CPU.
+
+From B to C the MLP gets faster, because it goes from every cell to only the real ones. Attention's comparing work does
+not, because B already skips the padding there: it is the same 44 cells out of 100 in both.
