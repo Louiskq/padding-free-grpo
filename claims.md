@@ -82,3 +82,15 @@ B already skips padding inside attention, so well under the full 56% can turn in
 
 **Expected:** "light" within 15% of those times, so its times can be trusted. "stack" slower, and used only to tell which
 part of the model each piece of GPU work belongs to.
+
+## 4. Where the time goes in version A (Gate 3)
+
+**Written:** 2026-12-31, before seeing any profile. **By:** Louis.
+**Setup:** version A at `6144x8`, steps 7 to 9.
+
+| Question | Prediction |
+|---|---|
+| Takes the most GPU time | Backpropagation |
+| Takes the least | The optimizer |
+| Shrinks without padding | The forward pass and backpropagation |
+| Does not shrink | The optimizer |
