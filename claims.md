@@ -73,3 +73,12 @@ B's step can shrink.
 **Added:** 2026-12-31, after the numbers above. Louis chose the numbers and asked to use the reasoning already discussed,
 so this part is not in his own words: over half the cells are padding, but the optimizer and CPU work stay the same and
 B already skips padding inside attention, so well under the full 56% can turn into saved time.
+
+## 3. The profiler does not distort the step much (Gate 3)
+
+**Written:** 2026-12-31, before the profile.
+**Setup:** version A at `6144x8`, steps 7 to 9, recorded twice: "light" (CPU operations and GPU kernels) and "stack"
+(also every Python call). Gate 0's first base launch took 0.891, 0.545 and 0.820 s on the same three steps, unprofiled.
+
+**Expected:** "light" within 15% of those times, so its times can be trusted. "stack" slower, and used only to tell which
+part of the model each piece of GPU work belongs to.
