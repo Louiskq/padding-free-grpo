@@ -6,14 +6,28 @@ a faster attention kernel and a more precise way of scoring, which packing needs
 
 ## In plain English
 
-<!-- Louis writes this section. -->
-_To be written._
+When you use RL to train a language model, you feed it several answers at once. The GPU wants them in a neat rectangle for
+batching, but answers have different lengths. The answers that are shorter are filled out with blank tokens called padding
+to fill the rectangle. The blanks don't affect what the model learns, but the GPU still does the maths on them. On average,
+56% of a batch of 8 was blank in my benchmark.
+
+To get rid of the blanks, I joined the answers end to end in one long row. The risk is that one answer could read another
+as they're side by side. In order to stop that from happening, each answer's positions start again from 0, and the
+attention code uses this to keep them apart. This was tested out by changing one answer and checking that the others'
+scores didn't move at all.
+
+Training at batch size 8 was 1.92x as fast after the changes. Removing the padding gave 1.38x of that. The remaining gain
+came from the switch to faster attention and more precise scoring. With a batch size of 1, however, so one answer at a
+time, there are no blanks to remove, and my first version was 20% slower. Those runs now use the original code.
+
+What surprised me was that the GPU had 3.3x less work but training wasn't 3.3x faster. The GPU had started waiting for the
+CPU.
 
 ## What was slow
 
 In offline GRPO a model learns from answers that were written and scored in advance. Answers have different lengths, so
-each batch is filled out with padding to make a rectangle. In this benchmark **56% of every batch of 8 was padding**, and
-the model did its full work on it.
+each batch is filled out with padding to make a rectangle. In this benchmark **56% of the average batch of 8 was padding**
+(33% to 70% from batch to batch), and the model did nearly all of its work on it too.
 
 ![Share of each batch that is padding](gate2/padding_waste.png)
 
