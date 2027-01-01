@@ -1,0 +1,115 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  6%]
+................sss..s..ss..ssss.s.sssss.sss.sss.sssss..sssss.ssssss.sss [ 12%]
+sss.sss..................................s....s.sssss.sssssss.ss........ [ 18%]
+sss.........................uuuuuuuuuuuuuu...uuuuuu..ss................. [ 22%]
+......ssssssss.........................................uuuuuuuuuuuuuuuuu [ 27%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuu [ 27%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu..............ssss............ [ 30%]
+................s....................................................... [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+...........s............................................................ [ 54%]
+........................................................................ [ 60%]
+............................................................s.s......... [ 67%]
+ss...................................................................... [ 73%]
+........................................................................ [ 79%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+..uuuuuuuuuuuuu......................................................... [ 96%]
+......................................                                   [100%]
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 56 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+tests/cpu/trainers/test_embedding_lora_resume.py:23
+tests/cpu/trainers/test_embedding_lora_resume.py:23
+tests/cpu/trainers/test_embedding_lora_resume.py:23
+tests/cpu/trainers/test_embedding_lora_resume.py:23
+  /root/halo-src/tests/cpu/trainers/test_embedding_lora_resume.py:23: DeprecationWarning: Importing from 'sentence_transformers.models' is deprecated and will be removed in a future version. Please use 'sentence_transformers.sentence_transformer.modules' instead.
+    from sentence_transformers.models import Dense
+
+tests/cpu/config/test_dropped_knob_refusals.py: 76 warnings
+tests/cpu/trainers/test_qwen4_exp_trainer_saves.py: 2 warnings
+tests/cpu/grpo/test_on_policy_kl_reference.py: 13 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/config/test_dropped_knob_refusals.py: 5 warnings
+tests/cpu/conventions/test_tiny_family_roster.py: 6 warnings
+tests/cpu/grpo/test_weight_sync_engine_loaded_buffers.py: 12 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+tests/cpu/data/test_pack_dataset_coordinated.py: 40 warnings
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=49) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/cpu/grpo/test_adapter_sync.py::test_a_model_the_engine_cannot_serve_as_an_adapter_is_refused_with_its_reason[alora]
+  /usr/local/lib/python3.12/dist-packages/peft/tuners/lora/config.py:1196: UserWarning: aLoRA is currently only supported for CAUSAL_LM task.
+    warnings.warn("aLoRA is currently only supported for CAUSAL_LM task.")
+
+tests/cpu/grpo/test_weight_sync_tied_embeddings.py: 12 warnings
+  /usr/local/lib/python3.12/dist-packages/peft/tuners/tuners_utils.py:1541: UserWarning: Model has `tie_word_embeddings=True` and a tied layer is part of the adapter, but `ensure_weight_tying` is not set to True. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. Check the discussion here: https://github.com/huggingface/peft/issues/2777
+    warnings.warn(msg)
+
+tests/cpu/trainers/test_embedding_lora_resume.py::test_a_trainable_parameter_outside_the_backbone_is_refused_under_fsdp2
+tests/cpu/trainers/test_embedding_lora_resume.py::test_a_frozen_head_passes_unless_fsdp2_shards_it
+tests/cpu/trainers/test_embedding_lora_resume.py::test_a_single_process_resume_restores_the_whole_pipeline
+tests/cpu/trainers/test_embedding_lora_resume.py::test_a_single_process_resume_restores_the_whole_pipeline
+tests/cpu/trainers/test_embedding_lora_resume.py::test_the_script_injects_lora_into_the_backbone_only
+tests/cpu/trainers/test_embedding_lora_resume.py::test_lora_outside_the_backbone_is_refused_at_construction
+  /root/halo-src/tests/cpu/trainers/test_embedding_lora_resume.py:677: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+    dim = model.get_sentence_embedding_dimension()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.5-2B is not in the local HF cache
+SKIPPED [9] tests/common/tokenizers.py:47: chat template of Qwen/Qwen3.5-2B is not in the local HF cache
+SKIPPED [9] tests/common/tokenizers.py:47: chat template of Qwen/Qwen3.5-9B is not in the local HF cache
+SKIPPED [9] tests/common/tokenizers.py:47: chat template of Qwen/Qwen3.5-35B-A3B is not in the local HF cache
+SKIPPED [9] tests/common/tokenizers.py:47: chat template of Qwen/Qwen3.5-122B-A10B is not in the local HF cache
+SKIPPED [9] tests/common/tokenizers.py:47: chat template of Qwen/Qwen3.5-397B-A17B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer google/gemma-4-26B-A4B-it is not in the local HF cache
+SKIPPED [15] tests/common/tokenizers.py:47: chat template of google/gemma-4-26B-A4B-it is not in the local HF cache
+SKIPPED [2] tests/cpu/config/test_lfm2_effort_template.py:78: chat template of LiquidAI/LFM2-24B-A2B is not in the local HF cache
+SKIPPED [1] tests/cpu/config/test_lfm2_effort_template.py:89: chat template of LiquidAI/LFM2-24B-A2B is not in the local HF cache
+SKIPPED [3] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [4] tests/cpu/data/test_full_sequence_bake.py:78: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/data/test_full_sequence_bake.py:86: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/data/test_full_sequence_bake.py:96: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [4] tests/cpu/data/test_preference_generation_message_keys.py:52: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [3] tests/common/tokenizers.py:47: tokenizer unsloth/gpt-oss-20b-BF16 is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.6-35B-A3B is not in the local HF cache
+1085 passed, 86 skipped, 249 warnings, 163 subtests passed in 300.46s (0:05:00)

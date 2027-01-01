@@ -1,0 +1,8 @@
+16000 65535
+net.ipv4.ip_local_port_range = 32768 60999
+32768 60999
+4
+    _cpu_device_warning()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 18 warnings in 85.21s (0:01:25)

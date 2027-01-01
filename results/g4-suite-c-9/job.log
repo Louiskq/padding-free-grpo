@@ -1,0 +1,150 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+.......................s..sssssssss.sss.sssssss.sss.s.sssssss.....s..ss. [ 28%]
+s.s....................uuuuuuuu......s..s............................... [ 34%]
+.............................................ss...........ss.sss........ [ 41%]
+........................................................................ [ 48%]
+.................................................uu.......suuuuuuuuuu... [ 54%]
+.............ssssssssssssssssss...............................ssssssssss [ 61%]
+sssssssssssssssuuuuuuuu........................uuuuuuuuuuuuuuuuuuuuuuuuu [ 65%]
+uuuuuuuuuuu.....ss...................................................... [ 70%]
+..........ssssssssssssssssssssss....................................s... [ 77%]
+.................s...................................................... [ 84%]
+.......................................................................s [ 92%]
+...................................s.......s..................ssssss.... [ 99%]
+....ss.sss                                                               [100%]
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 56 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/cpu/config/test_embedding_pipeline_alignment.py:8
+tests/cpu/config/test_embedding_pipeline_alignment.py:8
+tests/cpu/config/test_embedding_pipeline_alignment.py:8
+tests/cpu/config/test_embedding_pipeline_alignment.py:8
+  /root/halo-src/tests/cpu/config/test_embedding_pipeline_alignment.py:8: DeprecationWarning: Importing from 'sentence_transformers.models' is deprecated and will be removed in a future version. Please use 'sentence_transformers.sentence_transformer.modules' instead.
+    from sentence_transformers.models import Normalize, Pooling
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:24
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:24
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:24
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:24
+  /usr/local/lib/python3.12/dist-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:25
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:25
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:25
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:25
+  /usr/local/lib/python3.12/dist-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+tests/cpu/config/test_config_dataclasses.py: 10 warnings
+tests/cpu/config/test_training_environment.py: 9 warnings
+tests/cpu/config/test_grpo_padded_attn_default.py: 12 warnings
+tests/cpu/grpo/test_env_grpo_eval_round_gate.py: 3 warnings
+tests/cpu/grpo/test_offline_grpo_row_positions.py: 6 warnings
+tests/cpu/trainers/test_sft_loss_host_syncs.py: 2 warnings
+tests/cpu/trainers/test_smpo_padding_free_varlen.py: 5 warnings
+tests/cpu/trainers/test_text_only_base_save_layout.py: 2 warnings
+tests/cpu/data/test_packing_flash_varlen_kwargs.py: 2 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/conventions/test_unsplit_reference_rows.py::test_a_packed_row_scores_as_its_documents_alone
+  /root/halo-src/tests/common/pp_equivalence.py:350: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    float(row_sums[r * per_replica : (r + 1) * per_replica].sum() / (total_tokens / dp_size))
+
+tests/cpu/data/test_map_column_types.py: 48 warnings
+tests/cpu/grpo/test_offline_grpo_row_positions.py: 9 warnings
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=46) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/cpu/data/test_map_column_types.py: 66 warnings
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=52) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/cpu/data/test_map_column_types.py: 66 warnings
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=49) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/cpu/data/test_packing_flash_varlen_kwargs.py::test_a_flash_run_gets_the_varlen_set_transformers_would_derive[multi_document-flash_attention_2-completion_only_packing]
+  /root/halo-src/halo/data/collators/packing.py:264: UserWarning: Could not find response key `[30]` in the following instance: <MagicMock name='mock.decode()' id='47122609549440'> This instance will be ignored in loss calculation. Note, if this happens often, consider increasing the `max_length`.
+    spans = resolve_spans_or_warn(
+
+tests/cpu/data/test_packing_flash_varlen_kwargs.py::test_a_flash_run_gets_the_varlen_set_transformers_would_derive[multi_document-flash_attention_3-completion_only_packing]
+  /root/halo-src/halo/data/collators/packing.py:264: UserWarning: Could not find response key `[30]` in the following instance: <MagicMock name='mock.decode()' id='47122618763888'> This instance will be ignored in loss calculation. Note, if this happens often, consider increasing the `max_length`.
+    spans = resolve_spans_or_warn(
+
+tests/cpu/data/test_packing_flash_varlen_kwargs.py::test_a_flash_run_gets_the_varlen_set_transformers_would_derive[multi_document-flash_attention_4-completion_only_packing]
+  /root/halo-src/halo/data/collators/packing.py:264: UserWarning: Could not find response key `[30]` in the following instance: <MagicMock name='mock.decode()' id='47122609441536'> This instance will be ignored in loss calculation. Note, if this happens often, consider increasing the `max_length`.
+    spans = resolve_spans_or_warn(
+
+tests/cpu/data/test_packing_flash_varlen_kwargs.py::test_a_directly_built_collator_emits_no_varlen_set[completion_only_packing]
+  /root/halo-src/halo/data/collators/packing.py:264: UserWarning: Could not find response key `[30]` in the following instance: <MagicMock name='mock.decode()' id='47122618620704'> This instance will be ignored in loss calculation. Note, if this happens often, consider increasing the `max_length`.
+    spans = resolve_spans_or_warn(
+
+tests/cpu/grpo/test_env_grpo_eval_round_gate.py::test_every_env_grpo_recipe_passes_the_eval_round_gate
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [33] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [15] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-8B is not in the local HF cache
+SKIPPED [4] tests/common/tokenizers.py:47: tokenizer unsloth/gpt-oss-20b-BF16 is not in the local HF cache
+SKIPPED [9] tests/common/tokenizers.py:47: processor Qwen/Qwen2.5-VL-3B-Instruct is not in the local HF cache
+SKIPPED [9] tests/common/tokenizers.py:47: processor Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+SKIPPED [15] tests/common/tokenizers.py:47: tokenizer openai/gpt-oss-20b is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer google/gemma-4-26B-A4B-it is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer google/gemma-3-4b-it is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.5-35B-A3B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 is not in the local HF cache
+SKIPPED [1] tests/cpu/data/test_packing_flash_varlen_kwargs.py:146: its model forward drops the varlen set, so its attention derives its own
+SKIPPED [8] tests/cpu/data/test_packing_flash_varlen_kwargs.py:146: its GatedDeltaNet mixers always take the set, which this path leaves unchanged
+SKIPPED [6] tests/cpu/grpo/test_rlvr_message_keys.py:120: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [4] tests/cpu/grpo/test_rlvr_message_keys.py:136: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/grpo/test_rlvr_message_keys.py:162: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/grpo/test_rlvr_message_keys.py:174: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/grpo/test_rlvr_message_keys.py:183: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/grpo/test_rlvr_message_keys.py:214: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/grpo/test_rlvr_message_keys.py:226: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/grpo/test_rlvr_message_keys.py:238: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/grpo/test_rlvr_message_keys.py:251: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/grpo/test_rlvr_message_keys.py:265: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/grpo/test_rlvr_message_keys.py:282: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [8] tests/cpu/data/test_packing_flash_varlen_kwargs.py:146: its model class declares no flash support, so its runs never resolve to flash
+897 passed, 129 skipped, 330 warnings, 64 subtests passed in 1259.12s (0:20:59)

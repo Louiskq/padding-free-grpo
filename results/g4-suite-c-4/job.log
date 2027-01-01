@@ -1,0 +1,125 @@
+bringing up nodes...
+bringing up nodes...
+
+.....u.uu.......................u..uu.uuuu.uu.uu.u....uuuuu............. [  6%]
+....uuuu.....uuuuuu..uuuuuu.u.uuuuuuuu.uuuuuu.uuuuuu.................... [ 10%]
+...........ss..s.s...................................................... [ 18%]
+...................ssssssssss.ss........................................ [ 26%]
+............s................sss.....s...ssssssssssss.sss......ss.ssssss [ 35%]
+sss..ssss.....................................uuuuuu.uu.uuuuuu.uuu...uuu [ 41%]
+uuu.uuuuu.s....ssssssssssssss....uu.uuuuuu.uuuuuuu.u.......u.uu.uu.uu... [ 45%]
+uu...uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 46%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuu [ 46%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 46%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 46%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 46%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu..uuu.........sssssssss.s........ [ 49%]
+........................................................................ [ 58%]
+..................................................ssssssssssssssssssssss [ 66%]
+sssssssssssssssssssssss................................................. [ 74%]
+............ssss........................................................ [ 83%]
+....................sssssssssssssssssssssssssssssss..................... [ 91%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 56 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+tests/cpu/trainers/test_embedding_gradient_checkpointing.py:13
+tests/cpu/trainers/test_embedding_gradient_checkpointing.py:13
+tests/cpu/trainers/test_embedding_gradient_checkpointing.py:13
+tests/cpu/trainers/test_embedding_gradient_checkpointing.py:13
+  /root/halo-src/tests/cpu/trainers/test_embedding_gradient_checkpointing.py:13: DeprecationWarning: Importing from 'sentence_transformers.models' is deprecated and will be removed in a future version. Please use 'sentence_transformers.sentence_transformer.modules' instead.
+    from sentence_transformers.models import Normalize
+
+tests/cpu/config/test_post_override_validation.py: 1 warning
+tests/cpu/config/test_sft_softcap_attn_default.py: 23 warnings
+tests/cpu/config/test_examples_parse.py: 3 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/config/test_examples_parse.py::test_example_config_parses
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/config/test_examples_parse.py::test_example_config_parses
+tests/cpu/config/test_examples_parse.py::test_cross_node_ep_example_fits_the_gin_dispatch_ceiling
+  /usr/local/lib/python3.12/dist-packages/transformers/hf_argparser.py:380: FutureWarning: `pad_token` is deprecated and will be removed in v2.0.0. Set `tokenizer.pad_token` directly and pass it as `processing_class` to the trainer instead.
+    obj = dtype(**inputs)
+
+tests/cpu/grpo/test_weight_push_exact_rounds.py: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+tests/cpu/grpo/test_weight_push_exact_rounds.py: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+    warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+
+tests/cpu/grpo/test_weight_push_exact_rounds.py: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+    warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+
+tests/cpu/trainers/test_embedding_gradient_checkpointing.py::test_every_n_layers_reaches_the_transformers_model[activation]
+tests/cpu/trainers/test_embedding_gradient_checkpointing.py::test_every_n_layers_reaches_the_transformers_model[gradient]
+tests/cpu/grpo/test_offline_grpo_vlm_forward.py::test_a_batch_holding_no_image_is_refused_through_the_chunked_path
+  /usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3314: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+    warnings.warn(
+
+tests/cpu/trainers/test_image_preference_pairs.py: 18 warnings
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=46) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [4] tests/common/tokenizers.py:47: tokenizer unsloth/gpt-oss-20b-BF16 is not in the local HF cache
+SKIPPED [48] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [19] tests/common/tokenizers.py:47: tokenizer zai-org/GLM-4.7-Flash is not in the local HF cache
+SKIPPED [4] tests/common/tokenizers.py:47: tokenizer google/gemma-3-4b-it is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer thinkingmachines/Inkling-Small is not in the local HF cache
+SKIPPED [13] tests/common/tokenizers.py:47: processor zai-org/GLM-5.3-Flash is not in the local HF cache
+SKIPPED [7] tests/common/tokenizers.py:47: processor Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: config Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer openai/gpt-oss-20b is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer google/gemma-4-26B-A4B-it is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.5-2B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer poolside/Laguna-S-2.1 is not in the local HF cache
+SKIPPED [7] tests/common/tokenizers.py:47: chat template of poolside/Laguna-S-2.1 is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: chat template of poolside/Laguna-XS-2.1 is not in the local HF cache
+SKIPPED [12] tests/cpu/trainers/test_image_preference_pairs.py:202: processor Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+SKIPPED [12] tests/cpu/trainers/test_image_preference_pairs.py:216: processor Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+SKIPPED [4] tests/cpu/trainers/test_image_preference_pairs.py:232: processor Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+SKIPPED [1] tests/cpu/trainers/test_image_preference_pairs.py:246: processor Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+SKIPPED [2] tests/cpu/trainers/test_image_preference_pairs.py:258: processor Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+SKIPPED [2] tests/cpu/trainers/test_image_preference_pairs.py:272: processor Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+SKIPPED [4] tests/cpu/trainers/test_image_preference_pairs.py:285: processor Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+SKIPPED [8] tests/cpu/trainers/test_image_preference_pairs.py:299: processor Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+708 passed, 156 skipped, 169 warnings, 505 subtests passed in 800.55s (0:13:20)

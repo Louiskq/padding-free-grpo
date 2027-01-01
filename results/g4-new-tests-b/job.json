@@ -1,0 +1,9 @@
+{
+ "name": "g4-new-tests-b",
+ "commit": "902d39542791594173351d85b8b9795f00f28b3c",
+ "command": "pytest -m cpu -q tests/cpu/grpo/test_offline_grpo_packed_rows.py",
+ "gpu": "none",
+ "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+ "exit_code": 0,
+ "container_seconds": 61.2
+}

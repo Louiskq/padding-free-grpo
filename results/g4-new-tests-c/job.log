@@ -1,0 +1,204 @@
+Running 32 items in this shard
+.........................FF.F...                                         [100%]
+=================================== FAILURES ===================================
+__________________ test_packed_and_padded_batches_train_alike __________________
+
+    def test_packed_and_padded_batches_train_alike():
+>       _assert_same_step(_rows())
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [{'advantage': 1.0, 'completion_input_ids': [925, 694, 933, 475, 537, 137], 'group_id': 0, 'group_size': 4, ...}, {'ad...oup_size': 4, ...}, {'advantage': -0.5, 'completion_input_ids': [504, 1010, 443], 'group_id': 0, 'group_size': 4, ...}]
+
+    def _assert_same_step(rows: list[dict]) -> None:
+        padded_loss, padded_grads = _loss_and_grads(False, rows)
+        packed_loss, packed_grads = _loss_and_grads(True, rows)
+        torch.testing.assert_close(packed_loss, padded_loss, **_TOL)
+>       assert padded_loss.abs() > 1e-3 and packed_grads.keys() == padded_grads.keys() and packed_grads
+E       assert (tensor(6.7519e-05) > 0.001)
+E        +  where tensor(6.7519e-05) = <built-in method abs of Tensor object at 0x2ae51e1dbc00>()
+E        +    where <built-in method abs of Tensor object at 0x2ae51e1dbc00> = tensor(-6.7519e-05).abs
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py:267: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:47,838 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:47,864 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:47,895 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:47,980 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:48,016 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+_____________________ test_a_batch_of_one_row_trains_alike _____________________
+
+    def test_a_batch_of_one_row_trains_alike():
+>       _assert_same_step(_rows()[:1])
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py:287: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [{'advantage': 1.0, 'completion_input_ids': [925, 694, 933, 475, 537, 137], 'group_id': 0, 'group_size': 4, ...}]
+
+    def _assert_same_step(rows: list[dict]) -> None:
+        padded_loss, padded_grads = _loss_and_grads(False, rows)
+        packed_loss, packed_grads = _loss_and_grads(True, rows)
+        torch.testing.assert_close(packed_loss, padded_loss, **_TOL)
+>       assert padded_loss.abs() > 1e-3 and packed_grads.keys() == padded_grads.keys() and packed_grads
+E       assert (tensor(0.0009) > 0.001)
+E        +  where tensor(0.0009) = <built-in method abs of Tensor object at 0x2ae51e38eda0>()
+E        +    where <built-in method abs of Tensor object at 0x2ae51e38eda0> = tensor(-0.0009).abs
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py:267: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:48,117 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:48,140 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:48,169 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:48,224 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:48,259 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+_____________________ test_an_empty_answer_trains_nothing ______________________
+
+    def test_an_empty_answer_trains_nothing():
+        rows = _rows()
+        rows[2]["completion_input_ids"] = []
+>       _assert_same_step(rows)
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [{'advantage': 1.0, 'completion_input_ids': [925, 694, 933, 475, 537, 137], 'group_id': 0, 'group_size': 4, ...}, {'ad...oup_size': 4, ...}, {'advantage': -0.5, 'completion_input_ids': [504, 1010, 443], 'group_id': 0, 'group_size': 4, ...}]
+
+    def _assert_same_step(rows: list[dict]) -> None:
+        padded_loss, padded_grads = _loss_and_grads(False, rows)
+        packed_loss, packed_grads = _loss_and_grads(True, rows)
+        torch.testing.assert_close(packed_loss, padded_loss, **_TOL)
+>       assert padded_loss.abs() > 1e-3 and packed_grads.keys() == padded_grads.keys() and packed_grads
+E       assert (tensor(3.2727e-05) > 0.001)
+E        +  where tensor(3.2727e-05) = <built-in method abs of Tensor object at 0x2ae51e2cdef0>()
+E        +    where <built-in method abs of Tensor object at 0x2ae51e2cdef0> = tensor(-3.2727e-05).abs
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py:267: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:48,468 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:48,490 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:48,520 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:48,601 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1159] 2026-12-31 22:21:48,640 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+------------------------------ Captured log call -------------------------------
+WARNING  halo.data.collators.offline_grpo:offline_grpo.py:78 Empty completion_input_ids found, using pad token
+WARNING  halo.data.collators.offline_grpo:offline_grpo.py:78 Empty completion_input_ids found, using pad token
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_family_that_would_mix_flattened_rows_keeps_the_padded_path[unmarked_linear_attention]
+  /usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=25) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_packed_and_padded_batches_train_alike
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_batch_of_one_row_trains_alike
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_an_empty_answer_trains_nothing
+3 failed, 29 passed, 25 warnings in 40.55s

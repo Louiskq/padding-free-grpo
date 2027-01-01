@@ -1,0 +1,45 @@
+--- positions do not restart
+ halo/trainers/grpo/packed_forward.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=48) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_packed_and_padded_batches_score_alike
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_packed_and_padded_batches_train_alike
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_changing_one_row_moves_no_other_rows_scores
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_an_empty_answer_trains_nothing
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+5 failed, 27 passed, 25 warnings in 40.17s
+--- scores shifted by one token
+ halo/trainers/grpo/packed_forward.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_packed_and_padded_batches_score_alike
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_packed_and_padded_batches_train_alike
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_batch_of_one_row_trains_alike
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_an_empty_answer_trains_nothing
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+5 failed, 27 passed, 20 warnings in 37.53s
+--- packing never switched on
+ halo/trainers/grpo/offline/trainer.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+  /usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_the_trainer_packs_a_supported_run_alone[full_fine_tune]
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+2 failed, 30 passed, 20 warnings in 39.74s

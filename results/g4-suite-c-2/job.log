@@ -1,0 +1,147 @@
+bringing up nodes...
+bringing up nodes...
+
+uu..uuu.u.u..............................uu.uuu.uu.uuu.uuu.uu........... [  3%]
+u.uuuuu.uuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuu.uuuuuuu [  4%]
+uuuuuu..................................uuuuuuuuuuuuuuuuuuuu.uuuuu.uuuu. [  7%]
+uuuuu.uuuu.uuuuu.uuuuuuuuu.uuuuuuuuu.uuuuuuu.suuuu.uuuuusuuuuuuuuusuuuuu [  7%]
+uuuusuuuuuuuusuuuuuuuuuusuuuuuuuuuusuuuuuuuusuuuuuuusuuuuuuuusuuuuuuusuu [  8%]
+uuuuuusuuuuuuuusuuuuuuuuuuuuuuuuuuuusuuuuuuuuuuuuuuuuusuuuuuuuuuuuuuuuuu [  8%]
+usuu..uu.uuuuuu.uuu.uuuuuuuuuu.usuuuuuuuuuuuuuuuuuuuuusuuuuuuuuuuuuuuuuu [  9%]
+uuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuu [  9%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuu [  9%]
+uuu.uuuuuu.uuuuu.uuu.uuuu.uuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 10%]
+uuuuuuuuu............................................................... [ 14%]
+..........................................uuuu.uuuu..uuuuuuu.uuu........ [ 19%]
+.......ssssssss......................................................... [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 46%]
+......................................Fuuuu............................. [ 51%]
+.......................................sss.............................. [ 57%]
+........................................................................ [ 62%]
+.......................sssssssssssssssssss.............................. [ 68%]
+........................................................................ [ 73%]
+...........................ssss......................................... [ 79%]
+........................................................................ [ 84%]
+...............................ssssssssssssssssssssssssssssss........... [ 90%]
+..........................s.........ss.................................. [ 95%]
+..........................................................               [100%]
+=================================== FAILURES ===================================
+_________ test_the_peak_follows_an_allocation_and_restarts_on_a_reset __________
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+    def test_the_peak_follows_an_allocation_and_restarts_on_a_reset():
+>       findings = probe_findings(f"BLOCK_GIB = {BLOCK_GIB}\nMARKER = {MARKER!r}\n{_PROBE}", MARKER)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/conventions/test_host_peak_rss.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+script = 'BLOCK_GIB = 0.25\nMARKER = \'FINDINGS:\'\n\nimport os\n\nos.sched_setaffinity(0, {min(os.sched_getaffinity(0))})\n\nf...he reset left the peak at {restarted:.3f} GiB after it reached {grown:.3f} GiB")\nprint(MARKER + "|".join(findings))\n'
+marker = 'FINDINGS:'
+
+    def probe_findings(script: str, marker: str) -> list[str]:
+        """Run ``script`` in a fresh interpreter at the repo root; return the findings its ``print(marker +
+        "|".join(findings))`` line reports. For a subject rebinding process-global state, which would leak into later
+        tests. A probe that dies or prints no marker raises."""
+        proc = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, cwd=REPO_ROOT, check=False)
+>       assert proc.returncode == 0, f"probe subprocess died:\n{proc.stdout}\n{proc.stderr}"
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: probe subprocess died:
+E       
+E       Traceback (most recent call last):
+E         File "<string>", line 10, in <module>
+E         File "/root/halo-src/tests/common/memory.py", line 40, in reset_host_peak_rss
+E           pathlib.Path("/proc/self/clear_refs").write_text(_RESET_PEAK_RSS)
+E         File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+E           with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+E           return io.open(self, mode, buffering, encoding, errors, newline)
+E                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/proc/self/clear_refs'
+
+tests/common/repo.py:38: AssertionError
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 56 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+tests/cpu/conventions/test_dp_layout_probe.py:9
+tests/cpu/conventions/test_dp_layout_probe.py:9
+tests/cpu/conventions/test_dp_layout_probe.py:9
+tests/cpu/conventions/test_dp_layout_probe.py:9
+  /root/halo-src/tests/cpu/conventions/test_dp_layout_probe.py:9: DeprecationWarning: Importing from 'sentence_transformers.models' is deprecated and will be removed in a future version. Please use 'sentence_transformers.sentence_transformer.modules' instead.
+    from sentence_transformers import SentenceTransformer, models
+
+tests/cpu/config/test_knob_wiring.py: 22 warnings
+tests/cpu/config/test_dataset_refusals_before_model_load.py: 14 warnings
+tests/cpu/config/test_sft_modality_dispatch.py: 15 warnings
+tests/cpu/trainers/test_reward_vlm.py: 16 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/data/test_vlm_map_schema.py: 3 warnings
+tests/cpu/data/test_vlm_stored_images.py: 42 warnings
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=46) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/cpu/data/test_collator_masking_extra.py::test_packing_keeps_attention_mask_when_not_packed
+  /root/halo-src/tests/cpu/data/test_collator_masking_extra.py:88: UserWarning: DataCollatorWithPacking received rows without `seq_lengths`: each row collates as ONE document, so any concatenated documents inside it attend across each other. Pack with `bfd`, `bfd_split` or `wrapped`, which all emit the document lengths, or ignore this if cross-document attention is intended.
+    batch = collator.torch_call([{"input_ids": ids, "attention_mask": [1] * len(ids)}])
+
+tests/cpu/trainers/test_reward_vlm.py: 28 warnings
+tests/cpu/trainers/test_smpo_vlm.py: 3 warnings
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=52) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [57] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer unsloth/gpt-oss-20b-BF16 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer mistralai/Mistral-Small-4-119B-2603 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer CohereLabs/command-a-plus-05-2026-bf16 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: processor Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: processor zai-org/GLM-5.3-Flash is not in the local HF cache
+SKIPPED [4] tests/cpu/grpo/test_env_grpo_message_keys.py:193: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/grpo/test_env_grpo_message_keys.py:224: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [8] tests/cpu/grpo/test_env_grpo_message_keys.py:71: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/grpo/test_env_grpo_message_keys.py:89: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/grpo/test_env_grpo_message_keys.py:107: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/grpo/test_env_grpo_message_keys.py:119: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/grpo/test_env_grpo_message_keys.py:137: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/grpo/test_env_grpo_message_keys.py:149: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/grpo/test_env_grpo_message_keys.py:173: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: processor Qwen/Qwen3.5-9B is not in the local HF cache
+FAILED tests/cpu/conventions/test_host_peak_rss.py::test_the_peak_follows_an_allocation_and_restarts_on_a_reset
+1 failed, 1226 passed, 85 skipped, 220 warnings, 618 subtests passed in 1497.92s (0:24:57)

@@ -1,0 +1,10 @@
+FAILED tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]
+1 failed, 82 passed, 75 warnings in 67.23s (0:01:07)
+FAILED tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]
+1 failed, 82 passed, 75 warnings in 63.33s (0:01:03)
+FAILED tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]
+1 failed, 82 passed, 75 warnings in 63.83s (0:01:03)
+FAILED tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]
+1 failed, 82 passed, 75 warnings in 65.99s (0:01:05)
+FAILED tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]
+1 failed, 82 passed, 75 warnings in 69.76s (0:01:09)

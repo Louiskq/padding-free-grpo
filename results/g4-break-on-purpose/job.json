@@ -1,0 +1,9 @@
+{
+ "name": "g4-break-on-purpose",
+ "commit": "b6766c9274f2c5a2bc88ba56a2eded6973ef9c38",
+ "command": "\nF=halo/trainers/grpo/packed_forward.py; G=halo/trainers/grpo/offline/trainer.py\necho '--- positions do not restart'; sed -i 's/positions = torch.cat(\\[torch.arange(length) for length in lengths\\]).unsqueeze(0)/positions = torch.arange(sum(lengths)).unsqueeze(0)/' $F; git diff --stat; pytest -m cpu -q tests/cpu/grpo/test_offline_grpo_packed_rows.py | tail -12; git checkout -q .\necho '--- scores shifted by one token'; sed -i 's/torch.arange(end - 1 - width, end - 1)/torch.arange(end - width, end)/' $F; git diff --stat; pytest -m cpu -q tests/cpu/grpo/test_offline_grpo_packed_rows.py | tail -12; git checkout -q .\necho '--- packing never switched on'; sed -i 's/self._packs_microbatches = supports_packed_scoring(/self._packs_microbatches = False and supports_packed_scoring(/' $G; git diff --stat; pytest -m cpu -q tests/cpu/grpo/test_offline_grpo_packed_rows.py | tail -12; git checkout -q .",
+ "gpu": "none",
+ "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+ "exit_code": 0,
+ "container_seconds": 158.6
+}

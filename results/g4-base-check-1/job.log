@@ -1,0 +1,1174 @@
+bringing up nodes...
+bringing up nodes...
+
+..uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [  2%]
+uuuuEEEEEEEE..---u-uuu-u-uuuuuuuuuuuuuuuu-u-u--u-----uuuuuuu----uu--uuu- [  8%]
+uuuuuu-.----...u......................................................uu [ 48%]
+uuuuuuuuuu.u.u.uuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuu.uuuu.uuu.uuuuuuuu [ 52%]
+uuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuu.uu...-.-..----- [ 58%]
+---------u-u--u-u-uu-uu-u-uuu-uuu-uu-u-u-u-u--u-u-u-u-uu--u-u-.--u--u--u [ 60%]
+---u.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 61%]
+uuuuu.uuuuuuuuuuuuuuuu.uuuuuuuuuu.uuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuu [ 64%]
+uuuuuuuuuuuuuu--.u-uu.uuuuuuuuuuuu-uu-uuuuuuu-uu-uuuuu--uuuuuuuu-uuuuuu- [ 65%]
+uuuuuuuuuuuuuuu-uu-uu-uu-uuuuuuuuu-u-uuuuuuuu.-uuuuuuuuuuuuuuuuuu-uuuuu- [ 66%]
+uuuuuu-uuuuuu.uuu-uuu-uu-uuu-u-uu-uu-u-uu-u-u-uuuu-uu-uuuuuuuu-uuuuuuuuu [ 66%]
+uu-uuuuuuuuuu-uuuuuuuuuuu-uuuuuuuuuu.uu-uuuuuuuuuuu-uuuuuuuuuu-uuuuuuuuu [ 67%]
+uu-uuuuuuuuuuu-uuuuuu.--u-uu-uu-u----u--u-u-u-uuu-uu-u-u--uu--u-u-u--u-u [ 68%]
+-uu--u-uuu-uu-----u--uu--u-u--u-u---u-u--u-u---u--uu-.-u---u--u-u-u-u--u [ 68%]
+-u-u-u-u-u-u-u-u--F-u-uu-u-uu--uu-u-u-u-uu--uu-u-u-u-uuuuu-uu-uu--uu-u-u [ 69%]
+u-uu.-u-u-uu-uu--uu-u-uuu-uu-u-u-u-uu-uu-u-uu-uu-u-uu--uu-uu-u-uu-u-u.uu [ 70%]
+u-uuuuuuuuuu-uuu-uu-uu-uu-uuu-uuu-uuu-.u.uu-uuu-uuu.-u-uuu-...u..-u.u-.. [ 76%]
+uu-uuuu-uuuuu.u-uuuuuuu-uuuuuuuu-uuu-uuuuuuuuu-uuuuuuu-uuuuuuu-uuuuuuuuu [ 78%]
+-uuuuuuuuu-uuuuuu.-uuu.uu.u.uu-u.u.u.uu.u.u.uuuu-uuu..u--.--.....u-u---F [ 90%]
+.-..---u.-u.------------------------------------------------------------ [ 94%]
+---------------------u-u----u-u-u-u--u-u-----------u--u------Fu-..----uu [ 96%]
+uu-u---------uu-u-----uu--uuuuuuuuuuuu-u-u--u-----uuu-u-u-u-u--------u-- [ 96%]
+u-----u-u-u---u--u-u-u-u-u--.-----------------.ss.uu.-u--uu--u-u-------- [ 99%]
+-------uuuu---------------------uuuuu---u--------u-----uuuuuuuu-----u-uu [ 99%]
+------uuu-u--uuuuuuuuuuuuuuuuuuuu----u--------uu.-uuuuuuuuuuuuuuuu----------------uuuuuu-----uuuuu. [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_the_budget_markers_are_single_special_tokens_the_trainer_resolves _
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+    @pytest.fixture(scope="module")
+    def tokenizer():
+>       return load_cached_tokenizer(RELEASE_REPO, **resolve_tokenizer_subfolder_kwargs(RELEASE_TOKENIZER_SUBFOLDER))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/config/test_qwen4_reasoning_template.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/common/tokenizers.py:75: in load_cached_tokenizer
+    tokenizer = try_cached_tokenizer(name, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/common/tokenizers.py:66: in try_cached_tokenizer
+    return AutoTokenizer.from_pretrained(name, local_files_only=True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py:1020: in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1779: in from_pretrained
+    return cls._from_pretrained(
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1973: in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'property' object has no attribute 'items'") raised in repr()] TokenizersBackend object at 0x2b6a8a356780>
+args = ()
+kwargs = {'added_tokens_decoder': {}, 'is_local': False, 'local_files_only': True, 'name_or_path': 'Qwen/Qwen4-35B-A3B', ...}
+_json_truncation = None, _json_padding = None, tokenizer_object = None
+gguf_file = None, fast_tokenizer_file = None, added_tokens_decoder = {}
+add_prefix_space = False, vocab_file = None, vocab = None, merges = None
+
+    def __init__(self, *args, **kwargs):
+        # Truncation/padding dicts extracted from tokenizer.json by convert_to_native_format
+        # when a class with a custom __init__ rebuilds the backend tokenizer from scratch.
+        _json_truncation = kwargs.pop("_json_truncation", None)
+        _json_padding = kwargs.pop("_json_padding", None)
+        # Precompiled SentencePiece charsmap is already used by model-specific tokenizers
+        # (before calling super().__init__) and should not be stored in `init_kwargs` to keep the tokenizer  serializable.
+        kwargs.pop("_spm_precompiled_charsmap", None)
+    
+        tokenizer_object = kwargs.pop("tokenizer_object", None)
+        gguf_file = kwargs.pop("gguf_file", None)
+        fast_tokenizer_file = kwargs.pop("tokenizer_file", None)
+        # Note: added_tokens_decoder is NOT popped - it's passed to super().__init__() for processing
+        added_tokens_decoder = kwargs.get("added_tokens_decoder", {})
+        # Store add_prefix_space before super().__init__() to ensure it's not overridden
+        add_prefix_space = kwargs.get("add_prefix_space", False)
+        vocab_file = kwargs.get("vocab_file")
+    
+        vocab = kwargs.get("vocab")
+        merges = kwargs.get("merges")
+    
+        fast_tokenizer = None
+        if tokenizer_object is not None:
+            fast_tokenizer = copy.deepcopy(tokenizer_object)
+        elif fast_tokenizer_file is not None and os.path.isfile(fast_tokenizer_file):
+            # We have a serialization from tokenizers which let us directly build the backend
+            fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+        elif gguf_file is not None:
+            from .integrations.gguf import convert_gguf_tokenizer, get_gguf_tokenizer
+    
+            gguf_path = cached_file(kwargs.get("name_or_path", ""), gguf_file, **kwargs)
+            architecture, tokenizer_dict, tokenizer_config = get_gguf_tokenizer(gguf_path)
+            fast_tokenizer, additional_kwargs = convert_gguf_tokenizer(architecture, tokenizer_dict)
+            kwargs.update(tokenizer_config)
+            if len(additional_kwargs) > 0:
+                kwargs.update(additional_kwargs)
+        elif self._tokenizer is None and vocab is not None:
+            # Build from vocab/merges extracted by convert_to_native_format
+            if merges is not None:
+                vocab_dict = vocab if isinstance(vocab, dict) else {w: i for i, (w, _) in enumerate(vocab)}
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab_dict, merges=merges, fuse_unk=True, dropout=None))
+            elif isinstance(vocab, dict):
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab, merges=[], fuse_unk=True, dropout=None))
+            elif isinstance(vocab, list) and vocab and isinstance(vocab[0], (tuple, list)):
+                fast_tokenizer = TokenizerFast(Unigram(vocab=vocab, unk_id=kwargs.get("unk_id", 0)))
+        elif self._tokenizer is None:
+>           raise ValueError(
+                "Couldn't instantiate the backend tokenizer from one of: \n"
+                "(1) a `tokenizers` library serialization file, \n"
+                "(2) a slow tokenizer instance to convert or \n"
+                "(3) an equivalent slow tokenizer class to instantiate and convert. \n"
+                "You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one."
+            )
+E           ValueError: Couldn't instantiate the backend tokenizer from one of: 
+E           (1) a `tokenizers` library serialization file, 
+E           (2) a slow tokenizer instance to convert or 
+E           (3) an equivalent slow tokenizer class to instantiate and convert. 
+E           You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_tokenizers.py:422: ValueError
+---------------------------- Captured stderr setup -----------------------------
+[INFO|tokenization_auto.py:659] 2026-12-31 23:37:26,637 >> Could not locate the tokenizer configuration file, will try to use the model config instead.
+_ ERROR at setup of test_every_level_it_takes_ends_the_prompt_on_the_open_block[None] _
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+    @pytest.fixture(scope="module")
+    def tokenizer():
+>       return load_cached_tokenizer(RELEASE_REPO, **resolve_tokenizer_subfolder_kwargs(RELEASE_TOKENIZER_SUBFOLDER))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/config/test_qwen4_reasoning_template.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/common/tokenizers.py:75: in load_cached_tokenizer
+    tokenizer = try_cached_tokenizer(name, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/common/tokenizers.py:66: in try_cached_tokenizer
+    return AutoTokenizer.from_pretrained(name, local_files_only=True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py:1020: in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1779: in from_pretrained
+    return cls._from_pretrained(
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1973: in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'property' object has no attribute 'items'") raised in repr()] TokenizersBackend object at 0x2b6a8a356780>
+args = ()
+kwargs = {'added_tokens_decoder': {}, 'is_local': False, 'local_files_only': True, 'name_or_path': 'Qwen/Qwen4-35B-A3B', ...}
+_json_truncation = None, _json_padding = None, tokenizer_object = None
+gguf_file = None, fast_tokenizer_file = None, added_tokens_decoder = {}
+add_prefix_space = False, vocab_file = None, vocab = None, merges = None
+
+    def __init__(self, *args, **kwargs):
+        # Truncation/padding dicts extracted from tokenizer.json by convert_to_native_format
+        # when a class with a custom __init__ rebuilds the backend tokenizer from scratch.
+        _json_truncation = kwargs.pop("_json_truncation", None)
+        _json_padding = kwargs.pop("_json_padding", None)
+        # Precompiled SentencePiece charsmap is already used by model-specific tokenizers
+        # (before calling super().__init__) and should not be stored in `init_kwargs` to keep the tokenizer  serializable.
+        kwargs.pop("_spm_precompiled_charsmap", None)
+    
+        tokenizer_object = kwargs.pop("tokenizer_object", None)
+        gguf_file = kwargs.pop("gguf_file", None)
+        fast_tokenizer_file = kwargs.pop("tokenizer_file", None)
+        # Note: added_tokens_decoder is NOT popped - it's passed to super().__init__() for processing
+        added_tokens_decoder = kwargs.get("added_tokens_decoder", {})
+        # Store add_prefix_space before super().__init__() to ensure it's not overridden
+        add_prefix_space = kwargs.get("add_prefix_space", False)
+        vocab_file = kwargs.get("vocab_file")
+    
+        vocab = kwargs.get("vocab")
+        merges = kwargs.get("merges")
+    
+        fast_tokenizer = None
+        if tokenizer_object is not None:
+            fast_tokenizer = copy.deepcopy(tokenizer_object)
+        elif fast_tokenizer_file is not None and os.path.isfile(fast_tokenizer_file):
+            # We have a serialization from tokenizers which let us directly build the backend
+            fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+        elif gguf_file is not None:
+            from .integrations.gguf import convert_gguf_tokenizer, get_gguf_tokenizer
+    
+            gguf_path = cached_file(kwargs.get("name_or_path", ""), gguf_file, **kwargs)
+            architecture, tokenizer_dict, tokenizer_config = get_gguf_tokenizer(gguf_path)
+            fast_tokenizer, additional_kwargs = convert_gguf_tokenizer(architecture, tokenizer_dict)
+            kwargs.update(tokenizer_config)
+            if len(additional_kwargs) > 0:
+                kwargs.update(additional_kwargs)
+        elif self._tokenizer is None and vocab is not None:
+            # Build from vocab/merges extracted by convert_to_native_format
+            if merges is not None:
+                vocab_dict = vocab if isinstance(vocab, dict) else {w: i for i, (w, _) in enumerate(vocab)}
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab_dict, merges=merges, fuse_unk=True, dropout=None))
+            elif isinstance(vocab, dict):
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab, merges=[], fuse_unk=True, dropout=None))
+            elif isinstance(vocab, list) and vocab and isinstance(vocab[0], (tuple, list)):
+                fast_tokenizer = TokenizerFast(Unigram(vocab=vocab, unk_id=kwargs.get("unk_id", 0)))
+        elif self._tokenizer is None:
+>           raise ValueError(
+                "Couldn't instantiate the backend tokenizer from one of: \n"
+                "(1) a `tokenizers` library serialization file, \n"
+                "(2) a slow tokenizer instance to convert or \n"
+                "(3) an equivalent slow tokenizer class to instantiate and convert. \n"
+                "You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one."
+            )
+E           ValueError: Couldn't instantiate the backend tokenizer from one of: 
+E           (1) a `tokenizers` library serialization file, 
+E           (2) a slow tokenizer instance to convert or 
+E           (3) an equivalent slow tokenizer class to instantiate and convert. 
+E           You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_tokenizers.py:422: ValueError
+_ ERROR at setup of test_every_level_it_takes_ends_the_prompt_on_the_open_block[low] _
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+    @pytest.fixture(scope="module")
+    def tokenizer():
+>       return load_cached_tokenizer(RELEASE_REPO, **resolve_tokenizer_subfolder_kwargs(RELEASE_TOKENIZER_SUBFOLDER))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/config/test_qwen4_reasoning_template.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/common/tokenizers.py:75: in load_cached_tokenizer
+    tokenizer = try_cached_tokenizer(name, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/common/tokenizers.py:66: in try_cached_tokenizer
+    return AutoTokenizer.from_pretrained(name, local_files_only=True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py:1020: in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1779: in from_pretrained
+    return cls._from_pretrained(
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1973: in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'property' object has no attribute 'items'") raised in repr()] TokenizersBackend object at 0x2b6a8a356780>
+args = ()
+kwargs = {'added_tokens_decoder': {}, 'is_local': False, 'local_files_only': True, 'name_or_path': 'Qwen/Qwen4-35B-A3B', ...}
+_json_truncation = None, _json_padding = None, tokenizer_object = None
+gguf_file = None, fast_tokenizer_file = None, added_tokens_decoder = {}
+add_prefix_space = False, vocab_file = None, vocab = None, merges = None
+
+    def __init__(self, *args, **kwargs):
+        # Truncation/padding dicts extracted from tokenizer.json by convert_to_native_format
+        # when a class with a custom __init__ rebuilds the backend tokenizer from scratch.
+        _json_truncation = kwargs.pop("_json_truncation", None)
+        _json_padding = kwargs.pop("_json_padding", None)
+        # Precompiled SentencePiece charsmap is already used by model-specific tokenizers
+        # (before calling super().__init__) and should not be stored in `init_kwargs` to keep the tokenizer  serializable.
+        kwargs.pop("_spm_precompiled_charsmap", None)
+    
+        tokenizer_object = kwargs.pop("tokenizer_object", None)
+        gguf_file = kwargs.pop("gguf_file", None)
+        fast_tokenizer_file = kwargs.pop("tokenizer_file", None)
+        # Note: added_tokens_decoder is NOT popped - it's passed to super().__init__() for processing
+        added_tokens_decoder = kwargs.get("added_tokens_decoder", {})
+        # Store add_prefix_space before super().__init__() to ensure it's not overridden
+        add_prefix_space = kwargs.get("add_prefix_space", False)
+        vocab_file = kwargs.get("vocab_file")
+    
+        vocab = kwargs.get("vocab")
+        merges = kwargs.get("merges")
+    
+        fast_tokenizer = None
+        if tokenizer_object is not None:
+            fast_tokenizer = copy.deepcopy(tokenizer_object)
+        elif fast_tokenizer_file is not None and os.path.isfile(fast_tokenizer_file):
+            # We have a serialization from tokenizers which let us directly build the backend
+            fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+        elif gguf_file is not None:
+            from .integrations.gguf import convert_gguf_tokenizer, get_gguf_tokenizer
+    
+            gguf_path = cached_file(kwargs.get("name_or_path", ""), gguf_file, **kwargs)
+            architecture, tokenizer_dict, tokenizer_config = get_gguf_tokenizer(gguf_path)
+            fast_tokenizer, additional_kwargs = convert_gguf_tokenizer(architecture, tokenizer_dict)
+            kwargs.update(tokenizer_config)
+            if len(additional_kwargs) > 0:
+                kwargs.update(additional_kwargs)
+        elif self._tokenizer is None and vocab is not None:
+            # Build from vocab/merges extracted by convert_to_native_format
+            if merges is not None:
+                vocab_dict = vocab if isinstance(vocab, dict) else {w: i for i, (w, _) in enumerate(vocab)}
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab_dict, merges=merges, fuse_unk=True, dropout=None))
+            elif isinstance(vocab, dict):
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab, merges=[], fuse_unk=True, dropout=None))
+            elif isinstance(vocab, list) and vocab and isinstance(vocab[0], (tuple, list)):
+                fast_tokenizer = TokenizerFast(Unigram(vocab=vocab, unk_id=kwargs.get("unk_id", 0)))
+        elif self._tokenizer is None:
+>           raise ValueError(
+                "Couldn't instantiate the backend tokenizer from one of: \n"
+                "(1) a `tokenizers` library serialization file, \n"
+                "(2) a slow tokenizer instance to convert or \n"
+                "(3) an equivalent slow tokenizer class to instantiate and convert. \n"
+                "You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one."
+            )
+E           ValueError: Couldn't instantiate the backend tokenizer from one of: 
+E           (1) a `tokenizers` library serialization file, 
+E           (2) a slow tokenizer instance to convert or 
+E           (3) an equivalent slow tokenizer class to instantiate and convert. 
+E           You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_tokenizers.py:422: ValueError
+_ ERROR at setup of test_every_level_it_takes_ends_the_prompt_on_the_open_block[high] _
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+    @pytest.fixture(scope="module")
+    def tokenizer():
+>       return load_cached_tokenizer(RELEASE_REPO, **resolve_tokenizer_subfolder_kwargs(RELEASE_TOKENIZER_SUBFOLDER))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/config/test_qwen4_reasoning_template.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/common/tokenizers.py:75: in load_cached_tokenizer
+    tokenizer = try_cached_tokenizer(name, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/common/tokenizers.py:66: in try_cached_tokenizer
+    return AutoTokenizer.from_pretrained(name, local_files_only=True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py:1020: in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1779: in from_pretrained
+    return cls._from_pretrained(
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1973: in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'property' object has no attribute 'items'") raised in repr()] TokenizersBackend object at 0x2b6a8a356780>
+args = ()
+kwargs = {'added_tokens_decoder': {}, 'is_local': False, 'local_files_only': True, 'name_or_path': 'Qwen/Qwen4-35B-A3B', ...}
+_json_truncation = None, _json_padding = None, tokenizer_object = None
+gguf_file = None, fast_tokenizer_file = None, added_tokens_decoder = {}
+add_prefix_space = False, vocab_file = None, vocab = None, merges = None
+
+    def __init__(self, *args, **kwargs):
+        # Truncation/padding dicts extracted from tokenizer.json by convert_to_native_format
+        # when a class with a custom __init__ rebuilds the backend tokenizer from scratch.
+        _json_truncation = kwargs.pop("_json_truncation", None)
+        _json_padding = kwargs.pop("_json_padding", None)
+        # Precompiled SentencePiece charsmap is already used by model-specific tokenizers
+        # (before calling super().__init__) and should not be stored in `init_kwargs` to keep the tokenizer  serializable.
+        kwargs.pop("_spm_precompiled_charsmap", None)
+    
+        tokenizer_object = kwargs.pop("tokenizer_object", None)
+        gguf_file = kwargs.pop("gguf_file", None)
+        fast_tokenizer_file = kwargs.pop("tokenizer_file", None)
+        # Note: added_tokens_decoder is NOT popped - it's passed to super().__init__() for processing
+        added_tokens_decoder = kwargs.get("added_tokens_decoder", {})
+        # Store add_prefix_space before super().__init__() to ensure it's not overridden
+        add_prefix_space = kwargs.get("add_prefix_space", False)
+        vocab_file = kwargs.get("vocab_file")
+    
+        vocab = kwargs.get("vocab")
+        merges = kwargs.get("merges")
+    
+        fast_tokenizer = None
+        if tokenizer_object is not None:
+            fast_tokenizer = copy.deepcopy(tokenizer_object)
+        elif fast_tokenizer_file is not None and os.path.isfile(fast_tokenizer_file):
+            # We have a serialization from tokenizers which let us directly build the backend
+            fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+        elif gguf_file is not None:
+            from .integrations.gguf import convert_gguf_tokenizer, get_gguf_tokenizer
+    
+            gguf_path = cached_file(kwargs.get("name_or_path", ""), gguf_file, **kwargs)
+            architecture, tokenizer_dict, tokenizer_config = get_gguf_tokenizer(gguf_path)
+            fast_tokenizer, additional_kwargs = convert_gguf_tokenizer(architecture, tokenizer_dict)
+            kwargs.update(tokenizer_config)
+            if len(additional_kwargs) > 0:
+                kwargs.update(additional_kwargs)
+        elif self._tokenizer is None and vocab is not None:
+            # Build from vocab/merges extracted by convert_to_native_format
+            if merges is not None:
+                vocab_dict = vocab if isinstance(vocab, dict) else {w: i for i, (w, _) in enumerate(vocab)}
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab_dict, merges=merges, fuse_unk=True, dropout=None))
+            elif isinstance(vocab, dict):
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab, merges=[], fuse_unk=True, dropout=None))
+            elif isinstance(vocab, list) and vocab and isinstance(vocab[0], (tuple, list)):
+                fast_tokenizer = TokenizerFast(Unigram(vocab=vocab, unk_id=kwargs.get("unk_id", 0)))
+        elif self._tokenizer is None:
+>           raise ValueError(
+                "Couldn't instantiate the backend tokenizer from one of: \n"
+                "(1) a `tokenizers` library serialization file, \n"
+                "(2) a slow tokenizer instance to convert or \n"
+                "(3) an equivalent slow tokenizer class to instantiate and convert. \n"
+                "You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one."
+            )
+E           ValueError: Couldn't instantiate the backend tokenizer from one of: 
+E           (1) a `tokenizers` library serialization file, 
+E           (2) a slow tokenizer instance to convert or 
+E           (3) an equivalent slow tokenizer class to instantiate and convert. 
+E           You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_tokenizers.py:422: ValueError
+___ ERROR at setup of test_low_and_high_are_told_apart_and_medium_is_refused ___
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+    @pytest.fixture(scope="module")
+    def tokenizer():
+>       return load_cached_tokenizer(RELEASE_REPO, **resolve_tokenizer_subfolder_kwargs(RELEASE_TOKENIZER_SUBFOLDER))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/config/test_qwen4_reasoning_template.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/common/tokenizers.py:75: in load_cached_tokenizer
+    tokenizer = try_cached_tokenizer(name, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/common/tokenizers.py:66: in try_cached_tokenizer
+    return AutoTokenizer.from_pretrained(name, local_files_only=True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py:1020: in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1779: in from_pretrained
+    return cls._from_pretrained(
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1973: in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'property' object has no attribute 'items'") raised in repr()] TokenizersBackend object at 0x2b6a8a356780>
+args = ()
+kwargs = {'added_tokens_decoder': {}, 'is_local': False, 'local_files_only': True, 'name_or_path': 'Qwen/Qwen4-35B-A3B', ...}
+_json_truncation = None, _json_padding = None, tokenizer_object = None
+gguf_file = None, fast_tokenizer_file = None, added_tokens_decoder = {}
+add_prefix_space = False, vocab_file = None, vocab = None, merges = None
+
+    def __init__(self, *args, **kwargs):
+        # Truncation/padding dicts extracted from tokenizer.json by convert_to_native_format
+        # when a class with a custom __init__ rebuilds the backend tokenizer from scratch.
+        _json_truncation = kwargs.pop("_json_truncation", None)
+        _json_padding = kwargs.pop("_json_padding", None)
+        # Precompiled SentencePiece charsmap is already used by model-specific tokenizers
+        # (before calling super().__init__) and should not be stored in `init_kwargs` to keep the tokenizer  serializable.
+        kwargs.pop("_spm_precompiled_charsmap", None)
+    
+        tokenizer_object = kwargs.pop("tokenizer_object", None)
+        gguf_file = kwargs.pop("gguf_file", None)
+        fast_tokenizer_file = kwargs.pop("tokenizer_file", None)
+        # Note: added_tokens_decoder is NOT popped - it's passed to super().__init__() for processing
+        added_tokens_decoder = kwargs.get("added_tokens_decoder", {})
+        # Store add_prefix_space before super().__init__() to ensure it's not overridden
+        add_prefix_space = kwargs.get("add_prefix_space", False)
+        vocab_file = kwargs.get("vocab_file")
+    
+        vocab = kwargs.get("vocab")
+        merges = kwargs.get("merges")
+    
+        fast_tokenizer = None
+        if tokenizer_object is not None:
+            fast_tokenizer = copy.deepcopy(tokenizer_object)
+        elif fast_tokenizer_file is not None and os.path.isfile(fast_tokenizer_file):
+            # We have a serialization from tokenizers which let us directly build the backend
+            fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+        elif gguf_file is not None:
+            from .integrations.gguf import convert_gguf_tokenizer, get_gguf_tokenizer
+    
+            gguf_path = cached_file(kwargs.get("name_or_path", ""), gguf_file, **kwargs)
+            architecture, tokenizer_dict, tokenizer_config = get_gguf_tokenizer(gguf_path)
+            fast_tokenizer, additional_kwargs = convert_gguf_tokenizer(architecture, tokenizer_dict)
+            kwargs.update(tokenizer_config)
+            if len(additional_kwargs) > 0:
+                kwargs.update(additional_kwargs)
+        elif self._tokenizer is None and vocab is not None:
+            # Build from vocab/merges extracted by convert_to_native_format
+            if merges is not None:
+                vocab_dict = vocab if isinstance(vocab, dict) else {w: i for i, (w, _) in enumerate(vocab)}
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab_dict, merges=merges, fuse_unk=True, dropout=None))
+            elif isinstance(vocab, dict):
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab, merges=[], fuse_unk=True, dropout=None))
+            elif isinstance(vocab, list) and vocab and isinstance(vocab[0], (tuple, list)):
+                fast_tokenizer = TokenizerFast(Unigram(vocab=vocab, unk_id=kwargs.get("unk_id", 0)))
+        elif self._tokenizer is None:
+>           raise ValueError(
+                "Couldn't instantiate the backend tokenizer from one of: \n"
+                "(1) a `tokenizers` library serialization file, \n"
+                "(2) a slow tokenizer instance to convert or \n"
+                "(3) an equivalent slow tokenizer class to instantiate and convert. \n"
+                "You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one."
+            )
+E           ValueError: Couldn't instantiate the backend tokenizer from one of: 
+E           (1) a `tokenizers` library serialization file, 
+E           (2) a slow tokenizer instance to convert or 
+E           (3) an equivalent slow tokenizer class to instantiate and convert. 
+E           You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_tokenizers.py:422: ValueError
+___ ERROR at setup of test_thinking_off_closes_the_block_and_takes_no_level ____
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+    @pytest.fixture(scope="module")
+    def tokenizer():
+>       return load_cached_tokenizer(RELEASE_REPO, **resolve_tokenizer_subfolder_kwargs(RELEASE_TOKENIZER_SUBFOLDER))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/config/test_qwen4_reasoning_template.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/common/tokenizers.py:75: in load_cached_tokenizer
+    tokenizer = try_cached_tokenizer(name, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/common/tokenizers.py:66: in try_cached_tokenizer
+    return AutoTokenizer.from_pretrained(name, local_files_only=True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py:1020: in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1779: in from_pretrained
+    return cls._from_pretrained(
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1973: in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'property' object has no attribute 'items'") raised in repr()] TokenizersBackend object at 0x2b6a8a356780>
+args = ()
+kwargs = {'added_tokens_decoder': {}, 'is_local': False, 'local_files_only': True, 'name_or_path': 'Qwen/Qwen4-35B-A3B', ...}
+_json_truncation = None, _json_padding = None, tokenizer_object = None
+gguf_file = None, fast_tokenizer_file = None, added_tokens_decoder = {}
+add_prefix_space = False, vocab_file = None, vocab = None, merges = None
+
+    def __init__(self, *args, **kwargs):
+        # Truncation/padding dicts extracted from tokenizer.json by convert_to_native_format
+        # when a class with a custom __init__ rebuilds the backend tokenizer from scratch.
+        _json_truncation = kwargs.pop("_json_truncation", None)
+        _json_padding = kwargs.pop("_json_padding", None)
+        # Precompiled SentencePiece charsmap is already used by model-specific tokenizers
+        # (before calling super().__init__) and should not be stored in `init_kwargs` to keep the tokenizer  serializable.
+        kwargs.pop("_spm_precompiled_charsmap", None)
+    
+        tokenizer_object = kwargs.pop("tokenizer_object", None)
+        gguf_file = kwargs.pop("gguf_file", None)
+        fast_tokenizer_file = kwargs.pop("tokenizer_file", None)
+        # Note: added_tokens_decoder is NOT popped - it's passed to super().__init__() for processing
+        added_tokens_decoder = kwargs.get("added_tokens_decoder", {})
+        # Store add_prefix_space before super().__init__() to ensure it's not overridden
+        add_prefix_space = kwargs.get("add_prefix_space", False)
+        vocab_file = kwargs.get("vocab_file")
+    
+        vocab = kwargs.get("vocab")
+        merges = kwargs.get("merges")
+    
+        fast_tokenizer = None
+        if tokenizer_object is not None:
+            fast_tokenizer = copy.deepcopy(tokenizer_object)
+        elif fast_tokenizer_file is not None and os.path.isfile(fast_tokenizer_file):
+            # We have a serialization from tokenizers which let us directly build the backend
+            fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+        elif gguf_file is not None:
+            from .integrations.gguf import convert_gguf_tokenizer, get_gguf_tokenizer
+    
+            gguf_path = cached_file(kwargs.get("name_or_path", ""), gguf_file, **kwargs)
+            architecture, tokenizer_dict, tokenizer_config = get_gguf_tokenizer(gguf_path)
+            fast_tokenizer, additional_kwargs = convert_gguf_tokenizer(architecture, tokenizer_dict)
+            kwargs.update(tokenizer_config)
+            if len(additional_kwargs) > 0:
+                kwargs.update(additional_kwargs)
+        elif self._tokenizer is None and vocab is not None:
+            # Build from vocab/merges extracted by convert_to_native_format
+            if merges is not None:
+                vocab_dict = vocab if isinstance(vocab, dict) else {w: i for i, (w, _) in enumerate(vocab)}
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab_dict, merges=merges, fuse_unk=True, dropout=None))
+            elif isinstance(vocab, dict):
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab, merges=[], fuse_unk=True, dropout=None))
+            elif isinstance(vocab, list) and vocab and isinstance(vocab[0], (tuple, list)):
+                fast_tokenizer = TokenizerFast(Unigram(vocab=vocab, unk_id=kwargs.get("unk_id", 0)))
+        elif self._tokenizer is None:
+>           raise ValueError(
+                "Couldn't instantiate the backend tokenizer from one of: \n"
+                "(1) a `tokenizers` library serialization file, \n"
+                "(2) a slow tokenizer instance to convert or \n"
+                "(3) an equivalent slow tokenizer class to instantiate and convert. \n"
+                "You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one."
+            )
+E           ValueError: Couldn't instantiate the backend tokenizer from one of: 
+E           (1) a `tokenizers` library serialization file, 
+E           (2) a slow tokenizer instance to convert or 
+E           (3) an equivalent slow tokenizer class to instantiate and convert. 
+E           You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_tokenizers.py:422: ValueError
+_ ERROR at setup of test_a_budget_cut_turn_keeps_its_close_in_the_scored_ids_at_ratio_zero[budget_cut] _
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+    @pytest.fixture(scope="module")
+    def tokenizer():
+>       return load_cached_tokenizer(RELEASE_REPO, **resolve_tokenizer_subfolder_kwargs(RELEASE_TOKENIZER_SUBFOLDER))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/config/test_qwen4_reasoning_template.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/common/tokenizers.py:75: in load_cached_tokenizer
+    tokenizer = try_cached_tokenizer(name, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/common/tokenizers.py:66: in try_cached_tokenizer
+    return AutoTokenizer.from_pretrained(name, local_files_only=True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py:1020: in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1779: in from_pretrained
+    return cls._from_pretrained(
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1973: in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'property' object has no attribute 'items'") raised in repr()] TokenizersBackend object at 0x2b6a8a356780>
+args = ()
+kwargs = {'added_tokens_decoder': {}, 'is_local': False, 'local_files_only': True, 'name_or_path': 'Qwen/Qwen4-35B-A3B', ...}
+_json_truncation = None, _json_padding = None, tokenizer_object = None
+gguf_file = None, fast_tokenizer_file = None, added_tokens_decoder = {}
+add_prefix_space = False, vocab_file = None, vocab = None, merges = None
+
+    def __init__(self, *args, **kwargs):
+        # Truncation/padding dicts extracted from tokenizer.json by convert_to_native_format
+        # when a class with a custom __init__ rebuilds the backend tokenizer from scratch.
+        _json_truncation = kwargs.pop("_json_truncation", None)
+        _json_padding = kwargs.pop("_json_padding", None)
+        # Precompiled SentencePiece charsmap is already used by model-specific tokenizers
+        # (before calling super().__init__) and should not be stored in `init_kwargs` to keep the tokenizer  serializable.
+        kwargs.pop("_spm_precompiled_charsmap", None)
+    
+        tokenizer_object = kwargs.pop("tokenizer_object", None)
+        gguf_file = kwargs.pop("gguf_file", None)
+        fast_tokenizer_file = kwargs.pop("tokenizer_file", None)
+        # Note: added_tokens_decoder is NOT popped - it's passed to super().__init__() for processing
+        added_tokens_decoder = kwargs.get("added_tokens_decoder", {})
+        # Store add_prefix_space before super().__init__() to ensure it's not overridden
+        add_prefix_space = kwargs.get("add_prefix_space", False)
+        vocab_file = kwargs.get("vocab_file")
+    
+        vocab = kwargs.get("vocab")
+        merges = kwargs.get("merges")
+    
+        fast_tokenizer = None
+        if tokenizer_object is not None:
+            fast_tokenizer = copy.deepcopy(tokenizer_object)
+        elif fast_tokenizer_file is not None and os.path.isfile(fast_tokenizer_file):
+            # We have a serialization from tokenizers which let us directly build the backend
+            fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+        elif gguf_file is not None:
+            from .integrations.gguf import convert_gguf_tokenizer, get_gguf_tokenizer
+    
+            gguf_path = cached_file(kwargs.get("name_or_path", ""), gguf_file, **kwargs)
+            architecture, tokenizer_dict, tokenizer_config = get_gguf_tokenizer(gguf_path)
+            fast_tokenizer, additional_kwargs = convert_gguf_tokenizer(architecture, tokenizer_dict)
+            kwargs.update(tokenizer_config)
+            if len(additional_kwargs) > 0:
+                kwargs.update(additional_kwargs)
+        elif self._tokenizer is None and vocab is not None:
+            # Build from vocab/merges extracted by convert_to_native_format
+            if merges is not None:
+                vocab_dict = vocab if isinstance(vocab, dict) else {w: i for i, (w, _) in enumerate(vocab)}
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab_dict, merges=merges, fuse_unk=True, dropout=None))
+            elif isinstance(vocab, dict):
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab, merges=[], fuse_unk=True, dropout=None))
+            elif isinstance(vocab, list) and vocab and isinstance(vocab[0], (tuple, list)):
+                fast_tokenizer = TokenizerFast(Unigram(vocab=vocab, unk_id=kwargs.get("unk_id", 0)))
+        elif self._tokenizer is None:
+>           raise ValueError(
+                "Couldn't instantiate the backend tokenizer from one of: \n"
+                "(1) a `tokenizers` library serialization file, \n"
+                "(2) a slow tokenizer instance to convert or \n"
+                "(3) an equivalent slow tokenizer class to instantiate and convert. \n"
+                "You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one."
+            )
+E           ValueError: Couldn't instantiate the backend tokenizer from one of: 
+E           (1) a `tokenizers` library serialization file, 
+E           (2) a slow tokenizer instance to convert or 
+E           (3) an equivalent slow tokenizer class to instantiate and convert. 
+E           You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_tokenizers.py:422: ValueError
+_ ERROR at setup of test_a_budget_cut_turn_keeps_its_close_in_the_scored_ids_at_ratio_zero[closed_by_the_model] _
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+    @pytest.fixture(scope="module")
+    def tokenizer():
+>       return load_cached_tokenizer(RELEASE_REPO, **resolve_tokenizer_subfolder_kwargs(RELEASE_TOKENIZER_SUBFOLDER))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/config/test_qwen4_reasoning_template.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/common/tokenizers.py:75: in load_cached_tokenizer
+    tokenizer = try_cached_tokenizer(name, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/common/tokenizers.py:66: in try_cached_tokenizer
+    return AutoTokenizer.from_pretrained(name, local_files_only=True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py:1020: in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1779: in from_pretrained
+    return cls._from_pretrained(
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1973: in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'property' object has no attribute 'items'") raised in repr()] TokenizersBackend object at 0x2b6a8a356780>
+args = ()
+kwargs = {'added_tokens_decoder': {}, 'is_local': False, 'local_files_only': True, 'name_or_path': 'Qwen/Qwen4-35B-A3B', ...}
+_json_truncation = None, _json_padding = None, tokenizer_object = None
+gguf_file = None, fast_tokenizer_file = None, added_tokens_decoder = {}
+add_prefix_space = False, vocab_file = None, vocab = None, merges = None
+
+    def __init__(self, *args, **kwargs):
+        # Truncation/padding dicts extracted from tokenizer.json by convert_to_native_format
+        # when a class with a custom __init__ rebuilds the backend tokenizer from scratch.
+        _json_truncation = kwargs.pop("_json_truncation", None)
+        _json_padding = kwargs.pop("_json_padding", None)
+        # Precompiled SentencePiece charsmap is already used by model-specific tokenizers
+        # (before calling super().__init__) and should not be stored in `init_kwargs` to keep the tokenizer  serializable.
+        kwargs.pop("_spm_precompiled_charsmap", None)
+    
+        tokenizer_object = kwargs.pop("tokenizer_object", None)
+        gguf_file = kwargs.pop("gguf_file", None)
+        fast_tokenizer_file = kwargs.pop("tokenizer_file", None)
+        # Note: added_tokens_decoder is NOT popped - it's passed to super().__init__() for processing
+        added_tokens_decoder = kwargs.get("added_tokens_decoder", {})
+        # Store add_prefix_space before super().__init__() to ensure it's not overridden
+        add_prefix_space = kwargs.get("add_prefix_space", False)
+        vocab_file = kwargs.get("vocab_file")
+    
+        vocab = kwargs.get("vocab")
+        merges = kwargs.get("merges")
+    
+        fast_tokenizer = None
+        if tokenizer_object is not None:
+            fast_tokenizer = copy.deepcopy(tokenizer_object)
+        elif fast_tokenizer_file is not None and os.path.isfile(fast_tokenizer_file):
+            # We have a serialization from tokenizers which let us directly build the backend
+            fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+        elif gguf_file is not None:
+            from .integrations.gguf import convert_gguf_tokenizer, get_gguf_tokenizer
+    
+            gguf_path = cached_file(kwargs.get("name_or_path", ""), gguf_file, **kwargs)
+            architecture, tokenizer_dict, tokenizer_config = get_gguf_tokenizer(gguf_path)
+            fast_tokenizer, additional_kwargs = convert_gguf_tokenizer(architecture, tokenizer_dict)
+            kwargs.update(tokenizer_config)
+            if len(additional_kwargs) > 0:
+                kwargs.update(additional_kwargs)
+        elif self._tokenizer is None and vocab is not None:
+            # Build from vocab/merges extracted by convert_to_native_format
+            if merges is not None:
+                vocab_dict = vocab if isinstance(vocab, dict) else {w: i for i, (w, _) in enumerate(vocab)}
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab_dict, merges=merges, fuse_unk=True, dropout=None))
+            elif isinstance(vocab, dict):
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab, merges=[], fuse_unk=True, dropout=None))
+            elif isinstance(vocab, list) and vocab and isinstance(vocab[0], (tuple, list)):
+                fast_tokenizer = TokenizerFast(Unigram(vocab=vocab, unk_id=kwargs.get("unk_id", 0)))
+        elif self._tokenizer is None:
+>           raise ValueError(
+                "Couldn't instantiate the backend tokenizer from one of: \n"
+                "(1) a `tokenizers` library serialization file, \n"
+                "(2) a slow tokenizer instance to convert or \n"
+                "(3) an equivalent slow tokenizer class to instantiate and convert. \n"
+                "You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one."
+            )
+E           ValueError: Couldn't instantiate the backend tokenizer from one of: 
+E           (1) a `tokenizers` library serialization file, 
+E           (2) a slow tokenizer instance to convert or 
+E           (3) an equivalent slow tokenizer class to instantiate and convert. 
+E           You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_tokenizers.py:422: ValueError
+=================================== FAILURES ===================================
+_ test_vllm_example_names_a_reasoning_close_its_tokenizer_writes [grpo/environmental/qwen4/vllm/qwen4-35b-a3b-exam-qa-lora-ep1.yaml] _
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+subtests = <_pytest.subtests.Subtests object at 0x2b46004417f0>
+
+    def test_vllm_example_names_a_reasoning_close_its_tokenizer_writes(subtests):
+        """A marker the tokenizer does not write (``</think>`` on Gemma 4, gpt-oss or Inkling 2) refuses a capped run at
+        trainer construction, after every rank has loaded the model. SGLang enforces no budget, so forces no close to
+        find."""
+        for config in ENV_GRPO_EXAMPLES:
+            with subtests.test(example_id(config)):
+                parsed = parser_for(script_for(config)).parse_yaml_file(str(config))
+                if parsed_field(parsed, "rollout_backend") == "sglang":
+                    continue
+>               tokenizer = load_cached_tokenizer(
+                    parsed_field(parsed, "model_name_or_path"),
+                    trust_remote_code=True,
+                    **resolve_tokenizer_subfolder_kwargs(parsed_field(parsed, "tokenizer_subfolder")),
+                )
+
+tests/cpu/config/test_examples_roster.py:344: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/common/tokenizers.py:75: in load_cached_tokenizer
+    tokenizer = try_cached_tokenizer(name, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/common/tokenizers.py:66: in try_cached_tokenizer
+    return AutoTokenizer.from_pretrained(name, local_files_only=True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py:1020: in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1779: in from_pretrained
+    return cls._from_pretrained(
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py:1973: in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'property' object has no attribute 'items'") raised in repr()] TokenizersBackend object at 0x2b45ff5dc380>
+args = ()
+kwargs = {'added_tokens_decoder': {}, 'is_local': False, 'local_files_only': True, 'name_or_path': 'Qwen/Qwen4-35B-A3B', ...}
+_json_truncation = None, _json_padding = None, tokenizer_object = None
+gguf_file = None, fast_tokenizer_file = None, added_tokens_decoder = {}
+add_prefix_space = False, vocab_file = None, vocab = None, merges = None
+
+    def __init__(self, *args, **kwargs):
+        # Truncation/padding dicts extracted from tokenizer.json by convert_to_native_format
+        # when a class with a custom __init__ rebuilds the backend tokenizer from scratch.
+        _json_truncation = kwargs.pop("_json_truncation", None)
+        _json_padding = kwargs.pop("_json_padding", None)
+        # Precompiled SentencePiece charsmap is already used by model-specific tokenizers
+        # (before calling super().__init__) and should not be stored in `init_kwargs` to keep the tokenizer  serializable.
+        kwargs.pop("_spm_precompiled_charsmap", None)
+    
+        tokenizer_object = kwargs.pop("tokenizer_object", None)
+        gguf_file = kwargs.pop("gguf_file", None)
+        fast_tokenizer_file = kwargs.pop("tokenizer_file", None)
+        # Note: added_tokens_decoder is NOT popped - it's passed to super().__init__() for processing
+        added_tokens_decoder = kwargs.get("added_tokens_decoder", {})
+        # Store add_prefix_space before super().__init__() to ensure it's not overridden
+        add_prefix_space = kwargs.get("add_prefix_space", False)
+        vocab_file = kwargs.get("vocab_file")
+    
+        vocab = kwargs.get("vocab")
+        merges = kwargs.get("merges")
+    
+        fast_tokenizer = None
+        if tokenizer_object is not None:
+            fast_tokenizer = copy.deepcopy(tokenizer_object)
+        elif fast_tokenizer_file is not None and os.path.isfile(fast_tokenizer_file):
+            # We have a serialization from tokenizers which let us directly build the backend
+            fast_tokenizer = TokenizerFast.from_file(fast_tokenizer_file)
+        elif gguf_file is not None:
+            from .integrations.gguf import convert_gguf_tokenizer, get_gguf_tokenizer
+    
+            gguf_path = cached_file(kwargs.get("name_or_path", ""), gguf_file, **kwargs)
+            architecture, tokenizer_dict, tokenizer_config = get_gguf_tokenizer(gguf_path)
+            fast_tokenizer, additional_kwargs = convert_gguf_tokenizer(architecture, tokenizer_dict)
+            kwargs.update(tokenizer_config)
+            if len(additional_kwargs) > 0:
+                kwargs.update(additional_kwargs)
+        elif self._tokenizer is None and vocab is not None:
+            # Build from vocab/merges extracted by convert_to_native_format
+            if merges is not None:
+                vocab_dict = vocab if isinstance(vocab, dict) else {w: i for i, (w, _) in enumerate(vocab)}
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab_dict, merges=merges, fuse_unk=True, dropout=None))
+            elif isinstance(vocab, dict):
+                fast_tokenizer = TokenizerFast(BPE(vocab=vocab, merges=[], fuse_unk=True, dropout=None))
+            elif isinstance(vocab, list) and vocab and isinstance(vocab[0], (tuple, list)):
+                fast_tokenizer = TokenizerFast(Unigram(vocab=vocab, unk_id=kwargs.get("unk_id", 0)))
+        elif self._tokenizer is None:
+>           raise ValueError(
+                "Couldn't instantiate the backend tokenizer from one of: \n"
+                "(1) a `tokenizers` library serialization file, \n"
+                "(2) a slow tokenizer instance to convert or \n"
+                "(3) an equivalent slow tokenizer class to instantiate and convert. \n"
+                "You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one."
+            )
+E           ValueError: Couldn't instantiate the backend tokenizer from one of: 
+E           (1) a `tokenizers` library serialization file, 
+E           (2) a slow tokenizer instance to convert or 
+E           (3) an equivalent slow tokenizer class to instantiate and convert. 
+E           You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+
+/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_tokenizers.py:422: ValueError
+________ test_vllm_example_names_a_reasoning_close_its_tokenizer_writes ________
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+contains 1 failed subtest
+----------------------------- Captured stderr call -----------------------------
+[INFO|training_args.py:1845] 2026-12-31 23:37:35,734 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:35,764 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:35,792 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:35,816 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:35,850 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:35,881 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:35,909 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:35,937 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:35,967 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:35,994 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,026 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,063 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,092 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,115 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,141 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,167 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,185 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,213 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,239 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,253 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,282 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,311 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,338 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,363 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,388 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,413 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,438 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,468 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,497 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,524 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,541 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,561 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,591 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,624 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,648 >> PyTorch: setting up devices
+[INFO|tokenization_auto.py:659] 2026-12-31 23:37:36,650 >> Could not locate the tokenizer configuration file, will try to use the model config instead.
+[INFO|training_args.py:1845] 2026-12-31 23:37:36,781 >> PyTorch: setting up devices
+__________ test_an_overwrite_counts_the_space_the_replaced_copy_frees __________
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw0/test_an_overwrite_counts_the_s0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2b6bde6db140>
+
+    def test_an_overwrite_counts_the_space_the_replaced_copy_frees(tmp_path, monkeypatch):
+        """A new copy that fits only once the old one is gone still replaces it."""
+        client, fake = _client()
+        local = _local_copy(tmp_path, size=1000)
+        fake._write(f"{KEY}/a.bin", b"n" * 600)
+        fake._write(f"{KEY}/b.bin", b"m" * 600)
+        monkeypatch.setattr(s3_client, "free_disk_bytes", _volume(tmp_path, capacity=1500))
+>       client.download_folder(KEY, str(local), overwrite=True)
+
+tests/cpu/data/test_s3_staged_push.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = S3Client(bucket='test-bucket', aws_access_key_id=None, aws_secret_access_key=None, endpoint_url=None, region_name=None)
+key = 'datasets/results'
+local_path = '/tmp/pytest-of-root/pytest-0/popen-gw0/test_an_overwrite_counts_the_s0/local'
+subfolder = None, overwrite = True, show_progress = False
+
+    def download_folder(
+        self,
+        key: str,
+        local_path: str,
+        subfolder: str | None = None,
+        overwrite: bool = True,
+        show_progress: bool = False,
+    ) -> str:
+        """Returns ``local_path``; an existing one raises unless ``overwrite``, which removes it only once the source is
+        listed and fits. A key with no file under it, a single object included, raises ``FileNotFoundError``; a folder
+        larger than the free space at ``local_path``, counting what removing the old copy frees, raises ``OSError``."""
+        full_key = self.full_key(key, subfolder)
+        s3_uri = self.s3_uri(key, subfolder)
+    
+        if not self.exists(key, subfolder):
+            raise FileNotFoundError(f"Folder not found: {s3_uri}")
+    
+        local_path = os.path.abspath(local_path)
+        replaces = os.path.exists(local_path)
+        if replaces and not overwrite:
+            raise FileExistsError(f"Local folder already exists: {local_path}. Use overwrite=True to replace.")
+        prefix = full_key.rstrip("/") + "/"
+        # A key ending in "/" is a folder marker (the S3 console's "Create folder"), not a file.
+        files_to_download = [
+            (obj["Key"], obj["Key"][len(prefix) :], obj["Size"])
+            for obj in self.list_prefix_objects(prefix)
+            if not obj["Key"].endswith("/")
+        ]
+        if not files_to_download:
+            raise FileNotFoundError(
+                f"No file under {s3_uri}/: the key names a single object or an empty folder, and a folder download "
+                f"fetches the files under it. Pass the key of the folder holding the files."
+            )
+        total_size = sum(size for _key, _relative_path, size in files_to_download)
+        free = free_disk_bytes(local_path) + (_freed_by_removal(local_path) if replaces else 0)
+        if total_size > free:
+>           raise OSError(
+                f"{s3_uri} holds {total_size / 1e9:.1f} GB but {local_path} has {free / 1e9:.1f} GB free"
+                f"{', counting the copy it would replace' if replaces else ''}. Free space there or download to a "
+                f"larger volume (for a training load's cache, HALO_S3_DATASET_CACHE_DIR)."
+            )
+E           OSError: s3://test-bucket/datasets/results holds 0.0 GB but /tmp/pytest-of-root/pytest-0/popen-gw0/test_an_overwrite_counts_the_s0/local has 0.0 GB free, counting the copy it would replace. Free space there or download to a larger volume (for a training load's cache, HALO_S3_DATASET_CACHE_DIR).
+
+halo/data/sources/s3_client.py:388: OSError
+_________ test_the_peak_follows_an_allocation_and_restarts_on_a_reset __________
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+    def test_the_peak_follows_an_allocation_and_restarts_on_a_reset():
+>       findings = probe_findings(f"BLOCK_GIB = {BLOCK_GIB}\nMARKER = {MARKER!r}\n{_PROBE}", MARKER)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/conventions/test_host_peak_rss.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+script = 'BLOCK_GIB = 0.25\nMARKER = \'FINDINGS:\'\n\nimport os\n\nos.sched_setaffinity(0, {min(os.sched_getaffinity(0))})\n\nf...he reset left the peak at {restarted:.3f} GiB after it reached {grown:.3f} GiB")\nprint(MARKER + "|".join(findings))\n'
+marker = 'FINDINGS:'
+
+    def probe_findings(script: str, marker: str) -> list[str]:
+        """Run ``script`` in a fresh interpreter at the repo root; return the findings its ``print(marker +
+        "|".join(findings))`` line reports. For a subject rebinding process-global state, which would leak into later
+        tests. A probe that dies or prints no marker raises."""
+        proc = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, cwd=REPO_ROOT, check=False)
+>       assert proc.returncode == 0, f"probe subprocess died:\n{proc.stdout}\n{proc.stderr}"
+               ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: probe subprocess died:
+E       
+E       Traceback (most recent call last):
+E         File "<string>", line 10, in <module>
+E         File "/root/halo-src/tests/common/memory.py", line 40, in reset_host_peak_rss
+E           pathlib.Path("/proc/self/clear_refs").write_text(_RESET_PEAK_RSS)
+E         File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+E           with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+E           return io.open(self, mode, buffering, encoding, errors, newline)
+E                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/proc/self/clear_refs'
+
+tests/common/repo.py:38: AssertionError
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 56 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:24
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:24
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:24
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:24
+  /usr/local/lib/python3.12/dist-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:25
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:25
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:25
+../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:25
+  /usr/local/lib/python3.12/dist-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+tests/cpu/config/test_examples_roster.py: 27 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/config/test_examples_roster.py: 20 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/config/test_examples_roster.py: 15 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/hf_argparser.py:380: FutureWarning: `pad_token` is deprecated and will be removed in v2.0.0. Set `tokenizer.pad_token` directly and pass it as `processing_class` to the trainer instead.
+    obj = dtype(**inputs)
+
+tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_can_be_pinned_reads_the_router_contract[bailing_moe-False]
+tests/cpu/config/test_examples_roster.py::test_some_example_model_is_cached
+tests/cpu/config/test_examples_roster.py::test_example_parallelism_shape_is_accepted
+tests/cpu/config/test_examples_roster.py::test_example_balancing_mode_matches_the_family_export_contract
+tests/cpu/config/test_examples_roster.py::test_moe_example_declares_the_reentrant_checkpointing_it_runs
+tests/cpu/config/test_examples_roster.py::test_example_max_length_fits_the_model_context_window
+tests/cpu/config/test_examples_roster.py::test_example_eval_batch_fits_the_dispatch_budget
+tests/cpu/config/test_examples_roster.py::test_example_parallelism_fits_the_model_shape
+  /usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_can_be_pinned_reads_the_router_contract[bailing_moe-False]
+  /usr/local/lib/python3.12/dist-packages/transformers/modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+    warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+
+tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_can_be_pinned_reads_the_router_contract[bailing_moe-False]
+  /usr/local/lib/python3.12/dist-packages/transformers/modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+    warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [11] tests/common/tokenizers.py:47: config mistralai/Ministral-3-8B-Instruct-2512-BF16 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [38] tests/common/tokenizers.py:47: config meta-models/Muse-Glimmer-30B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [33] tests/common/tokenizers.py:47: config Qwen/Qwen3.5-9B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [3] tests/common/tokenizers.py:47: config thinkingmachines/Inkling-2-Mini is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [4] tests/common/tokenizers.py:47: config poolside/Laguna-XS-2.1 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [3] tests/common/tokenizers.py:47: config mistralai/Ministral-3-14B-Instruct-2512-BF16 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [30] tests/common/tokenizers.py:47: config Qwen/Qwen3-4B-Instruct-2507 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [13] tests/common/tokenizers.py:47: config Qwen/Qwen3-8B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [23] tests/common/tokenizers.py:47: config Qwen/Qwen4-35B-A3B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [5] tests/common/tokenizers.py:47: config Zyphra/ZAYA1-8B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [8] tests/common/tokenizers.py:47: config zai-org/GLM-4.7-Flash is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [17] tests/common/tokenizers.py:47: config nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [71] tests/common/tokenizers.py:47: config Qwen/Qwen3.6-35B-A3B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [54] tests/common/tokenizers.py:47: config google/gemma-4-26B-A4B-it is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [47] tests/common/tokenizers.py:47: config unsloth/gpt-oss-20b-BF16 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [6] tests/common/tokenizers.py:47: config thinkingmachines/Inkling-2-Small is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [5] tests/common/tokenizers.py:47: config checkpoints/env-grpo-qwen3.6-35b-a3b-code-contests-full-ep1-stage1-codeforces/checkpoint-196 is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [5] tests/common/tokenizers.py:47: config checkpoints/env-grpo-qwen3.6-35b-a3b-code-contests-full-ep1-stage2-hard/checkpoint-200 is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [5] tests/common/tokenizers.py:47: config checkpoints/qwen3.6-35b-a3b-notes-sft-composite is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [5] tests/common/tokenizers.py:47: config checkpoints/env-grpo-qwen3.6-35b-a3b-code-contests-notes-no-thinking-full-ep1-stage1-codeforces/checkpoint-196 is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [5] tests/common/tokenizers.py:47: config checkpoints/env-grpo-qwen3.6-35b-a3b-code-contests-notes-no-thinking-full-ep1-stage2-hard/checkpoint-200 is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [5] tests/common/tokenizers.py:47: config Qwen/Qwen3.8-27B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [11] tests/common/tokenizers.py:47: config Qwen/Qwen3.8-Flash-Next is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [11] tests/common/tokenizers.py:47: config nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [3] tests/common/tokenizers.py:47: config CohereLabs/command-a-plus-05-2026-bf16 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [4] tests/common/tokenizers.py:47: config /mnt/models/DeepSeek-V4-Flash-BF16 is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [4] tests/common/tokenizers.py:47: config /mnt/models/GLM-5.3-Flash-BF16 is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [5] tests/common/tokenizers.py:47: config openai/gpt-oss-20b is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [5] tests/common/tokenizers.py:47: config thinkingmachines/Inkling-Small is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [3] tests/common/tokenizers.py:47: config LiquidAI/LFM2.5-8B-A1B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [3] tests/common/tokenizers.py:47: config /mnt/models/Mistral-Small-4-119B-BF16 is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [4] tests/common/tokenizers.py:47: config Qwen/Qwen3.5-122B-A10B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [4] tests/common/tokenizers.py:47: config Qwen/Qwen3.5-35B-A3B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [4] tests/common/tokenizers.py:47: config stepfun-ai/Step-3.7-Flash is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [2] tests/common/tokenizers.py:47: config LiquidAI/LFM2.5-1.2B-Instruct is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [3] tests/common/tokenizers.py:47: config LiquidAI/LFM2.5-VL-1.6B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [3] tests/common/tokenizers.py:47: config Qwen/Qwen3-Embedding-4B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-4B-Instruct-2507 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [4] tests/common/tokenizers.py:47: tokenizer google/gemma-4-26B-A4B-it is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [4] tests/common/tokenizers.py:47: tokenizer unsloth/gpt-oss-20b-BF16 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [2] tests/common/tokenizers.py:47: tokenizer thinkingmachines/Inkling-2-Small is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [1] tests/common/tokenizers.py:47: tokenizer meta-models/Muse-Glimmer-30B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [8] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.6-35B-A3B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [1] tests/common/tokenizers.py:47: tokenizer checkpoints/env-grpo-qwen3.6-35b-a3b-code-contests-full-ep1-stage1-codeforces/checkpoint-196 is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [1] tests/common/tokenizers.py:47: tokenizer checkpoints/env-grpo-qwen3.6-35b-a3b-code-contests-full-ep1-stage2-hard/checkpoint-200 is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [1] tests/common/tokenizers.py:47: tokenizer checkpoints/qwen3.6-35b-a3b-notes-sft-composite is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [4] tests/common/tokenizers.py:47: config unsloth/Muse-Spark-Open-816B-A42B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [1] tests/common/tokenizers.py:47: tokenizer checkpoints/env-grpo-qwen3.6-35b-a3b-code-contests-notes-no-thinking-full-ep1-stage1-codeforces/checkpoint-196 is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [1] tests/common/tokenizers.py:47: tokenizer checkpoints/env-grpo-qwen3.6-35b-a3b-code-contests-notes-no-thinking-full-ep1-stage2-hard/checkpoint-200 is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.8-27B is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.8-Flash-Next is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [3] tests/common/tokenizers.py:47: config /mnt/models/deepseek-v4-tiny is not on this host
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [2] tests/common/tokenizers.py:47: config openai/gpt-oss-120b is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [3] tests/common/tokenizers.py:47: config poolside/Laguna-S-2.1 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [2] tests/common/tokenizers.py:47: config unsloth/Muse-Spark-Open-816B-A42B-NVFP4 is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [3] tests/common/tokenizers.py:47: config Qwen/Qwen3-Next-80B-A3B-Instruct is not in the local HF cache
+SUBSKIPPED[preference/ministral3/dpo-ministral3-8b-tulu3-prefmix.yaml] [81] tests/cpu/config/test_examples_roster.py:552: no expert dispatch, or a run that declares no row length
+ERROR tests/cpu/config/test_qwen4_reasoning_template.py::test_the_budget_markers_are_single_special_tokens_the_trainer_resolves
+ERROR tests/cpu/config/test_qwen4_reasoning_template.py::test_every_level_it_takes_ends_the_prompt_on_the_open_block[None]
+ERROR tests/cpu/config/test_qwen4_reasoning_template.py::test_every_level_it_takes_ends_the_prompt_on_the_open_block[low]
+ERROR tests/cpu/config/test_qwen4_reasoning_template.py::test_every_level_it_takes_ends_the_prompt_on_the_open_block[high]
+ERROR tests/cpu/config/test_qwen4_reasoning_template.py::test_low_and_high_are_told_apart_and_medium_is_refused
+ERROR tests/cpu/config/test_qwen4_reasoning_template.py::test_thinking_off_closes_the_block_and_takes_no_level
+ERROR tests/cpu/config/test_qwen4_reasoning_template.py::test_a_budget_cut_turn_keeps_its_close_in_the_scored_ids_at_ratio_zero[budget_cut]
+ERROR tests/cpu/config/test_qwen4_reasoning_template.py::test_a_budget_cut_turn_keeps_its_close_in_the_scored_ids_at_ratio_zero[closed_by_the_model]
+SUBFAILED[grpo/environmental/qwen4/vllm/qwen4-35b-a3b-exam-qa-lora-ep1.yaml] tests/cpu/config/test_examples_roster.py::test_vllm_example_names_a_reasoning_close_its_tokenizer_writes
+FAILED tests/cpu/config/test_examples_roster.py::test_vllm_example_names_a_reasoning_close_its_tokenizer_writes
+FAILED tests/cpu/data/test_s3_staged_push.py::test_an_overwrite_counts_the_space_the_replaced_copy_frees
+FAILED tests/cpu/conventions/test_host_peak_rss.py::test_the_peak_follows_an_allocation_and_restarts_on_a_reset
+4 failed, 137 passed, 590 skipped, 152 warnings, 8 errors, 1088 subtests passed in 69.74s (0:01:09)

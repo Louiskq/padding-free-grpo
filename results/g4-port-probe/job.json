@@ -1,0 +1,9 @@
+{
+ "name": "g4-port-probe",
+ "commit": "b6766c9274f2c5a2bc88ba56a2eded6973ef9c38",
+ "command": "cat /proc/sys/net/ipv4/ip_local_port_range; sysctl -w net.ipv4.ip_local_port_range=\"32768 60999\"; echo \"32768 60999\" > /proc/sys/net/ipv4/ip_local_port_range; cat /proc/sys/net/ipv4/ip_local_port_range; nproc; pytest -m cpu -q tests/cpu/grpo/test_row_spans_stash.py 2>&1 | tail -4",
+ "gpu": "none",
+ "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+ "exit_code": 0,
+ "container_seconds": 136.6
+}

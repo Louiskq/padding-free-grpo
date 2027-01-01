@@ -1,0 +1,9 @@
+{
+ "name": "g4-suite-c-7",
+ "commit": "ba8b504f92c82d7777fc76df3137c7124a9c66e8",
+ "command": "sysctl -qw net.ipv4.ip_local_port_range=\"32768 60999\"; pytest -m cpu -q -n 4 $(find tests/cpu/grpo tests/cpu/conventions tests/cpu/config tests/cpu/data tests/cpu/trainers -name \"test_*.py\" | sort | awk \"NR % 10 == 7\")",
+ "gpu": "none",
+ "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+ "exit_code": 1,
+ "container_seconds": 472.7
+}

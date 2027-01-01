@@ -1,0 +1,354 @@
+bringing up nodes...
+bringing up nodes...
+
+....F.F.FFF.FF                                                           [100%]
+=================================== FAILURES ===================================
+_ test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-two_ranks] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_each_rank_starts_with_tor0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2b406f8f36b0>
+exported = '3', threads = 3, world_size = 2
+
+    @pytest.mark.parametrize("world_size", [1, WORLD_SIZE], ids=["one_rank", "two_ranks"])
+    @pytest.mark.parametrize(("exported", "threads"), [(None, 1), ("3", 3)], ids=["torchrun_default", "caller_export"])
+    def test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them(
+        tmp_path, monkeypatch, exported, threads, world_size
+    ):
+        """One rank too: several one-rank spawns under xdist would each start a pool the size of the host."""
+        if exported is None:
+            monkeypatch.delenv("OMP_NUM_THREADS", raising=False)
+        else:
+            monkeypatch.setenv("OMP_NUM_THREADS", exported)
+        run_gloo_ranks(_thread_counts, world_size, str(tmp_path))
+        records = [json.loads((tmp_path / f"rank{rank}.json").read_text()) for rank in range(world_size)]
+>       assert records == [{"before": threads, "after": threads, "omp": str(threads)}] * world_size, records
+E       AssertionError: [{'after': 4, 'before': 4, 'omp': '3'}, {'after': 4, 'before': 4, 'omp': '3'}]
+E       assert [{'after': 4,..., 'omp': '3'}] == [{'after': 3,..., 'omp': '3'}]
+E         
+E         At index 0 diff: {'before': 4, 'after': 4, 'omp': '3'} != {'before': 3, 'after': 3, 'omp': '3'}
+E         Use -v to get more diff
+
+tests/cpu/conventions/test_gloo_harness.py:86: AssertionError
+_ test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-two_ranks] _
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw1/test_each_rank_starts_with_tor0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2ad146a7fb30>
+exported = None, threads = 1, world_size = 2
+
+    @pytest.mark.parametrize("world_size", [1, WORLD_SIZE], ids=["one_rank", "two_ranks"])
+    @pytest.mark.parametrize(("exported", "threads"), [(None, 1), ("3", 3)], ids=["torchrun_default", "caller_export"])
+    def test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them(
+        tmp_path, monkeypatch, exported, threads, world_size
+    ):
+        """One rank too: several one-rank spawns under xdist would each start a pool the size of the host."""
+        if exported is None:
+            monkeypatch.delenv("OMP_NUM_THREADS", raising=False)
+        else:
+            monkeypatch.setenv("OMP_NUM_THREADS", exported)
+        run_gloo_ranks(_thread_counts, world_size, str(tmp_path))
+        records = [json.loads((tmp_path / f"rank{rank}.json").read_text()) for rank in range(world_size)]
+>       assert records == [{"before": threads, "after": threads, "omp": str(threads)}] * world_size, records
+E       AssertionError: [{'after': 4, 'before': 4, 'omp': '1'}, {'after': 4, 'before': 4, 'omp': '1'}]
+E       assert [{'after': 4,..., 'omp': '1'}] == [{'after': 1,..., 'omp': '1'}]
+E         
+E         At index 0 diff: {'before': 4, 'after': 4, 'omp': '1'} != {'before': 1, 'after': 1, 'omp': '1'}
+E         Use -v to get more diff
+
+tests/cpu/conventions/test_gloo_harness.py:86: AssertionError
+_ test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-one_rank] _
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw1/test_each_rank_starts_with_tor1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2ad20c695dc0>
+exported = '3', threads = 3, world_size = 1
+
+    @pytest.mark.parametrize("world_size", [1, WORLD_SIZE], ids=["one_rank", "two_ranks"])
+    @pytest.mark.parametrize(("exported", "threads"), [(None, 1), ("3", 3)], ids=["torchrun_default", "caller_export"])
+    def test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them(
+        tmp_path, monkeypatch, exported, threads, world_size
+    ):
+        """One rank too: several one-rank spawns under xdist would each start a pool the size of the host."""
+        if exported is None:
+            monkeypatch.delenv("OMP_NUM_THREADS", raising=False)
+        else:
+            monkeypatch.setenv("OMP_NUM_THREADS", exported)
+        run_gloo_ranks(_thread_counts, world_size, str(tmp_path))
+        records = [json.loads((tmp_path / f"rank{rank}.json").read_text()) for rank in range(world_size)]
+>       assert records == [{"before": threads, "after": threads, "omp": str(threads)}] * world_size, records
+E       AssertionError: [{'after': 4, 'before': 4, 'omp': '3'}]
+E       assert [{'after': 4,..., 'omp': '3'}] == [{'after': 3,..., 'omp': '3'}]
+E         
+E         At index 0 diff: {'before': 4, 'after': 4, 'omp': '3'} != {'before': 3, 'after': 3, 'omp': '3'}
+E         Use -v to get more diff
+
+tests/cpu/conventions/test_gloo_harness.py:86: AssertionError
+_ test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-one_rank] _
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw0/test_each_rank_starts_with_tor0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2ae0ba0aaf60>
+exported = None, threads = 1, world_size = 1
+
+    @pytest.mark.parametrize("world_size", [1, WORLD_SIZE], ids=["one_rank", "two_ranks"])
+    @pytest.mark.parametrize(("exported", "threads"), [(None, 1), ("3", 3)], ids=["torchrun_default", "caller_export"])
+    def test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them(
+        tmp_path, monkeypatch, exported, threads, world_size
+    ):
+        """One rank too: several one-rank spawns under xdist would each start a pool the size of the host."""
+        if exported is None:
+            monkeypatch.delenv("OMP_NUM_THREADS", raising=False)
+        else:
+            monkeypatch.setenv("OMP_NUM_THREADS", exported)
+        run_gloo_ranks(_thread_counts, world_size, str(tmp_path))
+        records = [json.loads((tmp_path / f"rank{rank}.json").read_text()) for rank in range(world_size)]
+>       assert records == [{"before": threads, "after": threads, "omp": str(threads)}] * world_size, records
+E       AssertionError: [{'after': 4, 'before': 4, 'omp': '1'}]
+E       assert [{'after': 4,..., 'omp': '1'}] == [{'after': 1,..., 'omp': '1'}]
+E         
+E         At index 0 diff: {'before': 4, 'after': 4, 'omp': '1'} != {'before': 1, 'after': 1, 'omp': '1'}
+E         Use -v to get more diff
+
+tests/cpu/conventions/test_gloo_harness.py:86: AssertionError
+___ test_a_rank_whose_main_thread_waits_on_the_host_still_reports_its_stacks ___
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2b406f391c40>
+
+    def test_a_rank_whose_main_thread_waits_on_the_host_still_reports_its_stacks(monkeypatch):
+        """A signal sent to the process would wait for the main thread to leave D, past the kill."""
+        monkeypatch.setattr(gloo, "GLOO_STALL_TIMEOUT_S", 4.0)
+        with pytest.raises(TimeoutError, match=r"rank\(s\) \[0, 1\] of 2 used under 1% of a core") as raised:
+            run_gloo_ranks(
+                _recv_from_a_peer_held_in_uninterruptible_sleep, WORLD_SIZE, pg_timeout=datetime.timedelta(seconds=30)
+            )
+>       assert re.search(r"^rank 1: main thread D ", str(raised.value), flags=re.M), str(raised.value)
+E       AssertionError: _recv_from_a_peer_held_in_uninterruptible_sleep: rank(s) [0, 1] of 2 used under 1% of a core for 4.0s: waiting in a collective, a store wait, a lock or a poll that no peer will end, or crashed and not yet exited; killed
+E         rank 0: gone
+E         Current thread 0x00002b36836a8300 (most recent call first):
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2662 in recv
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 83 in wrapper
+E           File "/root/halo-src/tests/cpu/conventions/test_gloo_harness.py", line 220 in _recv_from_a_peer_held_in_uninterruptible_sleep
+E           File "/root/halo-src/tests/common/gloo.py", line 175 in _gloo_rank
+E           File "/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py", line 87 in _wrap
+E           File "/usr/lib/python3.12/multiprocessing/process.py", line 108 in run
+E           File "/usr/lib/python3.12/multiprocessing/process.py", line 314 in _bootstrap
+E           File "/usr/lib/python3.12/multiprocessing/spawn.py", line 135 in _main
+E           File "/usr/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main
+E           File "<string>", line 1 in <module>
+E         rank 1: gone
+E         Thread 0x00002b2c9e637300 (most recent call first):
+E           File "/root/halo-src/tests/cpu/conventions/test_gloo_harness.py", line 226 in _recv_from_a_peer_held_in_uninterruptible_sleep
+E           File "/root/halo-src/tests/common/gloo.py", line 175 in _gloo_rank
+E           File "/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py", line 87 in _wrap
+E           File "/usr/lib/python3.12/multiprocessing/process.py", line 108 in run
+E           File "/usr/lib/python3.12/multiprocessing/process.py", line 314 in _bootstrap
+E           File "/usr/lib/python3.12/multiprocessing/spawn.py", line 135 in _main
+E           File "/usr/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main
+E           File "<string>", line 1 in <module>
+E       assert None
+E        +  where None = <function search at 0x2b3fa8556200>('^rank 1: main thread D ', '_recv_from_a_peer_held_in_uninterruptible_sleep: rank(s) [0, 1] of 2 used under 1% of a core for 4.0s: waiting in a c...\n  File "/usr/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main\n  File "<string>", line 1 in <module>', flags=re.MULTILINE)
+E        +    where <function search at 0x2b3fa8556200> = re.search
+E        +    and   '_recv_from_a_peer_held_in_uninterruptible_sleep: rank(s) [0, 1] of 2 used under 1% of a core for 4.0s: waiting in a c...\n  File "/usr/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main\n  File "<string>", line 1 in <module>' = str(TimeoutError('_recv_from_a_peer_held_in_uninterruptible_sleep: rank(s) [0, 1] of 2 used under 1% of a core for 4.0s: w...n  File "/usr/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main\n  File "<string>", line 1 in <module>'))
+E        +      where TimeoutError('_recv_from_a_peer_held_in_uninterruptible_sleep: rank(s) [0, 1] of 2 used under 1% of a core for 4.0s: w...n  File "/usr/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main\n  File "<string>", line 1 in <module>') = <ExceptionInfo TimeoutError('_recv_from_a_peer_held_in_uninterruptible_sleep: rank(s) [0, 1] of 2 used under 1% of a c.../usr/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main\n  File "<string>", line 1 in <module>') tblen=3>.value
+E        +    and   re.MULTILINE = re.M
+
+tests/cpu/conventions/test_gloo_harness.py:236: AssertionError
+_ test_ranks_waiting_on_a_peer_that_polls_without_end_are_killed_at_the_stall_bound _
+[gw3] linux -- Python 3.12.3 /usr/bin/python
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2ba851d46630>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw3/test_ranks_waiting_on_a_peer_t0')
+
+    def test_ranks_waiting_on_a_peer_that_polls_without_end_are_killed_at_the_stall_bound(monkeypatch, tmp_path):
+        """The poller ticks more often than the bound, so a rule counting any CPU at all never sees the run stop and the
+        collective times out instead. The error holds where each rank stood."""
+        monkeypatch.setattr(gloo, "GLOO_STALL_TIMEOUT_S", 4.0)
+        with pytest.raises(TimeoutError, match=r"rank\(s\) \[0, 1\] of 2 used under 1% of a core for 4.0s") as raised:
+>           run_gloo_ranks(
+                _recv_from_a_peer_that_polls_without_end,
+                WORLD_SIZE,
+                str(tmp_path),
+                pg_timeout=datetime.timedelta(seconds=30),
+            )
+
+tests/cpu/conventions/test_gloo_harness.py:177: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/common/gloo.py:250: in run_gloo_ranks
+    _watch(context, worker, nprocs, stack_readers)
+tests/common/gloo.py:197: in _watch
+    while not context.join(timeout=_STALL_POLL_S):
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.multiprocessing.spawn.ProcessContext object at 0x2ba8516abe30>
+timeout = 1.0, grace_period = None
+
+    def join(self, timeout: float | None = None, grace_period: float | None = None):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode < 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"<Unknown signal {-exitcode}>"
+                raise ProcessExitedException(
+                    f"process {error_index:d} terminated with signal {name}",
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+                raise ProcessExitedException(
+                    f"process {error_index:d} terminated with exit code {exitcode:d}",
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+    
+        with open(self.error_files[error_index], "rb") as fh:
+            original_trace = pickle.load(fh)
+        msg = f"\n\n-- Process {error_index:d} terminated with the following error:\n"
+        msg += original_trace
+>       raise ProcessRaisedException(msg, error_index, failed_process.pid)
+E       torch.multiprocessing.spawn.ProcessRaisedException: 
+E       
+E       -- Process 0 terminated with the following error:
+E       Traceback (most recent call last):
+E         File "/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py", line 87, in _wrap
+E           fn(i, *args)
+E         File "/root/halo-src/tests/common/gloo.py", line 175, in _gloo_rank
+E           worker(rank, *args)
+E         File "/root/halo-src/tests/cpu/conventions/test_gloo_harness.py", line 154, in _recv_from_a_peer_that_polls_without_end
+E           dist.recv(torch.zeros(1), src=1)
+E         File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 83, in wrapper
+E           return func(*args, **kwargs)
+E                  ^^^^^^^^^^^^^^^^^^^^^
+E         File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2662, in recv
+E           work.wait()
+E       RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/unbound_buffer.cc:78] Timed out waiting 30000ms for recv operation to complete
+
+/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py:211: ProcessRaisedException
+----------------------------- Captured stderr call -----------------------------
+W1231 23:37:20.397000 51 torch/multiprocessing/spawn.py:165] Terminating process 89 via signal SIGTERM
+_________ test_a_rank_held_writing_its_stderr_still_reports_its_stacks _________
+[gw3] linux -- Python 3.12.3 /usr/bin/python
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2ba851d8c0b0>
+
+    def test_a_rank_held_writing_its_stderr_still_reports_its_stacks(monkeypatch):
+        """Stacks a rank wrote to its stderr would queue behind the write that holds it."""
+        monkeypatch.setattr(gloo, "GLOO_STALL_TIMEOUT_S", 4.0)
+        with pytest.raises(TimeoutError, match=r"rank\(s\) \[0, 1\] of 2 used under 1% of a core") as raised:
+            run_gloo_ranks(
+                _recv_from_a_peer_held_writing_its_stderr, WORLD_SIZE, pg_timeout=datetime.timedelta(seconds=30)
+            )
+>       _where_each_rank_stood(raised.value, "_recv_from_a_peer_held_writing_its_stderr")
+
+tests/cpu/conventions/test_gloo_harness.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+error = TimeoutError('_recv_from_a_peer_held_writing_its_stderr: rank(s) [0, 1] of 2 used under 1% of a core for 4.0s: waiting...n  File "/usr/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main\n  File "<string>", line 1 in <module>')
+worker = '_recv_from_a_peer_held_writing_its_stderr'
+
+    def _where_each_rank_stood(error: TimeoutError, worker: str) -> None:
+        """The error names each rank's thread states, then holds its stacks, the worker's frame once."""
+        sections = re.split(r"^rank (\d+): ", str(error), flags=re.M)[1:]
+        assert sections[::2] == [str(rank) for rank in range(WORLD_SIZE)], str(error)
+        for section in sections[1::2]:
+>           assert re.match(r"main thread [RSD] \S+; others \d+x [RSD] ", section), section
+E           AssertionError: gone
+E             Current thread 0x00002b6e84f2a300 (most recent call first):
+E               File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2662 in recv
+E               File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 83 in wrapper
+E               File "/root/halo-src/tests/cpu/conventions/test_gloo_harness.py", line 193 in _recv_from_a_peer_held_writing_its_stderr
+E               File "/root/halo-src/tests/common/gloo.py", line 175 in _gloo_rank
+E               File "/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py", line 87 in _wrap
+E               File "/usr/lib/python3.12/multiprocessing/process.py", line 108 in run
+E               File "/usr/lib/python3.12/multiprocessing/process.py", line 314 in _bootstrap
+E               File "/usr/lib/python3.12/multiprocessing/spawn.py", line 135 in _main
+E               File "/usr/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main
+E               File "<string>", line 1 in <module>
+E             
+E           assert None
+E            +  where None = <function match at 0x2ba78a7d1bc0>('main thread [RSD] \\S+; others \\d+x [RSD] ', 'gone\nCurrent thread 0x00002b6e84f2a300 (most recent call first):\n  File "/usr/local/lib/python3.12/dist-packages/to...  File "/usr/lib/python3.12/multiprocessing/spawn.py", line 122 in spawn_main\n  File "<string>", line 1 in <module>\n')
+E            +    where <function match at 0x2ba78a7d1bc0> = re.match
+
+tests/cpu/conventions/test_gloo_harness.py:168: AssertionError
+=========================== short test summary info ============================
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-two_ranks]
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-two_ranks]
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-one_rank]
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-one_rank]
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_a_rank_whose_main_thread_waits_on_the_host_still_reports_its_stacks
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_ranks_waiting_on_a_peer_that_polls_without_end_are_killed_at_the_stall_bound
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_a_rank_held_writing_its_stderr_still_reports_its_stacks
+7 failed, 7 passed in 50.31s

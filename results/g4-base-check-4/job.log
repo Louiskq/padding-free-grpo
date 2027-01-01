@@ -1,0 +1,460 @@
+bringing up nodes...
+bringing up nodes...
+
+...........................................sssssssssssss.sssssssssssssss [ 68%]
+sssssssssssssssssss.ssFss..F...F.                                        [100%]
+=================================== FAILURES ===================================
+____________ test_one_pass_builds_one_student_gradient_plane_fewer _____________
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+    def test_one_pass_builds_one_student_gradient_plane_fewer():
+        """Two passes hold the divergence's student gradient while building the cross-entropy's, about one plane more."""
+>       one_pass = _peak_gradient_planes_in_a_fresh_process(True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_distillation_token_divergence.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+one_pass = True
+
+    def _peak_gradient_planes_in_a_fresh_process(one_pass: bool) -> float:
+        """Raises with the exit code when the process dies without an answer, which a pool waits on forever."""
+        context = multiprocessing.get_context("spawn")
+        receiver, sender = context.Pipe(duplex=False)
+        process = context.Process(target=_send_peak_gradient_planes, args=(sender, one_pass))
+        process.start()
+        sender.close()
+        try:
+            return receiver.recv()
+        except EOFError:
+            process.join()
+>           raise RuntimeError(f"the measuring process exited with code {process.exitcode} before it answered") from None
+E           RuntimeError: the measuring process exited with code 1 before it answered
+
+tests/cpu/trainers/test_distillation_token_divergence.py:233: RuntimeError
+----------------------------- Captured stdout call -----------------------------
+12/31/2026 23:37:52 - WARNING - bitsandbytes.backends.cpu.ops - Failed to load CPU gemm_4bit_forward from kernels-community: A kernel version or revision must be specified. Use `version=<major>` for a stable kernel API version or `revision=<branch/tag/commit>` for an explicit Hub revision. See: https://huggingface.co/docs/kernels/migration. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+Process SpawnProcess-1:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/root/halo-src/tests/cpu/trainers/test_distillation_token_divergence.py", line 219, in _send_peak_gradient_planes
+    sender.send(_peak_gradient_planes(one_pass))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/tests/cpu/trainers/test_distillation_token_divergence.py", line 202, in _peak_gradient_planes
+    reset_host_peak_rss()
+  File "/root/halo-src/tests/common/memory.py", line 40, in reset_host_peak_rss
+    pathlib.Path("/proc/self/clear_refs").write_text(_RESET_PEAK_RSS)
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/self/clear_refs'
+_ test_dpo_shards_of_two_forms_across_ranks_raise_on_every_rank[text-beside-messages] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_dpo_shards_of_two_forms_a0')
+case = 'text-beside-messages'
+
+    @pytest.mark.parametrize("case", ["text-beside-messages", "text-beside-unprompted-text"])
+    def test_dpo_shards_of_two_forms_across_ranks_raise_on_every_rank(tmp_path, case):
+        """Rank 0's shard holds TRL's text form, and rank 1's message pairs or text with no prompt column. The DPO trainer
+        tokenizes text in its own map, passes message pairs to TRL's preparation, whose collectives differ, and refuses
+        text with no prompt, so a rank would wait or raise alone."""
+>       for rank, outcome in enumerate(_run_refusal_ranks(tmp_path, case)):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_trl_prep_message_keys.py:776: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/trainers/test_trl_prep_message_keys.py:765: in _run_refusal_ranks
+    run_gloo_ranks(
+tests/common/gloo.py:250: in run_gloo_ranks
+    _watch(context, worker, nprocs, stack_readers)
+tests/common/gloo.py:197: in _watch
+    while not context.join(timeout=_STALL_POLL_S):
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.multiprocessing.spawn.ProcessContext object at 0x2b1c8d795730>
+timeout = 1.0, grace_period = None
+
+    def join(self, timeout: float | None = None, grace_period: float | None = None):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode < 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"<Unknown signal {-exitcode}>"
+                raise ProcessExitedException(
+                    f"process {error_index:d} terminated with signal {name}",
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+>               raise ProcessExitedException(
+                    f"process {error_index:d} terminated with exit code {exitcode:d}",
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+E               torch.multiprocessing.spawn.ProcessExitedException: process 0 terminated with exit code 1
+
+/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py:200: ProcessExitedException
+----------------------------- Captured stdout call -----------------------------
+12/31/2026 23:37:56 - WARNING - bitsandbytes.backends.cpu.ops - Failed to load CPU gemm_4bit_forward from kernels-community: A kernel version or revision must be specified. Use `version=<major>` for a stable kernel API version or `revision=<branch/tag/commit>` for an explicit Hub revision. See: https://huggingface.co/docs/kernels/migration. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+12/31/2026 23:37:56 - WARNING - bitsandbytes.backends.cpu.ops - Failed to load CPU gemm_4bit_forward from kernels-community: A kernel version or revision must be specified. Use `version=<major>` for a stable kernel API version or `revision=<branch/tag/commit>` for an explicit Hub revision. See: https://huggingface.co/docs/kernels/migration. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+Process SpawnProcess-2:
+Process SpawnProcess-1:
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py", line 87, in _wrap
+    fn(i, *args)
+  File "/root/halo-src/tests/common/gloo.py", line 175, in _gloo_rank
+    worker(rank, *args)
+  File "/root/halo-src/tests/cpu/trainers/test_trl_prep_message_keys.py", line 746, in _refusal_worker
+    tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+    skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+  File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+    pytest.skip(f"{what} {reference} is not {where}{lacking}")
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+    raise Skipped(msg=reason, allow_module_level=allow_module_level)
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py", line 87, in _wrap
+    fn(i, *args)
+  File "/root/halo-src/tests/common/gloo.py", line 175, in _gloo_rank
+    worker(rank, *args)
+  File "/root/halo-src/tests/cpu/trainers/test_trl_prep_message_keys.py", line 746, in _refusal_worker
+    tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+    skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+  File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+    pytest.skip(f"{what} {reference} is not {where}{lacking}")
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+    raise Skipped(msg=reason, allow_module_level=allow_module_level)
+Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+W1231 23:38:03.914000 48 torch/multiprocessing/spawn.py:165] Terminating process 222 via signal SIGTERM
+_ test_dpo_shards_of_two_forms_across_ranks_raise_on_every_rank[text-beside-unprompted-text] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_dpo_shards_of_two_forms_a1')
+case = 'text-beside-unprompted-text'
+
+    @pytest.mark.parametrize("case", ["text-beside-messages", "text-beside-unprompted-text"])
+    def test_dpo_shards_of_two_forms_across_ranks_raise_on_every_rank(tmp_path, case):
+        """Rank 0's shard holds TRL's text form, and rank 1's message pairs or text with no prompt column. The DPO trainer
+        tokenizes text in its own map, passes message pairs to TRL's preparation, whose collectives differ, and refuses
+        text with no prompt, so a rank would wait or raise alone."""
+>       for rank, outcome in enumerate(_run_refusal_ranks(tmp_path, case)):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_trl_prep_message_keys.py:776: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/trainers/test_trl_prep_message_keys.py:765: in _run_refusal_ranks
+    run_gloo_ranks(
+tests/common/gloo.py:250: in run_gloo_ranks
+    _watch(context, worker, nprocs, stack_readers)
+tests/common/gloo.py:197: in _watch
+    while not context.join(timeout=_STALL_POLL_S):
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.multiprocessing.spawn.ProcessContext object at 0x2b1c8d711640>
+timeout = 1.0, grace_period = None
+
+    def join(self, timeout: float | None = None, grace_period: float | None = None):
+        r"""Join one or more processes within spawn context.
+    
+        Attempt to join one or more processes in this spawn context.
+        If one of them exited with a non-zero exit status, this function
+        kills the remaining processes (optionally with a grace period)
+        and raises an exception with the cause of the first process exiting.
+    
+        Returns ``True`` if all processes have been joined successfully,
+        ``False`` if there are more processes that need to be joined.
+    
+        Args:
+            timeout (float): Wait this long (in seconds) before giving up on waiting.
+            grace_period (float): When any processes fail, wait this long (in seconds)
+                for others to shutdown gracefully before terminating them. If they
+                still don't exit, wait another grace period before killing them.
+        """
+        # Ensure this function can be called even when we're done.
+        if len(self.sentinels) == 0:
+            return True
+    
+        # Wait for any process to fail or all of them to succeed.
+        ready = multiprocessing.connection.wait(
+            self.sentinels.keys(),
+            timeout=timeout,
+        )
+    
+        error_index = None
+        for sentinel in ready:
+            index = self.sentinels.pop(sentinel)
+            process = self.processes[index]
+            process.join()
+            if process.exitcode != 0:
+                error_index = index
+                break
+    
+        # Return if there was no error.
+        if error_index is None:
+            # Return whether or not all processes have been joined.
+            return len(self.sentinels) == 0
+        # An error occurred. Clean-up all processes before returning.
+        # First, allow a grace period for processes to shutdown themselves.
+        if grace_period is not None:
+            self._join_procs_with_timeout(grace_period)
+        # Then, terminate processes that are still alive. Try SIGTERM first.
+        for process in self.processes:
+            if process.is_alive():
+                log.warning("Terminating process %s via signal SIGTERM", process.pid)
+                process.terminate()
+    
+        # Try SIGKILL if the process isn't going down after another grace_period.
+        # The reason is related to python signal handling is limited
+        # to main thread and if that is in c/c++ land and stuck it won't
+        # to handle it. We have seen processes getting stuck not handling
+        # SIGTERM for the above reason.
+        self._join_procs_with_timeout(30 if grace_period is None else grace_period)
+        for process in self.processes:
+            if process.is_alive():
+                log.warning(
+                    "Unable to shutdown process %s via SIGTERM , forcefully exiting via SIGKILL",
+                    process.pid,
+                )
+                process.kill()
+            process.join()
+    
+        # The file will only be created if the process crashed.
+        failed_process = self.processes[error_index]
+        if not os.access(self.error_files[error_index], os.R_OK):
+            exitcode = self.processes[error_index].exitcode
+            if exitcode < 0:
+                try:
+                    name = signal.Signals(-exitcode).name
+                except ValueError:
+                    name = f"<Unknown signal {-exitcode}>"
+                raise ProcessExitedException(
+                    f"process {error_index:d} terminated with signal {name}",
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                    signal_name=name,
+                )
+            else:
+>               raise ProcessExitedException(
+                    f"process {error_index:d} terminated with exit code {exitcode:d}",
+                    error_index=error_index,
+                    error_pid=failed_process.pid,
+                    exit_code=exitcode,
+                )
+E               torch.multiprocessing.spawn.ProcessExitedException: process 0 terminated with exit code 1
+
+/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py:200: ProcessExitedException
+----------------------------- Captured stdout call -----------------------------
+12/31/2026 23:38:38 - WARNING - bitsandbytes.backends.cpu.ops - Failed to load CPU gemm_4bit_forward from kernels-community: A kernel version or revision must be specified. Use `version=<major>` for a stable kernel API version or `revision=<branch/tag/commit>` for an explicit Hub revision. See: https://huggingface.co/docs/kernels/migration. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+12/31/2026 23:38:38 - WARNING - bitsandbytes.backends.cpu.ops - Failed to load CPU gemm_4bit_forward from kernels-community: A kernel version or revision must be specified. Use `version=<major>` for a stable kernel API version or `revision=<branch/tag/commit>` for an explicit Hub revision. See: https://huggingface.co/docs/kernels/migration. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+Process SpawnProcess-4:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py", line 87, in _wrap
+    fn(i, *args)
+  File "/root/halo-src/tests/common/gloo.py", line 175, in _gloo_rank
+    worker(rank, *args)
+  File "/root/halo-src/tests/cpu/trainers/test_trl_prep_message_keys.py", line 746, in _refusal_worker
+    tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+    skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+  File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+    pytest.skip(f"{what} {reference} is not {where}{lacking}")
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+    raise Skipped(msg=reason, allow_module_level=allow_module_level)
+Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+Process SpawnProcess-3:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/torch/multiprocessing/spawn.py", line 87, in _wrap
+    fn(i, *args)
+  File "/root/halo-src/tests/common/gloo.py", line 175, in _gloo_rank
+    worker(rank, *args)
+  File "/root/halo-src/tests/cpu/trainers/test_trl_prep_message_keys.py", line 746, in _refusal_worker
+    tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+    skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+  File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+    pytest.skip(f"{what} {reference} is not {where}{lacking}")
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+    raise Skipped(msg=reason, allow_module_level=allow_module_level)
+Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+W1231 23:38:45.686000 48 torch/multiprocessing/spawn.py:165] Terminating process 424 via signal SIGTERM
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 56 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+tests/cpu/trainers/test_trl_prep_message_keys.py::test_kto_unpairs_again_at_another_worker_count
+tests/cpu/trainers/test_trl_prep_message_keys.py::test_kto_unpairs_again_at_another_worker_count
+tests/cpu/trainers/test_trl_prep_message_keys.py::test_kto_unpairs_again_at_another_worker_count
+tests/cpu/trainers/test_trl_prep_message_keys.py::test_kto_unpairs_again_at_another_worker_count
+tests/cpu/trainers/test_trl_prep_message_keys.py::test_kto_unpairs_again_at_another_worker_count
+tests/cpu/trainers/test_trl_prep_message_keys.py::test_kto_unpairs_again_at_another_worker_count
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=48) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [2] tests/cpu/trainers/test_trl_prep_message_keys.py:295: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/trainers/test_trl_prep_message_keys.py:305: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [7] tests/cpu/trainers/test_trl_prep_message_keys.py:286: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [7] tests/cpu/trainers/test_trl_prep_message_keys.py:334: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/trainers/test_trl_prep_message_keys.py:344: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/trainers/test_trl_prep_message_keys.py:354: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/trainers/test_trl_prep_message_keys.py:364: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [8] tests/cpu/trainers/test_trl_prep_message_keys.py:433: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/trainers/test_trl_prep_message_keys.py:373: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [3] tests/cpu/trainers/test_trl_prep_message_keys.py:475: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/trainers/test_trl_prep_message_keys.py:497: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [5] tests/cpu/trainers/test_trl_prep_message_keys.py:531: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/trainers/test_trl_prep_message_keys.py:560: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/trainers/test_trl_prep_message_keys.py:571: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [4] tests/cpu/trainers/test_trl_prep_message_keys.py:614: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/trainers/test_trl_prep_message_keys.py:630: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/trainers/test_trl_prep_message_keys.py:486: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+FAILED tests/cpu/trainers/test_distillation_token_divergence.py::test_one_pass_builds_one_student_gradient_plane_fewer
+FAILED tests/cpu/trainers/test_trl_prep_message_keys.py::test_dpo_shards_of_two_forms_across_ranks_raise_on_every_rank[text-beside-messages]
+FAILED tests/cpu/trainers/test_trl_prep_message_keys.py::test_dpo_shards_of_two_forms_across_ranks_raise_on_every_rank[text-beside-unprompted-text]
+3 failed, 51 passed, 51 skipped, 78 warnings in 168.66s (0:02:48)

@@ -1,0 +1,189 @@
+bringing up nodes...
+bringing up nodes...
+
+...........u.uu....u.uu................................................. [  7%]
+............ss.ssssssssssssssssssssssssssssssssssssssss.sss............. [ 16%]
+.sss.sssssssssssssssss.......ss...................uu.uuuuuuuuu.....s...s [ 23%]
+..s...........s..ssss........................uuuuuuu.................... [ 31%]
+.................................../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+  from .dyn_int8_act_int4_wei_cpu_layout import (
+/usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+  from .uintx_layout import (
+/usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+  from .uintx.block_sparse_layout import BlockSparseLayout
+..................................... [ 39%]
+.........................s.s.................uuuu...uuu.uuuuuuuuuu.....u [ 46%]
+uuu.uuuuuuuuuuuu........................................................ [ 52%]
+........................................................................ [ 61%]
+.....ssssss............................................................. [ 69%]
+........................................................................ [ 78%]
+...............................F........................................ [ 86%]
+................................sssss..ssss................s............ [ 95%]
+.......................................                                  [100%]
+=================================== FAILURES ===================================
+____________ test_one_pass_builds_one_student_gradient_plane_fewer _____________
+[gw0] linux -- Python 3.12.3 /usr/bin/python
+
+    def test_one_pass_builds_one_student_gradient_plane_fewer():
+        """Two passes hold the divergence's student gradient while building the cross-entropy's, about one plane more."""
+>       one_pass = _peak_gradient_planes_in_a_fresh_process(True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_distillation_token_divergence.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+one_pass = True
+
+    def _peak_gradient_planes_in_a_fresh_process(one_pass: bool) -> float:
+        """Raises with the exit code when the process dies without an answer, which a pool waits on forever."""
+        context = multiprocessing.get_context("spawn")
+        receiver, sender = context.Pipe(duplex=False)
+        process = context.Process(target=_send_peak_gradient_planes, args=(sender, one_pass))
+        process.start()
+        sender.close()
+        try:
+            return receiver.recv()
+        except EOFError:
+            process.join()
+>           raise RuntimeError(f"the measuring process exited with code {process.exitcode} before it answered") from None
+E           RuntimeError: the measuring process exited with code 1 before it answered
+
+tests/cpu/trainers/test_distillation_token_divergence.py:233: RuntimeError
+----------------------------- Captured stderr call -----------------------------
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+Process SpawnProcess-11:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/root/halo-src/tests/cpu/trainers/test_distillation_token_divergence.py", line 219, in _send_peak_gradient_planes
+    sender.send(_peak_gradient_planes(one_pass))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/tests/cpu/trainers/test_distillation_token_divergence.py", line 202, in _peak_gradient_planes
+    reset_host_peak_rss()
+  File "/root/halo-src/tests/common/memory.py", line 40, in reset_host_peak_rss
+    pathlib.Path("/proc/self/clear_refs").write_text(_RESET_PEAK_RSS)
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/self/clear_refs'
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 56 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+tests/cpu/config/test_mtp_arguments.py: 34 warnings
+tests/cpu/config/test_text_only_image_column_refusal.py: 4 warnings
+tests/cpu/conventions/test_offline_grpo_oracles.py: 4 warnings
+tests/cpu/grpo/test_offline_grpo_packed_rows.py: 1 warning
+tests/cpu/trainers/test_packing_column_and_cp_seams.py: 2 warnings
+tests/cpu/trainers/test_sft_trainer_multi_document_rows.py: 1 warning
+tests/cpu/trainers/test_smpo_padding_free_segments.py: 10 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/conventions/test_ep_span_timer.py::test_time_operation_emits_profiler_range
+  /usr/local/lib/python3.12/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+    _warn_once(
+
+tests/cpu/data/test_packed_span_policy.py::test_the_padded_route_still_drops_a_terminator_less_turn
+  /root/halo-src/halo/data/completion_spans.py:392: UserWarning: Response key `<resp>` matched but no completion span has a terminator in the following instance: example 0 This instance will be ignored in loss calculation. Note, if this happens often, check for truncated final turns (e.g. increase `max_length`) or reconsider `train_on_last_assistant_only`.
+    spans = resolve_spans_or_warn(
+
+tests/cpu/data/test_packed_span_policy.py::test_the_padded_route_still_drops_a_terminator_less_turn
+  /root/halo-src/halo/data/completion_spans.py:392: UserWarning: Response key `<resp>` matched but no completion span has a terminator in the following instance: t20 t10 t11 t30 t31 This instance will be ignored in loss calculation. Note, if this happens often, check for truncated final turns (e.g. increase `max_length`) or reconsider `train_on_last_assistant_only`.
+    spans = resolve_spans_or_warn(
+
+tests/cpu/data/test_map_callable_pickling.py: 105 warnings
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=46) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/cpu/data/test_packed_span_policy.py::test_every_route_masks_a_terminated_row_identically[no-marker]
+  /root/halo-src/halo/data/completion_spans.py:392: UserWarning: Could not find response key `<resp>` in the following instance: example 0 This instance will be ignored in loss calculation. Note, if this happens often, consider increasing the `max_length`.
+    spans = resolve_spans_or_warn(
+
+tests/cpu/data/test_packed_span_policy.py::test_every_route_masks_a_terminated_row_identically[no-marker]
+  /root/halo-src/halo/data/collators/packing.py:264: UserWarning: Could not find response key `[10, 11]` in the following instance: t20 t21 t22 t1 This instance will be ignored in loss calculation. Note, if this happens often, consider increasing the `max_length`.
+    spans = resolve_spans_or_warn(
+
+tests/cpu/data/test_packed_span_policy.py::test_every_route_masks_a_terminated_row_identically[no-marker]
+  /root/halo-src/halo/data/collators/packing.py:343: UserWarning: Could not find response key `[10, 11]` in the following instance: t20 t21 t22 t1 This instance will be ignored in loss calculation. Note, if this happens often, consider increasing the `max_length`.
+    spans = resolve_spans_or_warn(
+
+tests/cpu/data/test_packed_span_policy.py::test_every_route_masks_a_terminated_row_identically[no-marker]
+  /root/halo-src/halo/data/completion_spans.py:392: UserWarning: Could not find response key `<resp>` in the following instance: t20 t21 t22 t1 This instance will be ignored in loss calculation. Note, if this happens often, consider increasing the `max_length`.
+    spans = resolve_spans_or_warn(
+
+tests/cpu/grpo/test_chunked_grpo_lora_head.py::test_the_chunked_scorer_matches_the_full_logits_one[padded-lora-bias]
+tests/cpu/grpo/test_chunked_grpo_lora_head.py::test_the_chunked_scorer_matches_the_full_logits_one[dense-lora-bias]
+tests/cpu/grpo/test_chunked_grpo_lora_head.py::test_the_chunked_scorer_matches_the_full_logits_one[packed-lora-bias]
+  /usr/local/lib/python3.12/dist-packages/peft/tuners/lora/layer.py:247: PeftWarning: `lora_bias=True` was passed but the targeted layer of type Linear has no bias. This means that merging LoRA weights won't be possible.
+    warnings.warn(
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_family_that_would_mix_flattened_rows_keeps_the_padded_path[unmarked_linear_attention]
+tests/cpu/trainers/test_sft_trainer_multi_document_rows.py::test_a_handed_collator_meets_the_factory_rules[bailing-dense-packing]
+tests/cpu/trainers/test_sft_trainer_multi_document_rows.py::test_a_handed_collator_on_a_flash_backend_constructs
+tests/cpu/trainers/test_sft_trainer_multi_document_rows.py::test_the_rules_read_the_model_built_from_a_model_id
+tests/cpu/trainers/test_smpo_padding_free_segments.py::test_padding_free_is_refused_where_linear_attention_crosses[ring-True-False-True]
+tests/cpu/trainers/test_smpo_padding_free_segments.py::test_padding_free_is_refused_where_linear_attention_crosses[ring-True-True-False]
+tests/cpu/trainers/test_smpo_padding_free_segments.py::test_padding_free_is_refused_where_linear_attention_crosses[ring-False-False-False]
+  /usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=55) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [54] tests/cpu/config/test_qwen38_effort_template.py:115: chat template of Qwen/Qwen3.8-27B is not in the local HF cache
+SKIPPED [1] tests/cpu/config/test_qwen38_effort_template.py:130: chat template of Qwen/Qwen3.8-27B is not in the local HF cache
+SKIPPED [18] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer unsloth/gpt-oss-20b-BF16 is not in the local HF cache
+SKIPPED [1] tests/cpu/config/test_qwen38_effort_template.py:85: chat template of Qwen/Qwen3.8-27B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.8-27B is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer zai-org/GLM-5.3-Flash is not in the local HF cache
+SKIPPED [4] tests/common/tokenizers.py:47: tokenizer zai-org/GLM-4.7-Flash is not in the local HF cache
+SKIPPED [7] tests/common/tokenizers.py:47: tokenizer google/gemma-4-26B-A4B-it is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-30B-A3B-Instruct-2507 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.6-35B-A3B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer LiquidAI/LFM2-24B-A2B is not in the local HF cache
+FAILED tests/cpu/trainers/test_distillation_token_divergence.py::test_one_pass_builds_one_student_gradient_plane_fewer
+1 failed, 752 passed, 93 skipped, 255 warnings, 57 subtests passed in 721.21s (0:12:01)

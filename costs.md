@@ -13,3 +13,4 @@ A GPU job asks for 8 cores and 64 GiB, so it costs $5.88/h. A CPU job asks for 4
 | 2026-12-31 | g2-count-padding (CPU) | 141 | $0.012 | $0.013 | $3.00 |
 | 2026-12-31 | g3-profile-base (H200), stopped halfway: my laptop slept | 165 | $0.27 | $0.28 | $3.28 |
 | 2026-12-31 | g3-profile-base-stack (H200) | 155 | $0.25 | $0.25 | $3.53 |
+| 2027-01-01 | g4-*: 25 CPU test jobs, on versions A, B and C | 13913 | $1.24 | $1.36 | $4.89 |

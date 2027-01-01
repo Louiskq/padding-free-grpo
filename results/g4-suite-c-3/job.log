@@ -1,0 +1,2076 @@
+bringing up nodes...
+bringing up nodes...
+
+..uuuuu.uuuu.uuuu................u.......u....u......u.....u....u......u [  4%]
+....u...u....u...u....u.......u.u..u..u.u.....u....u.u...u.....u...u..u. [  9%]
+..u..u..u...uuu.u.uuuuu..............................u.uu.u.u.uu.u.uu.u. [ 14%]
+.uu.u.uu..uu..uu.u.uu..uu............................................... [ 19%]
+........................................................................ [ 26%]
+.......................................sssssssssssssssssssssssssssssssss [ 33%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssss.................... [ 39%]
+.....uuuuuuuuuuuuuu..................................................... [ 45%]
+.............................................ss.........sssssssss....... [ 51%]
+........................................................................ [ 58%]
+........................................................................ [ 65%]
+..............................................................sssssssss. [ 71%]
+........................................................................ [ 78%]
+.........................................ssss..................FF..FF..s [ 84%]
+ssssss.FF.sssssssssss.............................................FF...F [ 91%]
+F..........FF............................FF...................F.FF...... [ 98%]
+..............FFFFF                                                      [100%]
+=================================== FAILURES ===================================
+___ test_a_tiny_row_launches_and_its_gradient_reference_holds[qwen3_5-fsdp] ____
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'qwen3_5', '--mode', 'fsdp', '--arms', 'soft', ...)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i0')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "qwen3_5", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "qwen3_5_moe_text", "--mode", "etp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "glm4_moe_lite", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "glm4_moe_lite", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--packed"),
+            ("--family", "nemotron_h", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_no_latent", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_omni", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "nemotron_h", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+        ],
+        ids=lambda flags: "-".join(flags[1:4:2]) + ("-packed" if "--packed" in flags else ""),
+    )
+    def test_a_tiny_row_launches_and_its_gradient_reference_holds(flags, tmp_path):
+>       result = _passes(run_gpu_row(_HEAD, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=26724', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: 
+E         [rank0]:   File "tests/gpu/trainers/sft/test_sft_mtp_head.py", line 430, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:14:59.742000 968 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 973 closing signal SIGTERM
+E         E1231 23:14:59.910000 968 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 1 (pid: 974) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i0/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:14:59
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : -15 (pid: 973)
+E           error_file: <N/A>
+E           traceback : Signal 15 (SIGTERM) received by PID 973
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:14:59
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 974)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_____ test_accumulated_forwards_reach_the_first_step_whole[glm4_moe_lite] ______
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+family = 'glm4_moe_lite'
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw1/test_accumulated_forwards_reac0')
+
+    @pytest.mark.parametrize("family", ["qwen3_5_moe_text", "glm4_moe_lite"])
+    def test_accumulated_forwards_reach_the_first_step_whole(family, tmp_path):
+        """Each forward's head gradient waits in FSDP2's accumulator until the last reduces, on the recipe's own window."""
+>       result = _passes(
+            run_gpu_row(
+                _HEAD,
+                "--family",
+                family,
+                "--mode",
+                "ep1",
+                "--arms",
+                "trunk_trains",
+                "--kernel",
+                "chunked",
+                "--accumulation",
+                "2",
+                work=tmp_path,
+            )
+        )
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=24587', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: test_sft_mtp_head.py", line 430, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:15:14.385000 1062 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 1074 closing signal SIGTERM
+E         E1231 23:15:14.552000 1062 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 1073) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw1/test_accumulated_forwards_reac0/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:15:14
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 1074)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:15:14
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 1073)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_a_tiny_row_launches_and_its_gradient_reference_holds[qwen3_5_moe_text-fsdp] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'qwen3_5_moe_text', '--mode', 'fsdp', '--arms', 'soft', ...)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i1')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "qwen3_5", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "qwen3_5_moe_text", "--mode", "etp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "glm4_moe_lite", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "glm4_moe_lite", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--packed"),
+            ("--family", "nemotron_h", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_no_latent", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_omni", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "nemotron_h", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+        ],
+        ids=lambda flags: "-".join(flags[1:4:2]) + ("-packed" if "--packed" in flags else ""),
+    )
+    def test_a_tiny_row_launches_and_its_gradient_reference_holds(flags, tmp_path):
+>       result = _passes(run_gpu_row(_HEAD, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=29323', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: ]:   File "tests/gpu/trainers/sft/test_sft_mtp_head.py", line 430, in run
+E         [rank1]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank1]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank1]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank1]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank1]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank1]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:15:56.795000 1197 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 1235 closing signal SIGTERM
+E         E1231 23:15:56.978000 1197 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 1234) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i1/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:15:56
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : -15 (pid: 1235)
+E           error_file: <N/A>
+E           traceback : Signal 15 (SIGTERM) received by PID 1235
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:15:56
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 1234)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_the_resume_row_replays_and_refuses_a_wider_resume_at_the_trainers_bf16 __
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw1/test_the_resume_row_replays_an0')
+
+    def test_the_resume_row_replays_and_refuses_a_wider_resume_at_the_trainers_bf16(tmp_path):
+>       result = _passes(
+            run_gpu_row(_CHECKPOINT, "--family", "qwen3_5", "--mode", "fsdp", "--flip", "--gate", work=tmp_path)
+        )
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=24231', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: rapper
+E         [rank0]:     result = run(ctx) or {}
+E         [rank0]:              ^^^^^^^^
+E         [rank0]:   File "tests/gpu/trainers/sft/test_sft_mtp_head_checkpoint.py", line 373, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         E1231 23:16:14.053000 1302 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 1325) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw1/test_the_resume_row_replays_an0/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:16:14
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 1326)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:16:14
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 1325)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_a_tiny_row_launches_and_its_gradient_reference_holds[qwen3_5_moe_text-etp] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'qwen3_5_moe_text', '--mode', 'etp', '--arms', 'soft', ...)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i2')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "qwen3_5", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "qwen3_5_moe_text", "--mode", "etp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "glm4_moe_lite", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "glm4_moe_lite", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--packed"),
+            ("--family", "nemotron_h", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_no_latent", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_omni", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "nemotron_h", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+        ],
+        ids=lambda flags: "-".join(flags[1:4:2]) + ("-packed" if "--packed" in flags else ""),
+    )
+    def test_a_tiny_row_launches_and_its_gradient_reference_holds(flags, tmp_path):
+>       result = _passes(run_gpu_row(_HEAD, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=29389', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: ]:   File "tests/gpu/trainers/sft/test_sft_mtp_head.py", line 430, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:16:55.058000 1447 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 1484 closing signal SIGTERM
+E         E1231 23:16:55.277000 1447 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 1 (pid: 1485) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i2/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:16:55
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : -15 (pid: 1484)
+E           error_file: <N/A>
+E           traceback : Signal 15 (SIGTERM) received by PID 1484
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:16:55
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 1485)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_the_two_machine_row_writes_each_nodes_own_copy_and_feeds_each_rank_its_own_row[one_domain] _
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ()
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw1/test_the_two_machine_row_write0')
+
+    @pytest.mark.parametrize("flags", [(), ("--simulated_domain", "1")], ids=["one_domain", "simulated_domains"])
+    def test_the_two_machine_row_writes_each_nodes_own_copy_and_feeds_each_rank_its_own_row(flags, tmp_path):
+        """Plain FSDP2 at two ranks, on per-node output storage as two machines hold it."""
+>       result = _passes(
+            run_gpu_row(
+                _CHECKPOINT,
+                "--family",
+                "qwen3_5_moe_text",
+                "--mode",
+                "multi_node",
+                *flags,
+                work=tmp_path,
+                env={"DIST_SHARED_FILESYSTEM": "0"},
+            )
+        )
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=24566', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: tests/gpu/trainers/sft/test_sft_mtp_head_checkpoint.py", line 373, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:17:10.310000 1568 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 1576 closing signal SIGTERM
+E         E1231 23:17:10.527000 1568 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 1575) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw1/test_the_two_machine_row_write0/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:17:10
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : -15 (pid: 1576)
+E           error_file: <N/A>
+E           traceback : Signal 15 (SIGTERM) received by PID 1576
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:17:10
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 1575)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_a_tiny_row_launches_and_its_gradient_reference_holds[qwen3_5_moe_text-ep1] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'qwen3_5_moe_text', '--mode', 'ep1', '--arms', 'soft', ...)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i3')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "qwen3_5", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "qwen3_5_moe_text", "--mode", "etp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "glm4_moe_lite", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "glm4_moe_lite", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--packed"),
+            ("--family", "nemotron_h", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_no_latent", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_omni", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "nemotron_h", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+        ],
+        ids=lambda flags: "-".join(flags[1:4:2]) + ("-packed" if "--packed" in flags else ""),
+    )
+    def test_a_tiny_row_launches_and_its_gradient_reference_holds(flags, tmp_path):
+>       result = _passes(run_gpu_row(_HEAD, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=26713', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: test_sft_mtp_head.py", line 430, in run
+E         [rank1]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank1]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank1]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank1]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank1]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank1]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:17:49.956000 1683 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 1723 closing signal SIGTERM
+E         E1231 23:17:50.223000 1683 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 1722) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i3/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:17:50
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 1723)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:17:49
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 1722)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_the_two_machine_row_writes_each_nodes_own_copy_and_feeds_each_rank_its_own_row[simulated_domains] _
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--simulated_domain', '1')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw1/test_the_two_machine_row_write1')
+
+    @pytest.mark.parametrize("flags", [(), ("--simulated_domain", "1")], ids=["one_domain", "simulated_domains"])
+    def test_the_two_machine_row_writes_each_nodes_own_copy_and_feeds_each_rank_its_own_row(flags, tmp_path):
+        """Plain FSDP2 at two ranks, on per-node output storage as two machines hold it."""
+>       result = _passes(
+            run_gpu_row(
+                _CHECKPOINT,
+                "--family",
+                "qwen3_5_moe_text",
+                "--mode",
+                "multi_node",
+                *flags,
+                work=tmp_path,
+                env={"DIST_SHARED_FILESYSTEM": "0"},
+            )
+        )
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=25994', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: tests/gpu/trainers/sft/test_sft_mtp_head_checkpoint.py", line 373, in run
+E         [rank1]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank1]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank1]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank1]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank1]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank1]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:18:05.591000 1776 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 1782 closing signal SIGTERM
+E         E1231 23:18:05.858000 1776 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 1781) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw1/test_the_two_machine_row_write1/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:18:05
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : -15 (pid: 1782)
+E           error_file: <N/A>
+E           traceback : Signal 15 (SIGTERM) received by PID 1782
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:18:05
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 1781)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_a_tiny_row_launches_and_its_gradient_reference_holds[glm4_moe_lite-fsdp_zero3] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'glm4_moe_lite', '--mode', 'fsdp_zero3', '--arms', 'soft', ...)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i4')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "qwen3_5", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "qwen3_5_moe_text", "--mode", "etp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "glm4_moe_lite", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "glm4_moe_lite", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--packed"),
+            ("--family", "nemotron_h", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_no_latent", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_omni", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "nemotron_h", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+        ],
+        ids=lambda flags: "-".join(flags[1:4:2]) + ("-packed" if "--packed" in flags else ""),
+    )
+    def test_a_tiny_row_launches_and_its_gradient_reference_holds(flags, tmp_path):
+>       result = _passes(run_gpu_row(_HEAD, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=28585', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: test_sft_mtp_head.py", line 430, in run
+E         [rank1]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank1]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank1]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank1]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank1]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank1]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:18:42.450000 1875 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 1924 closing signal SIGTERM
+E         E1231 23:18:42.518000 1875 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 1 (pid: 1925) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i4/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:18:42
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 1924)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:18:42
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 1925)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+______________ test_the_resume_row_replays_nemotron_h[text_fsdp] _______________
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'nemotron_h', '--mode', 'fsdp', '--flip', '--gate')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw1/test_the_resume_row_replays_ne0')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "nemotron_h", "--mode", "fsdp", "--flip", "--gate"),
+            ("--family", "nemotron_h_omni", "--mode", "ep1"),
+        ],
+        ids=["text_fsdp", "composite_ep1"],
+    )
+    def test_the_resume_row_replays_nemotron_h(flags, tmp_path):
+>       result = _passes(run_gpu_row(_CHECKPOINT, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=25950', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: p_head_checkpoint.py", line 373, in run
+E         [rank1]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank1]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank1]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank1]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank1]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank1]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:18:55.503000 1940 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 1978 closing signal SIGTERM
+E         E1231 23:18:55.539000 1940 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 1977) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw1/test_the_resume_row_replays_ne0/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:18:55
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 1978)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:18:55
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 1977)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_a_tiny_row_launches_and_its_gradient_reference_holds[qwen3_5_moe_text-ep1_ignored] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'qwen3_5_moe_text', '--mode', 'ep1_ignored', '--arms', 'soft', ...)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i5')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "qwen3_5", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "qwen3_5_moe_text", "--mode", "etp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "glm4_moe_lite", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "glm4_moe_lite", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--packed"),
+            ("--family", "nemotron_h", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_no_latent", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_omni", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "nemotron_h", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+        ],
+        ids=lambda flags: "-".join(flags[1:4:2]) + ("-packed" if "--packed" in flags else ""),
+    )
+    def test_a_tiny_row_launches_and_its_gradient_reference_holds(flags, tmp_path):
+>       result = _passes(run_gpu_row(_HEAD, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=27492', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: e 205, in wrapper
+E         [rank0]:     result = run(ctx) or {}
+E         [rank0]:              ^^^^^^^^
+E         [rank0]:   File "tests/gpu/trainers/sft/test_sft_mtp_head.py", line 430, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         E1231 23:19:32.562000 2089 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 2126) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i5/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:19:32
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 2127)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:19:32
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 2126)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+____________ test_the_resume_row_replays_nemotron_h[composite_ep1] _____________
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'nemotron_h_omni', '--mode', 'ep1')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw1/test_the_resume_row_replays_ne1')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "nemotron_h", "--mode", "fsdp", "--flip", "--gate"),
+            ("--family", "nemotron_h_omni", "--mode", "ep1"),
+        ],
+        ids=["text_fsdp", "composite_ep1"],
+    )
+    def test_the_resume_row_replays_nemotron_h(flags, tmp_path):
+>       result = _passes(run_gpu_row(_CHECKPOINT, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=23405', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: rapper
+E         [rank1]:     result = run(ctx) or {}
+E         [rank1]:              ^^^^^^^^
+E         [rank1]:   File "tests/gpu/trainers/sft/test_sft_mtp_head_checkpoint.py", line 373, in run
+E         [rank1]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank1]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank1]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank1]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank1]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank1]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         E1231 23:19:45.726000 2142 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 2179) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw1/test_the_resume_row_replays_ne1/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:19:45
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 2180)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:19:45
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 2179)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_a_tiny_row_launches_and_its_gradient_reference_holds[glm4_moe_lite-ep1-packed] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'glm4_moe_lite', '--mode', 'ep1', '--arms', 'soft', ...)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i6')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "qwen3_5", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "qwen3_5_moe_text", "--mode", "etp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "glm4_moe_lite", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "glm4_moe_lite", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--packed"),
+            ("--family", "nemotron_h", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_no_latent", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_omni", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "nemotron_h", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+        ],
+        ids=lambda flags: "-".join(flags[1:4:2]) + ("-packed" if "--packed" in flags else ""),
+    )
+    def test_a_tiny_row_launches_and_its_gradient_reference_holds(flags, tmp_path):
+>       result = _passes(run_gpu_row(_HEAD, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=28172', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: test_sft_mtp_head.py", line 430, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:20:22.019000 2299 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 2338 closing signal SIGTERM
+E         E1231 23:20:22.086000 2299 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 1 (pid: 2339) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i6/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:20:22
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 2338)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:20:22
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 2339)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+________ test_the_ignored_experts_row_holds_replica_experts_byte_equal _________
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw1/test_the_ignored_experts_row_h0')
+
+    def test_the_ignored_experts_row_holds_replica_experts_byte_equal(tmp_path):
+>       result = _passes(run_gpu_row(_CHECKPOINT, "--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=25421', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: rapper
+E         [rank1]:     result = run(ctx) or {}
+E         [rank1]:              ^^^^^^^^
+E         [rank1]:   File "tests/gpu/trainers/sft/test_sft_mtp_head_checkpoint.py", line 373, in run
+E         [rank1]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank1]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank1]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank1]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank1]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank1]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         E1231 23:20:34.252000 2358 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 2369) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw1/test_the_ignored_experts_row_h0/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:20:34
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 2370)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:20:34
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 2369)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+__ test_a_tiny_row_launches_and_its_gradient_reference_holds[nemotron_h-fsdp] __
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'nemotron_h', '--mode', 'fsdp', '--arms', 'soft', ...)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i7')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "qwen3_5", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "qwen3_5_moe_text", "--mode", "etp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "glm4_moe_lite", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "glm4_moe_lite", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--packed"),
+            ("--family", "nemotron_h", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_no_latent", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_omni", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "nemotron_h", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+        ],
+        ids=lambda flags: "-".join(flags[1:4:2]) + ("-packed" if "--packed" in flags else ""),
+    )
+    def test_a_tiny_row_launches_and_its_gradient_reference_holds(flags, tmp_path):
+>       result = _passes(run_gpu_row(_HEAD, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=26718', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: test_sft_mtp_head.py", line 430, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:21:06.147000 2504 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 2541 closing signal SIGTERM
+E         E1231 23:21:06.182000 2504 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 1 (pid: 2542) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i7/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:21:06
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 2541)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:21:06
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 2542)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_____ test_the_ling_row_trains_its_tail_at_a_weight_and_leaves_it_at_zero ______
+[gw1] linux -- Python 3.12.3 /usr/bin/python
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw1/test_the_ling_row_trains_its_t0')
+
+    def test_the_ling_row_trains_its_tail_at_a_weight_and_leaves_it_at_zero(tmp_path):
+>       result = _passes(
+            run_gpu_row(_LING, "--mode", "ep1", work=tmp_path, env={"HF_MODULES_CACHE": str(tmp_path / "modules")})
+        )
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=24825', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: , in wrapper
+E         [rank0]:     result = run(ctx) or {}
+E         [rank0]:              ^^^^^^^^
+E         [rank0]:   File "tests/gpu/trainers/sft/test_sft_ling_mtp_tail.py", line 130, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         E1231 23:21:21.656000 2561 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 2575) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw1/test_the_ling_row_trains_its_t0/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:21:21
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 2576)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:21:21
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 2575)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_a_tiny_row_launches_and_its_gradient_reference_holds[nemotron_h_no_latent-ep1] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'nemotron_h_no_latent', '--mode', 'ep1', '--arms', 'soft', ...)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i8')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "qwen3_5", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "qwen3_5_moe_text", "--mode", "etp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "glm4_moe_lite", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "glm4_moe_lite", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--packed"),
+            ("--family", "nemotron_h", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_no_latent", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_omni", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "nemotron_h", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+        ],
+        ids=lambda flags: "-".join(flags[1:4:2]) + ("-packed" if "--packed" in flags else ""),
+    )
+    def test_a_tiny_row_launches_and_its_gradient_reference_holds(flags, tmp_path):
+>       result = _passes(run_gpu_row(_HEAD, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=27303', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: ]:   File "tests/gpu/trainers/sft/test_sft_mtp_head.py", line 430, in run
+E         [rank1]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank1]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank1]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank1]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank1]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank1]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:21:48.681000 2645 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 2682 closing signal SIGTERM
+E         E1231 23:21:48.898000 2645 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 1 (pid: 2683) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i8/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:21:48
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : -15 (pid: 2682)
+E           error_file: <N/A>
+E           traceback : Signal 15 (SIGTERM) received by PID 2682
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:21:48
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 2683)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_a_tiny_row_launches_and_its_gradient_reference_holds[nemotron_h_omni-fsdp_zero3] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'nemotron_h_omni', '--mode', 'fsdp_zero3', '--arms', 'soft', ...)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i9')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "qwen3_5", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "qwen3_5_moe_text", "--mode", "etp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "glm4_moe_lite", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "glm4_moe_lite", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--packed"),
+            ("--family", "nemotron_h", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_no_latent", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_omni", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "nemotron_h", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+        ],
+        ids=lambda flags: "-".join(flags[1:4:2]) + ("-packed" if "--packed" in flags else ""),
+    )
+    def test_a_tiny_row_launches_and_its_gradient_reference_holds(flags, tmp_path):
+>       result = _passes(run_gpu_row(_HEAD, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=28637', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: test_sft_mtp_head.py", line 430, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:22:26.087000 2797 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 2830 closing signal SIGTERM
+E         E1231 23:22:26.205000 2797 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 1 (pid: 2831) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i9/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:22:26
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 2830)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:22:26
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 2831)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+_ test_a_tiny_row_launches_and_its_gradient_reference_holds[nemotron_h-ep1_ignored] _
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+flags = ('--family', 'nemotron_h', '--mode', 'ep1_ignored', '--arms', 'soft', ...)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i10')
+
+    @pytest.mark.parametrize(
+        "flags",
+        [
+            ("--family", "qwen3_5", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "qwen3_5_moe_text", "--mode", "etp", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "glm4_moe_lite", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "qwen3_5_moe_text", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "glm4_moe_lite", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--packed"),
+            ("--family", "nemotron_h", "--mode", "fsdp", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_no_latent", "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", "--gc"),
+            ("--family", "nemotron_h_omni", "--mode", "fsdp_zero3", "--arms", "soft", "--kernel", "chunked"),
+            ("--family", "nemotron_h", "--mode", "ep1_ignored", "--arms", "soft", "--kernel", "chunked"),
+        ],
+        ids=lambda flags: "-".join(flags[1:4:2]) + ("-packed" if "--packed" in flags else ""),
+    )
+    def test_a_tiny_row_launches_and_its_gradient_reference_holds(flags, tmp_path):
+>       result = _passes(run_gpu_row(_HEAD, *flags, work=tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=29084', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: est_sft_mtp_head.py", line 430, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:23:02.109000 2894 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 2899 closing signal SIGTERM
+E         E1231 23:23:02.127000 2894 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 1 (pid: 2900) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_a_tiny_row_launches_and_i10/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:23:02
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 2899)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:23:02
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 2900)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+__ test_the_ep1_row_holds_the_experts_to_the_reference_too[qwen3_5_moe_text] ___
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+family = 'qwen3_5_moe_text'
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_the_ep1_row_holds_the_exp0')
+
+    @pytest.mark.parametrize("family", ["qwen3_5_moe_text", "glm4_moe_lite"])
+    def test_the_ep1_row_holds_the_experts_to_the_reference_too(family, tmp_path):
+>       result = _passes(
+            run_gpu_row(_HEAD, "--family", family, "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", work=tmp_path)
+        )
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=27821', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: test_sft_mtp_head.py", line 430, in run
+E         [rank1]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank1]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank1]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank1]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank1]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank1]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank1]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:23:38.091000 2953 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 2958 closing signal SIGTERM
+E         E1231 23:23:38.209000 2953 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 1 (pid: 2959) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_the_ep1_row_holds_the_exp0/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:23:38
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 2958)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:23:38
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 2959)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+____ test_the_ep1_row_holds_the_experts_to_the_reference_too[glm4_moe_lite] ____
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+family = 'glm4_moe_lite'
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_the_ep1_row_holds_the_exp1')
+
+    @pytest.mark.parametrize("family", ["qwen3_5_moe_text", "glm4_moe_lite"])
+    def test_the_ep1_row_holds_the_experts_to_the_reference_too(family, tmp_path):
+>       result = _passes(
+            run_gpu_row(_HEAD, "--family", family, "--mode", "ep1", "--arms", "soft", "--kernel", "chunked", work=tmp_path)
+        )
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=28551', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: test_sft_mtp_head.py", line 430, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:24:16.992000 3012 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 3018 closing signal SIGTERM
+E         E1231 23:24:17.059000 3012 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 3017) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_the_ep1_row_holds_the_exp1/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:24:17
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 3018)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:24:16
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 3017)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+____ test_accumulated_forwards_reach_the_first_step_whole[qwen3_5_moe_text] ____
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+family = 'qwen3_5_moe_text'
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/popen-gw2/test_accumulated_forwards_reac0')
+
+    @pytest.mark.parametrize("family", ["qwen3_5_moe_text", "glm4_moe_lite"])
+    def test_accumulated_forwards_reach_the_first_step_whole(family, tmp_path):
+        """Each forward's head gradient waits in FSDP2's accumulator until the last reduces, on the recipe's own window."""
+>       result = _passes(
+            run_gpu_row(
+                _HEAD,
+                "--family",
+                family,
+                "--mode",
+                "ep1",
+                "--arms",
+                "trunk_trains",
+                "--kernel",
+                "chunked",
+                "--accumulation",
+                "2",
+                work=tmp_path,
+            )
+        )
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+done = CompletedProcess(args=['/usr/bin/python', '-m', 'torch.distributed.run', '--nproc_per_node=2', '--master_port=28053', ...: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n')
+
+    def _passes(done) -> dict:
+        result = parse_result(done.stdout + done.stderr)
+>       assert result is not None, (done.stdout + done.stderr)[-3000:]
+E       AssertionError: test_sft_mtp_head.py", line 430, in run
+E         [rank0]:     tokenizer = load_cached_tokenizer(QWEN3_0_6B)
+E         [rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 78, in load_cached_tokenizer
+E         [rank0]:     skip_uncached(name, "tokenizer", revision, _missing_tokenizer_files(name, revision))
+E         [rank0]:   File "/root/halo-src/tests/common/tokenizers.py", line 47, in skip_uncached
+E         [rank0]:     pytest.skip(f"{what} {reference} is not {where}{lacking}")
+E         [rank0]:   File "/usr/local/lib/python3.12/dist-packages/_pytest/outcomes.py", line 139, in __call__
+E         [rank0]:     raise Skipped(msg=reason, allow_module_level=allow_module_level)
+E         [rank0]: Skipped: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+E         W1231 23:24:53.483000 3071 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 3076 closing signal SIGTERM
+E         E1231 23:24:53.549000 3071 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 1 (pid: 3077) of binary: /usr/bin/python
+E         Traceback (most recent call last):
+E           File "<frozen runpy>", line 198, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 994, in <module>
+E             main()
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+E             return f(*args, **kwargs)
+E                    ^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+E             run(args)
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+E             elastic_launch(
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+E             return launch_agent(self._config, self._entrypoint, list(args))
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+E             raise ChildFailedError(
+E         torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+E         ============================================================
+E         /tmp/pytest-of-root/pytest-0/popen-gw2/test_accumulated_forwards_reac0/row_entry.py FAILED
+E         ------------------------------------------------------------
+E         Failures:
+E         [1]:
+E           time      : 2026-12-31_23:24:53
+E           host      : localhost
+E           rank      : 0 (local_rank: 0)
+E           exitcode  : 1 (pid: 3076)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ------------------------------------------------------------
+E         Root Cause (first observed failure):
+E         [0]:
+E           time      : 2026-12-31_23:24:53
+E           host      : localhost
+E           rank      : 1 (local_rank: 1)
+E           exitcode  : 1 (pid: 3077)
+E           error_file: <N/A>
+E           traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+E         ============================================================
+E         
+E       assert None is not None
+
+tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:46: AssertionError
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 56 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+tests/cpu/config/test_sft_multi_document_attn_default.py: 87 warnings
+tests/cpu/config/test_kto_vision_dispatch.py: 19 warnings
+tests/cpu/grpo/test_env_grpo_script_contracts.py: 4 warnings
+tests/cpu/grpo/test_weight_sync_refused_before_load.py: 34 warnings
+tests/cpu/trainers/test_chunked_dpo.py: 4 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/conventions/test_first_step_checks.py::test_routing_dependent_params_are_each_roster_familys_routers_and_routed_experts[bailing_moe]
+tests/cpu/data/test_vlm_string_content.py::test_every_cached_hub_template_renders_rows_as_written[inclusionAI/Ling-3.0-tiny-main]
+tests/cpu/data/test_vlm_string_content.py::test_every_cached_hub_template_renders_rows_as_written[inclusionAI/Ling-mini-2.0-main]
+tests/cpu/data/test_vlm_string_content.py::test_every_cached_hub_template_renders_rows_as_written[inclusionAI/Ring-mini-linear-2.0-main]
+tests/cpu/data/test_vlm_string_content.py::test_every_cached_hub_template_renders_rows_as_written[inclusionAI/Ling-mini-2.0-a810f6416bc4e1e29c9d7f271dd2fa7e56e71eab]
+  /usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+tests/cpu/config/test_vlm_script_map_schema.py: 12 warnings
+tests/cpu/grpo/test_env_grpo_script_contracts.py: 16 warnings
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=55) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/cpu/data/test_collators.py::test_template_tokens_included_in_training
+tests/cpu/data/test_collators.py::test_packing_completion_nonpacked_pad_equals_eos
+tests/cpu/data/test_collators.py::test_packing_completion_consistency
+  /root/halo-src/halo/data/collators/packing.py:221: UserWarning: DataCollatorWithPacking received rows without `seq_lengths`: each row collates as ONE document, so any concatenated documents inside it attend across each other. Pack with `bfd`, `bfd_split` or `wrapped`, which all emit the document lengths, or ignore this if cross-document attention is intended.
+    batch = super().torch_call(examples)
+
+tests/cpu/trainers/test_chunked_dpo.py: 19 warnings
+  /usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3314: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+    warnings.warn(
+
+tests/cpu/trainers/test_chunked_dpo.py::test_gradient_checkpointing_loss_and_all_gradients_match_full_head
+  /usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+    warnings.warn(
+
+tests/cpu/trainers/test_chunked_dpo.py::test_gradient_checkpointing_loss_and_all_gradients_match_full_head
+  /usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3291: FutureWarning: `gradient_checkpointing_disable` is deprecated and will be removed in v6. Use `activation_checkpointing_disable` instead.
+    warnings.warn(
+
+tests/cpu/data/test_collators.py::test_packing_completion_nonpacked_pad_equals_eos
+  /root/halo-src/tests/cpu/data/test_collators.py:105: UserWarning: The pad_token_id and eos_token_id values of this tokenizer are identical. The toolkit collators restore turn-ending EOS labels from input_ids at real-token positions (attention_mask == 1), so EOS is still trained and padding stays masked — no action needed with these collators; third-party LM collators may still mask every EOS-valued label.
+    collator = DataCollatorForCompletionOnlyLMWithPacking(
+
+tests/cpu/data/test_collators.py::test_packing_completion_packed_pad_equals_eos
+  /root/halo-src/tests/cpu/data/test_collators.py:129: UserWarning: The pad_token_id and eos_token_id values of this tokenizer are identical. The toolkit collators restore turn-ending EOS labels from input_ids at real-token positions (attention_mask == 1), so EOS is still trained and padding stays masked — no action needed with these collators; third-party LM collators may still mask every EOS-valued label.
+    collator = DataCollatorForCompletionOnlyLMWithPacking(
+
+tests/cpu/data/test_collators.py::test_packing_nonpacked_no_position_ids
+  /root/halo-src/tests/cpu/data/test_collators.py:248: UserWarning: DataCollatorWithPacking received rows without `seq_lengths`: each row collates as ONE document, so any concatenated documents inside it attend across each other. Pack with `bfd`, `bfd_split` or `wrapped`, which all emit the document lengths, or ignore this if cross-document attention is intended.
+    batch = collator.torch_call(examples)
+
+tests/cpu/data/test_collators.py::test_base_packing_collator_restores_eos_labels_when_pad_equals_eos
+  /root/halo-src/tests/cpu/data/test_collators.py:266: UserWarning: DataCollatorWithPacking received rows without `seq_lengths`: each row collates as ONE document, so any concatenated documents inside it attend across each other. Pack with `bfd`, `bfd_split` or `wrapped`, which all emit the document lengths, or ignore this if cross-document attention is intended.
+    batch = collator.torch_call(examples)
+
+tests/cpu/trainers/test_smpo_vlm_dispatch.py::test_text_run_on_multimodal_checkpoint_tokenizes_end_to_end
+tests/cpu/trainers/test_smpo_vlm_dispatch.py::test_text_run_on_multimodal_checkpoint_tokenizes_end_to_end
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=46) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-8B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-Embedding-4B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-Next-80B-A3B-Instruct is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-VL-2B-Instruct is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.5-122B-A10B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.5-2B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.5-35B-A3B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.5-397B-A17B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.5-4B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.5-9B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.6-35B-A3B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.8-27B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3.8-Flash-Next is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen4-35B-A3B is not in the local HF cache
+SKIPPED [5] tests/common/tokenizers.py:47: tokenizer Zyphra/ZAYA1-8B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer google/gemma-4-26B-A4B-it is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer google/gemma-4-31B-it-qat-w4a16-ct is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer inclusionAI/Ling-3.0-tiny is not in the local HF cache: its cached snapshot holds no tokenizer_config.json or tokenizer.json
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer inclusionAI/Ling-mini-2.0 is not in the local HF cache: its cached snapshot holds no tokenizer_config.json or tokenizer.json
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer inclusionAI/Ring-mini-linear-2.0 is not in the local HF cache: its cached snapshot holds no tokenizer_config.json or tokenizer.json
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer meta-models/Muse-Glimmer-30B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer mistralai/Ministral-3-14B-Instruct-2512-BF16 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer mistralai/Ministral-3-3B-Instruct-2512-BF16 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer mistralai/Ministral-3-8B-Instruct-2512-BF16 is not in the local HF cache
+SKIPPED [3] tests/common/tokenizers.py:47: tokenizer mistralai/Mistral-Small-4-119B-2603 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer openai/gpt-oss-120b is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer openai/gpt-oss-20b is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer poolside/Laguna-S-2.1 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer poolside/Laguna-XS-2.1 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer sentence-transformers/paraphrase-MiniLM-L3-v2 is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer stepfun-ai/Step-3.7-Flash is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer thinkingmachines/Inkling-2-Mini is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer thinkingmachines/Inkling-2-Small is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer thinkingmachines/Inkling-Small is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer unsloth/Muse-Spark-Open-816B-A42B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer unsloth/Muse-Spark-Open-816B-A42B-NVFP4 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer unsloth/gpt-oss-120b-BF16 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer unsloth/gpt-oss-20b-BF16 is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer zai-org/GLM-4.7-Flash is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer zai-org/GLM-5.3-Flash is not in the local HF cache
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen2.5-VL-3B-Instruct is not in the local HF cache
+SKIPPED [36] tests/cpu/data/test_vlm_string_content.py:311: tokenizer mistralai/Mistral-Small-4-119B-2603 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer CohereLabs/command-a-plus-05-2026-bf16 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer LiquidAI/LFM2-24B-A2B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer LiquidAI/LFM2.5-1.2B-Instruct is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer LiquidAI/LFM2.5-8B-A1B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer LiquidAI/LFM2.5-VL-1.6B is not in the local HF cache
+SKIPPED [14] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-30B-A3B-Instruct-2507 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-4B-Instruct-2507 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer google/gemma-3-4b-it is not in the local HF cache
+SKIPPED [1] tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:207: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [1] tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:296: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:429: HuggingFaceH4/ultrachat_200k is not in the local Hub cache
+SKIPPED [5] tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:444: HuggingFaceH4/ultrachat_200k is not in the local Hub cache
+SKIPPED [1] tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py:474: HuggingFaceH4/ultrachat_200k is not in the local Hub cache
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_a_tiny_row_launches_and_its_gradient_reference_holds[qwen3_5-fsdp]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_accumulated_forwards_reach_the_first_step_whole[glm4_moe_lite]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_a_tiny_row_launches_and_its_gradient_reference_holds[qwen3_5_moe_text-fsdp]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_the_resume_row_replays_and_refuses_a_wider_resume_at_the_trainers_bf16
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_a_tiny_row_launches_and_its_gradient_reference_holds[qwen3_5_moe_text-etp]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_the_two_machine_row_writes_each_nodes_own_copy_and_feeds_each_rank_its_own_row[one_domain]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_a_tiny_row_launches_and_its_gradient_reference_holds[qwen3_5_moe_text-ep1]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_the_two_machine_row_writes_each_nodes_own_copy_and_feeds_each_rank_its_own_row[simulated_domains]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_a_tiny_row_launches_and_its_gradient_reference_holds[glm4_moe_lite-fsdp_zero3]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_the_resume_row_replays_nemotron_h[text_fsdp]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_a_tiny_row_launches_and_its_gradient_reference_holds[qwen3_5_moe_text-ep1_ignored]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_the_resume_row_replays_nemotron_h[composite_ep1]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_a_tiny_row_launches_and_its_gradient_reference_holds[glm4_moe_lite-ep1-packed]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_the_ignored_experts_row_holds_replica_experts_byte_equal
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_a_tiny_row_launches_and_its_gradient_reference_holds[nemotron_h-fsdp]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_the_ling_row_trains_its_tail_at_a_weight_and_leaves_it_at_zero
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_a_tiny_row_launches_and_its_gradient_reference_holds[nemotron_h_no_latent-ep1]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_a_tiny_row_launches_and_its_gradient_reference_holds[nemotron_h_omni-fsdp_zero3]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_a_tiny_row_launches_and_its_gradient_reference_holds[nemotron_h-ep1_ignored]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_the_ep1_row_holds_the_experts_to_the_reference_too[qwen3_5_moe_text]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_the_ep1_row_holds_the_experts_to_the_reference_too[glm4_moe_lite]
+FAILED tests/cpu/trainers/test_mtp_gpu_rows_on_gloo.py::test_accumulated_forwards_reach_the_first_step_whole[qwen3_5_moe_text]
+22 failed, 934 passed, 127 skipped, 283 warnings, 88 subtests passed in 834.99s (0:13:54)
