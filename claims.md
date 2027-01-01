@@ -266,3 +266,10 @@ At batch 8, version C is 1.92x as fast as A. Packing gives 1.38x of that, and th
 At batch 1, C was 20% slower. Packing was not the cause: the change of attention and scoring hurt, because there was no
 padding to skip and the CPU had more small jobs to send. At batch 8 the limit is now the CPU, because the GPU has 3.3x
 less work and sometimes waits for it.
+
+## 12. The rerun from a clean clone (Gate 6)
+
+**Setup:** `./reproduce.sh` from a fresh clone of this repo, B to C at `6144x8`, three repeats, on the final code. The
+README gave the result it should reproduce, 1.38x, before the run.
+**What happened, 2027-01-01:** 1.36x, with a 3.9% noise margin and every check passing. This is also the first
+measurement at `6144x8` of the code with the batch 1 fix. Logs: `results/g6-reproduce-clean-clone`.

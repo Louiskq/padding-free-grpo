@@ -71,6 +71,9 @@ One command measures packing alone at batch 8, on your own Modal account, for ab
 It fetches Halo at the original commit, applies the three files in [`patches/`](patches), checks that the result is exactly
 the code measured here, and runs Halo's own benchmark.
 
+I ran it from a fresh clone, on the final code: **1.36x** (16.30 to 22.22 answers per second, noise margin 3.9%), with every
+check passing. The first measurement was 1.38x. Its output is in `results/g6-reproduce-clean-clone`.
+
 ## What is here
 
 | | |

@@ -22,3 +22,4 @@ A GPU job asks for 8 cores and 64 GiB, so it costs $5.88/h. A CPU job asks for 4
 | 2027-01-01 | g5-profile-c-x8, -a-x1, -c-x1 (H200), two recordings each | 703 | $1.15 | $1.15 (estimate) | $13.11 |
 | 2027-01-01 | g5-fix-*: 5 CPU test jobs | 1476 | $0.13 | $0.13 (estimate) | $13.24 |
 | 2027-01-01 | g5-a-to-c-x1-fixed (H200) | 744 | $1.21 | $1.21 (estimate) | $14.45 |
+| 2027-01-01 | g6-reproduce-clean-clone (H200) | 922 | $1.51 | $1.51 (estimate) | $15.96 |

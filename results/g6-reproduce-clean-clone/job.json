@@ -1,0 +1,10 @@
+{
+ "name": "reproduce-20270101-151409",
+ "commit": "7a9bf62f4ee1f4453f9c20223303a0ceb4984182",
+ "command": "python scripts/benchmarks/reference/compare.py run qwen3-4b-offline-grpo-1gpu --base d00b6727e9091ff9a3d83f63fab56bc3797cf7f7 --points 6144x8 --out \"$OUT/compare\"",
+ "gpu": "h200",
+ "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+ "exit_code": 0,
+ "nvidia_smi": "NVIDIA H200, 620.70.10, 143771 MiB, 4 MiB",
+ "container_seconds": 921.5
+}
