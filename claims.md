@@ -186,3 +186,15 @@ launch, the measured one for C. The kit gave no verdict. The three finished laun
 | A, measured | 0.679 s | -0.1177 | 0.11465 | 31.65 GiB |
 
 A warm-up launch is not a measurement, so no speedup is claimed from this. Logs: `results/g5-preview-1-a-to-c`.
+
+## 9. The full comparisons (Gate 5)
+
+**Written:** 2027-01-01, before either run. Three repeats at both points, on separate H200s.
+
+| Comparison | `6144x8` | `6144x1` | From |
+|---|---|---|---|
+| A to C | 1.8x | 1.5x | claim 5, Louis |
+| B to C | about 1.3x | about 1.0x | claim 2, Louis |
+
+**Checks:** all should pass in both. `loss_mean` is the one most likely to fail for A to C, because the attention and the
+scoring precision both change. A to B is calculated from the two runs, and its checks use their saved launches.
