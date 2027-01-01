@@ -164,3 +164,11 @@ and the kit's `loss_mean` check will probably fail for A to B and A to C. Logs: 
 the chunked fp32 scoring.
 
 **Prediction:** the scoring causes the drift, because changing the precision of the numbers changes the loss.
+
+**What happened (claim 7), 2027-01-01:** neither. There was no drift, and my comparison in claim 6 was wrong. It set
+10-step runs of B and C against the first 10 steps of A's 100-step runs. This config moves the loss's `min_log_prob`
+floor from its start value to its final value over the length of the run, so a 10-step run moves it ten times faster and
+its losses differ from step 2 on. Version A's own 10-step run from Gate 3 has a mean loss of -0.1135 at `6144x8`, against
+-0.1136 for B and C, -0.1134 for attention alone and -0.1135 for scoring alone. There is no 10-step run of A at `6144x1`,
+where the four variants agree with each other (0.3142 to 0.3144). The warning in claim 6 that `loss_mean` will probably fail is
+withdrawn; the 100-step comparisons will test it. Logs: `results/g5-drift`, `results/g3-profile-base-stack`.

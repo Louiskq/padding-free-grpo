@@ -1,0 +1,14 @@
+[compare] scratch root /root/scratch/reference (from REF_ROOT)
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+01/01/2027 12:39:34 - WARNING - bitsandbytes.backends.cpu.ops - Failed to load CPU gemm_4bit_forward from kernels-community: A kernel version or revision must be specified. Use `version=<major>` for a stable kernel API version or `revision=<branch/tag/commit>` for an explicit Hub revision. See: https://huggingface.co/docs/kernels/migration. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+[data] qwen3-4b-offline-grpo-1gpu seq 6144: 1 data-parallel ranks, sha256 41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5
+[compare] qwen3-4b-offline-grpo-1gpu 6144: sha256 41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5
+attention-x8 exit 0 ['  Attention: flash_attention_3']
+  losses [0.115, -0.0945, -0.3045, -0.0931, -0.1312, -0.1029, -0.1501, -0.226, 0.2372, -0.3841] mean -0.1134
+scoring-x8 exit 0 ['  Attention: sdpa']
+  losses [0.1147, -0.0942, -0.3042, -0.0935, -0.1307, -0.1032, -0.15, -0.2264, 0.2369, -0.3841] mean -0.1135
+attention-x1 exit 0 ['  Attention: flash_attention_3']
+  losses [0.8716, 0.8159, 0.7435, 0.7382, -0.1412, -0.1726, 0.4309, -0.5509, -0.1341, 0.5407] mean 0.3142
+scoring-x1 exit 0 ['  Attention: sdpa']
+  losses [0.8726, 0.8162, 0.7439, 0.7396, -0.1412, -0.1725, 0.4305, -0.5516, -0.1339, 0.5393] mean 0.3143
