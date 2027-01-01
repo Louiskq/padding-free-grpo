@@ -72,7 +72,7 @@ CPU part of the time.
   other attention kernels, and models that read a token's place in the row.
 - Any model but Qwen3-4B, or any GPU but the H200.
 - Whether the trained model is better or worse after a long run. The checks compare losses over 100 steps.
-- The fastest this benchmark can go. [Another entry reached 3.54x](gate6/other_entries.md).
+- The fastest this benchmark can go. [Other public entries reach up to 3.9x](gate6/other_entries.md) at batch 8.
 
 ## Reproduce it
 
