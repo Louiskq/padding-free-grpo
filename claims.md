@@ -224,3 +224,24 @@ Logs: `results/g5-a-to-c`, `results/g5-b-to-c`.
 **Expected:** at `6144x1`, more of C's step is the GPU waiting for the CPU, because packing reads each row's length back
 from the GPU and builds the positions on the CPU, and a batch 1 step is too short to hide that. At `6144x8`, the MLP's
 time falls by about the padding share, 56%, and attention's by more than in A.
+
+**What happened (claim 10), 2027-01-01:** mostly as expected, but not for the reason I gave. GPU work per step, averaged
+over the same three steps of each run:
+
+| Point | Version | All GPU work | Attention | MLP | GPU jobs per step |
+|---|---|---|---|---|---|
+| `6144x8` | A (Gate 3) | 741 ms | 433 ms | 241 ms | 5,602 |
+| `6144x8` | C | 224 ms | 70 ms | 103 ms | 6,596 |
+| `6144x1` | A | 73 ms | 21 ms | 19 ms | 4,438 |
+| `6144x1` | C | 74 ms | 19 ms | 19 ms | 5,326 |
+
+- **Batch 8:** the GPU does 3.3 times less work, and the MLP's share of that, 57% less, matches the 56% padding. The
+  step is only 1.92x faster, because the GPU now spends much of it waiting for the CPU.
+- **Batch 1:** the GPU work is the same, but the measured step is about 59 ms longer (235 to 294 ms). So the extra time
+  is the GPU waiting for the CPU.
+- **Likely cause, not proved:** the FlashAttention path of the transformers library works out where each answer starts
+  again in every layer, in the forward pass and in the recomputation. That adds small GPU jobs and waits. The one read of
+  the row lengths, which I had blamed, costs almost nothing.
+- Recording slows the CPU, so the idle times in these traces are too long to quote. The times of the GPU jobs are sound.
+
+Logs: `results/g5-profile-c-x8`, `-a-x1`, `-c-x1`. Numbers: `gate5/breakdown_*.json`, `gate5/cpu_waits.py`.

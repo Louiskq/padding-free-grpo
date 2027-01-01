@@ -1,0 +1,8 @@
+[compare] scratch root /root/scratch/reference (from REF_ROOT)
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+01/01/2027 14:24:21 - WARNING - bitsandbytes.backends.cpu.ops - Failed to load CPU gemm_4bit_forward from kernels-community: A kernel version or revision must be specified. Use `version=<major>` for a stable kernel API version or `revision=<branch/tag/commit>` for an explicit Hub revision. See: https://huggingface.co/docs/kernels/migration. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+[data] qwen3-4b-offline-grpo-1gpu seq 6144: 1 data-parallel ranks, sha256 41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5
+[compare] qwen3-4b-offline-grpo-1gpu 6144: sha256 41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5
+light: exit 0, files ['config.yaml', 'launch.log', 'light-cycle1-rank00.top_ops.txt', 'light-cycle1-rank00.trace.json.gz', 'output']
+stack: exit 0, files ['config.yaml', 'launch.log', 'output', 'stack-cycle1-rank00.top_ops.txt', 'stack-cycle1-rank00.trace.json.gz']

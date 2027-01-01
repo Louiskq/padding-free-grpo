@@ -1,0 +1,10 @@
+{
+ "name": "g5-profile-c-x8",
+ "commit": "ba8b504f92c82d7777fc76df3137c7124a9c66e8",
+ "command": "python scripts/benchmarks/reference/compare.py data qwen3-4b-offline-grpo-1gpu && BATCH=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=$PWD python \"$OUT/script.py\"",
+ "gpu": "h200",
+ "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+ "exit_code": 0,
+ "nvidia_smi": "NVIDIA H200, 620.70.10, 143771 MiB, 4 MiB",
+ "container_seconds": 232.7
+}

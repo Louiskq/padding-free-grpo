@@ -1,0 +1,31 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                          ProfilerStep*         0.00%       0.000us         0.00%       0.000us       0.000us        2.145s       319.02%        2.145s     714.892ms             3  
+                                               aten::mm         5.43%     172.941ms         6.66%     212.025ms      68.750us     417.692ms        62.13%     418.212ms     135.607us          3084  
+                          Optimizer.step#AdamWBF16.step         0.00%       0.000us         0.00%       0.000us       0.000us     343.631ms        51.12%     343.631ms     114.544ms             3  
+         nvjet_sm90_tst_128x256_64x4_2x1_v_bz_coopA_NTN         0.00%       0.000us         0.00%       0.000us       0.000us      76.942ms        11.45%      76.942ms     237.475us           324  
+         nvjet_sm90_tst_192x192_64x4_1x2_h_bz_coopB_TNN         0.00%       0.000us         0.00%       0.000us       0.000us      69.178ms        10.29%      69.178ms     240.201us           288  
+                                   _adam_bf16_sr_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      54.255ms         8.07%      54.255ms      45.440us          1194  
+         nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_NNT         0.00%       0.000us         0.00%       0.000us       0.000us      45.786ms         6.81%      45.786ms     158.979us           288  
+         nvjet_sm90_tst_256x128_64x4_2x1_v_bz_coopA_TNT         0.00%       0.000us         0.00%       0.000us       0.000us      43.708ms         6.50%      43.708ms     202.351us           216  
+                           LigerRMSNormFunctionBackward         3.63%     115.663ms         4.70%     149.579ms     343.859us      33.358ms         4.96%      36.397ms      83.671us           435  
+                                      flash_attn_3::bwd         0.23%       7.349ms         0.63%      19.957ms     184.783us      26.848ms         3.99%      27.976ms     259.036us           108  
+         nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_TNT         0.00%       0.000us         0.00%       0.000us       0.000us      25.629ms         3.81%      25.629ms     177.976us           144  
+                              _rms_norm_backward_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      23.359ms         3.47%      23.359ms      71.434us           327  
+         nvjet_sm90_tst_320x128_64x3_1x2_h_bz_coopB_NTT         0.00%       0.000us         0.00%       0.000us       0.000us      22.352ms         3.32%      22.352ms     103.480us           216  
+         nvjet_sm90_tst_128x272_64x4_2x1_v_bz_coopA_NNT         0.00%       0.000us         0.00%       0.000us       0.000us      20.261ms         3.01%      20.261ms     112.561us           180  
+void cutlass::device_kernel<flash::enable_sm90<flash...         0.00%       0.000us         0.00%       0.000us       0.000us      18.434ms         2.74%      18.434ms     170.682us           108  
+                                            aten::addmm         0.40%      12.615ms         0.42%      13.422ms     223.696us      17.558ms         2.61%      17.558ms     292.640us            60  
+         nvjet_sm90_tst_192x192_64x3_1x2_h_bz_coopB_NNN         0.00%       0.000us         0.00%       0.000us       0.000us      17.169ms         2.55%      17.169ms     238.464us            72  
+         nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT         0.00%       0.000us         0.00%       0.000us       0.000us      16.605ms         2.47%      16.605ms      46.126us           360  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us      16.291ms         2.42%      16.291ms      28.136us           579  
+                                    aten::_foreach_mul_         0.03%     988.243us         0.09%       2.887ms     962.333us      16.291ms         2.42%      16.291ms       5.430ms             3  
+         nvjet_sm90_tst_128x272_64x4_2x1_v_bz_coopA_TNT         0.00%       0.000us         0.00%       0.000us       0.000us      14.225ms         2.12%      14.225ms     131.710us           108  
+                                      flash_attn_3::fwd         0.30%       9.473ms         0.58%      18.434ms      85.341us      13.999ms         2.08%      13.999ms      64.812us           216  
+void cutlass::device_kernel<flash::enable_sm90<flash...         0.00%       0.000us         0.00%       0.000us       0.000us      13.451ms         2.00%      13.451ms      62.272us           216  
+                                   LigerRMSNormFunction         6.41%     204.288ms         7.16%     227.947ms     262.915us      13.105ms         1.95%      13.105ms      15.115us           867  
+void at::native::vectorized_elementwise_kernel<8, at...         0.00%       0.000us         0.00%       0.000us       0.000us      13.057ms         1.94%      13.057ms      15.060us           867  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 3.185s
+Self CUDA time total: 672.261ms
