@@ -1,0 +1,279 @@
+From ba8b504f92c82d7777fc76df3137c7124a9c66e8 Mon Sep 17 00:00:00 2001
+From: louis <102479386+Louiskq@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 22:20:01 +0000
+Subject: [PATCH 2/3] Train one-GPU offline GRPO without padding
+
+The scorer flattens each micro-batch into one varlen row. The collated batch is unchanged.
+---
+ agent-docs/training-methods/grpo/offline.md   |   2 +-
+ halo/trainers/grpo/offline/trainer.py         |   6 +-
+ .../cpu/grpo/test_offline_grpo_packed_rows.py | 189 +++++++++++++++++-
+ 3 files changed, 188 insertions(+), 9 deletions(-)
+
+diff --git a/agent-docs/training-methods/grpo/offline.md b/agent-docs/training-methods/grpo/offline.md
+index ef9a19ce..d972d478 100644
+--- a/agent-docs/training-methods/grpo/offline.md
++++ b/agent-docs/training-methods/grpo/offline.md
+@@ -102,7 +102,7 @@ DeepSeek-V4 and the towers that scale queries by position (Mistral 4, Ministral
+ 
+ ### Memory: chunked log-probs
+ 
+-The default path materializes `[B, T_completion, vocab]` logits, the memory peak on wide vocabularies with long completions (twice per micro-batch where the reference is scored live). `use_chunked_grpo_logprobs: true` computes the same log-probs from `last_hidden_state` with a vocab-chunked softmax. CP always takes this path, as do the [row-position families](#row-positions) and a one-GPU text run on Hopper that fine-tunes the whole model at `kl_beta: 0` (`supports_packed_rows`), which loads FlashAttention-3 in place of SDPA unless `attn_implementation` pins a backend. Limits: [Chunked log-probs](../async-grpo/performance.md#chunked-log-probs).
++The default path materializes `[B, T_completion, vocab]` logits, the memory peak on wide vocabularies with long completions (twice per micro-batch where the reference is scored live). `use_chunked_grpo_logprobs: true` computes the same log-probs from `last_hidden_state` with a vocab-chunked softmax. CP always takes this path, as do the [row-position families](#row-positions) and a one-GPU text run on Hopper that fine-tunes the whole model at `kl_beta: 0` (`supports_packed_rows`), which loads FlashAttention-3 in place of SDPA unless `attn_implementation` pins a backend. Such a run also trains without padding: the scorer flattens each micro-batch's real tokens into one varlen row, as [packed micro-batches](../async-grpo/performance.md#packed-micro-batches) do on policy, while the collated batch and evaluation stay padded. Limits: [Chunked log-probs](../async-grpo/performance.md#chunked-log-probs).
+ 
+ ### MoE balancing
+ 
+diff --git a/halo/trainers/grpo/offline/trainer.py b/halo/trainers/grpo/offline/trainer.py
+index 3e17aadb..34d14afa 100644
+--- a/halo/trainers/grpo/offline/trainer.py
++++ b/halo/trainers/grpo/offline/trainer.py
+@@ -185,9 +185,13 @@ class OfflineGRPOTrainer(
+             args, parallelism_config, getattr(model, "config", None)
+         )
+         reference_mode = self._reference_mode(model, parallelism_config, peft_config)
+-        self._use_chunked_grpo_logprobs |= supports_packed_scoring(
++        # Read by LogprobScoringMixin in train mode alone: evaluation keeps the padded batch.
++        self._packs_microbatches = supports_packed_scoring(
+             model, args, parallelism_config, reference_mode, is_vlm=is_vlm
+         )
++        self._use_chunked_grpo_logprobs |= self._packs_microbatches
++        if self._packs_microbatches and is_global_main_process():
++            logger.info("Training rows are flattened into one row per micro-batch, without their padding.")
+         if is_vlm and self._use_chunked_grpo_logprobs:
+             reject_backbone_without_image_inputs(model, flag="use_chunked_grpo_logprobs")
+             reject_image_batches_cut_per_row(args, model.config, effective_attn_implementation(model.config))
+diff --git a/tests/cpu/grpo/test_offline_grpo_packed_rows.py b/tests/cpu/grpo/test_offline_grpo_packed_rows.py
+index aa63bcf6..7e8f34a4 100644
+--- a/tests/cpu/grpo/test_offline_grpo_packed_rows.py
++++ b/tests/cpu/grpo/test_offline_grpo_packed_rows.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python
+-"""Offline GRPO on one GPU: which runs score in FlashAttention-3 through the chunked fp32 scorer, and which keep the
+-padded SDPA path because their rows could not safely share one flattened row."""
++"""Offline GRPO without padding: a flattened micro-batch scores and trains as the padded one does, and every run whose
++rows could not safely share one flattened row keeps the padded path."""
+ 
+ from types import SimpleNamespace
+ 
+@@ -14,6 +14,7 @@ from transformers import Qwen3Config
+ import scripts.training.grpo.offline as offline_script
+ from halo.configs.grpo_offline import OfflineGRPOConfig, OfflineGRPOScriptArguments
+ from halo.configs.script_arguments import ModelArguments
++from halo.data.collators.offline_grpo import OfflineGRPODataCollatorWithPadding
+ from halo.distributed.parallelism_config import ParallelismConfig
+ from halo.entrypoints import data_setup, model_setup
+ from halo.models.attention.gpt_oss_sinks import SINKS_POLICY_ATTR, SinksPolicy
+@@ -21,7 +22,13 @@ from halo.trainers.grpo.offline import trainer as offline_module
+ from halo.trainers.grpo.offline.offline_rules import supports_packed_rows, supports_packed_scoring
+ from halo.trainers.grpo.offline.reference import ReferenceMode
+ from halo.trainers.grpo.offline.trainer import OfflineGRPOTrainer
+-from tests.common.offline_grpo import make_offline_tokenizer, offline_grpo_dataset
++from halo.trainers.metrics.world_metrics import WorldMetrics
++from tests.common.offline_grpo import (
++    make_offline_tokenizer,
++    mixed_length_groups,
++    offline_grpo_config,
++    offline_grpo_dataset,
++)
+ from tests.common.tiny_models import (
+     TINY_BAILING_RING_FAMILY,
+     TINY_DENSE_FAMILIES,
+@@ -119,9 +126,7 @@ class _Stop(Exception):
+     ],
+     ids=["full_fine_tune", "sdpa", "lora"],
+ )
+-def test_the_trainer_takes_the_chunked_scorer_on_a_supported_run_alone(
+-    monkeypatch, tmp_path, attn, peft_config, chunked
+-):
++def test_the_trainer_packs_a_supported_run_alone(monkeypatch, tmp_path, attn, peft_config, chunked):
+     def stop(*_args, **_kwargs):
+         raise _Stop
+ 
+@@ -138,7 +143,7 @@ def test_the_trainer_takes_the_chunked_scorer_on_a_supported_run_alone(
+             processing_class=make_offline_tokenizer(),
+             peft_config=peft_config,
+         )
+-    assert trainer._use_chunked_grpo_logprobs is chunked
++    assert trainer._use_chunked_grpo_logprobs is chunked and trainer._packs_microbatches is chunked
+ 
+ 
+ def _script_request(monkeypatch, tmp_path, *, gpu_flash=_FA3, config=None, kl_beta=0.0, pin=None, use_peft=False):
+@@ -195,5 +200,175 @@ def test_the_script_keeps_sdpa_for_a_family_that_cannot_pack(monkeypatch, tmp_pa
+     assert _script_request(monkeypatch, tmp_path, config=config) == "sdpa"
+ 
+ 
++# fp32 on a CPU. The two paths differ in RoPE offsets and summation order, never in what they compute.
++_TOL = {"rtol": 1e-4, "atol": 1e-5}
++_PROMPTS, _COMPLETIONS = (5, 1, 7, 2), (6, 4, 1, 3)
++
++
++def _row(prompt: list[int], completion: list[int], advantage: float) -> dict:
++    return {
++        "prompt_input_ids": prompt,
++        "completion_input_ids": completion,
++        "group_id": 0,
++        "group_size": 4,
++        "advantage": advantage,
++    }
++
++
++def _rows() -> list[dict]:
++    generator = torch.Generator().manual_seed(1)
++    vocab = _qwen3().config.vocab_size
++
++    def tokens(count: int) -> list[int]:
++        return torch.randint(3, vocab, (count,), generator=generator).tolist()
++
++    return [
++        _row(tokens(prompt), tokens(completion), advantage)
++        for prompt, completion, advantage in zip(_PROMPTS, _COMPLETIONS, (1.0, -1.0, 0.5, -0.5), strict=True)
++    ]
++
++
++def _trainer(packed: bool, attn: str = "sdpa") -> OfflineGRPOTrainer:
++    """The trainer's scorer and loss on a tiny Qwen3, past its constructor. SDPA masks the documents of a flattened row
++    apart as FlashAttention does, so a CPU runs the packed path."""
++    trainer = OfflineGRPOTrainer.__new__(OfflineGRPOTrainer)
++    trainer.model = _qwen3(attn).train()
++    trainer.accelerator = SimpleNamespace(unwrap_model=lambda model, **_: model)
++    trainer.parallelism_config = SimpleNamespace(is_cp_mode=False)
++    # prob_weighted scales by a near-uniform probability here, a loss too small to tell two paths apart.
++    trainer.args = SimpleNamespace(policy_gradient_formulation="reinforce")
++    trainer._use_chunked_grpo_logprobs, trainer._packs_microbatches = True, packed
++    trainer._pp_runner, trainer.temperature, trainer.beta = None, 1.0, 0.0
++    trainer.loss_type, trainer.max_completion_length, trainer.min_log_prob = "dapo", 16, None
++    trainer._sign_metrics = {"train": WorldMetrics(), "eval": WorldMetrics()}
++    trainer.widths = []
++    trainer.model.model.register_forward_pre_hook(
++        lambda _module, _args, kwargs: trainer.widths.append(tuple(kwargs["input_ids"].shape)), with_kwargs=True
++    )
++    return trainer
++
++
++def _logps(trainer: OfflineGRPOTrainer, rows: list[dict]) -> tuple[torch.Tensor, torch.Tensor]:
++    batch = OfflineGRPODataCollatorWithPadding(pad_token_id=0)(rows)
++    logps = trainer._get_per_token_logps(trainer.model, *trainer._joined_rows(batch))
++    return logps, batch["completion_attention_mask"].bool()
++
++
++def _loss_and_grads(packed: bool, rows: list[dict]) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
++    trainer = _trainer(packed)
++    loss = trainer._compute_loss_inner(trainer.model, OfflineGRPODataCollatorWithPadding(pad_token_id=0)(rows))
++    loss.backward()
++    return loss.detach(), {name: p.grad for name, p in trainer.model.named_parameters() if p.grad is not None}
++
++
++def _assert_same_step(rows: list[dict]) -> None:
++    padded_loss, padded_grads = _loss_and_grads(False, rows)
++    packed_loss, packed_grads = _loss_and_grads(True, rows)
++    torch.testing.assert_close(packed_loss, padded_loss, **_TOL)
++    assert padded_loss.abs() > 0.05 and max(grad.abs().max() for grad in padded_grads.values()) > 0.05
++    assert packed_grads.keys() == padded_grads.keys()
++    for name, grad in padded_grads.items():
++        torch.testing.assert_close(packed_grads[name], grad, rtol=1e-3, atol=1e-5, msg=name)
++
++
++def test_packed_and_padded_batches_score_alike():
++    rows = _rows()
++    padded, packed = _trainer(False), _trainer(True)
++    expected, valid = _logps(padded, rows)
++    got, _ = _logps(packed, rows)
++    torch.testing.assert_close(got[valid], expected[valid], **_TOL)
++    assert padded.widths == [(4, max(_PROMPTS) + max(_COMPLETIONS))]
++    assert packed.widths == [(1, sum(_PROMPTS) + sum(_COMPLETIONS))], "every padding token must be gone"
++
++
++def test_packed_and_padded_batches_train_alike():
++    _assert_same_step(_rows())
++
++
++def test_a_batch_of_one_row_trains_alike():
++    _assert_same_step(_rows()[:1])
++
++
++def test_changing_one_row_moves_no_other_rows_scores():
++    rows = _rows()
++    trainer = _trainer(True)
++    before, valid = _logps(trainer, rows)
++    victim = 1
++    rows[victim]["prompt_input_ids"] = [token + 1 for token in rows[victim]["prompt_input_ids"]]
++    rows[victim]["completion_input_ids"] = [token + 1 for token in rows[victim]["completion_input_ids"]]
++    after, _ = _logps(trainer, rows)
++    others = valid.clone()
++    others[victim] = False
++    torch.testing.assert_close(after[others], before[others], rtol=0, atol=1e-6)
++    assert (after - before)[victim][valid[victim]].abs().max() > 1e-3, "the edit must reach the row it changed"
++
++
++def test_an_empty_answer_trains_nothing():
++    rows = _rows()
++    rows[2]["completion_input_ids"] = []
++    _assert_same_step(rows)
++    loss, grads = _loss_and_grads(True, rows)
++    rows[2]["advantage"] = 100.0
++    louder_loss, louder_grads = _loss_and_grads(True, rows)
++    assert torch.equal(louder_loss, loss)
++    assert all(torch.equal(louder_grads[name], grad) for name, grad in grads.items())
++
++
++def test_a_batch_of_empty_answers_alone_leaves_every_gradient_at_zero():
++    loss, grads = _loss_and_grads(True, [_row([5, 6, 7], [], 1.0), _row([8, 9], [], -1.0)])
++    assert loss == 0 and grads and all(not grad.any() for grad in grads.values())
++
++
++def test_evaluation_keeps_the_padded_batch():
++    trainer = _trainer(True)
++    trainer.model.eval()
++    with torch.no_grad():
++        _logps(trainer, _rows())
++    assert trainer.widths == [(4, max(_PROMPTS) + max(_COMPLETIONS))]
++
++
++def _trained_losses(monkeypatch, tmp_path, packed: bool) -> tuple[list[float], list[tuple[int, ...]]]:
++    """The losses and backbone input shapes of a whole run, built by the trainer's own constructor and train loop."""
++    monkeypatch.setattr(offline_module, "supports_packed_scoring", lambda *_args, **_kwargs: packed)
++    tokenizer = make_offline_tokenizer()
++    torch.manual_seed(0)
++    model = tiny_family_model(TINY_DENSE_FAMILIES["qwen3"], tokenizer).float()
++    model.config._attn_implementation = "sdpa"
++    shapes: list[tuple[int, ...]] = []
++    model.model.register_forward_pre_hook(
++        lambda _module, _args, kwargs: shapes.append(tuple(kwargs["input_ids"].shape)), with_kwargs=True
++    )
++    trainer = OfflineGRPOTrainer(
++        model=model,
++        args=offline_grpo_config(
++            str(tmp_path / str(packed)),
++            steps=3,
++            save_steps=3,
++            seed=0,
++            kl_beta=0.0,
++            evaluate=False,
++            save=False,
++            use_cpu=True,
++            bf16=False,
++            loss_type="dapo",
++        ),
++        train_dataset=mixed_length_groups(4),
++        processing_class=tokenizer,
++        parallelism_config=ParallelismConfig(),
++        moe_balancing="none",
++        resume_checkpoint=None,
++    )
++    trainer.train()
++    return [entry["loss"] for entry in trainer.state.log_history if "loss" in entry], shapes
++
++
++def test_a_whole_run_trains_alike_without_its_padding(monkeypatch, tmp_path):
++    padded_losses, padded_shapes = _trained_losses(monkeypatch, tmp_path, False)
++    packed_losses, packed_shapes = _trained_losses(monkeypatch, tmp_path, True)
++    assert len(padded_losses) == 3 and max(abs(float(loss)) for loss in padded_losses) > 0.05
++    assert [float(x) for x in packed_losses] == pytest.approx([float(x) for x in padded_losses], rel=1e-3, abs=1e-4)
++    assert {rows for rows, _ in padded_shapes} == {2} and {rows for rows, _ in packed_shapes} == {1}
++
++
+ if __name__ == "__main__":
+     raise SystemExit(pytest.main([__file__, "-v"]))
+-- 
+2.48.1
+

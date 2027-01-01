@@ -1,0 +1,162 @@
+From 83e3dac05729fb911b256e56063319f1c507221d Mon Sep 17 00:00:00 2001
+From: louis <102479386+Louiskq@users.noreply.github.com>
+Date: Fri, 1 Jan 2027 14:39:21 +0000
+Subject: [PATCH 3/3] Keep the padded path for offline GRPO batches of one row
+
+One row has no padding to drop, and the varlen path made its step 20% slower on an H200.
+---
+ agent-docs/training-methods/grpo/offline.md   |  2 +-
+ halo/trainers/grpo/offline/offline_rules.py   |  4 +-
+ .../cpu/grpo/test_offline_grpo_packed_rows.py | 48 ++++++++++++++-----
+ 3 files changed, 40 insertions(+), 14 deletions(-)
+
+diff --git a/agent-docs/training-methods/grpo/offline.md b/agent-docs/training-methods/grpo/offline.md
+index d972d478..18f16800 100644
+--- a/agent-docs/training-methods/grpo/offline.md
++++ b/agent-docs/training-methods/grpo/offline.md
+@@ -102,7 +102,7 @@ DeepSeek-V4 and the towers that scale queries by position (Mistral 4, Ministral
+ 
+ ### Memory: chunked log-probs
+ 
+-The default path materializes `[B, T_completion, vocab]` logits, the memory peak on wide vocabularies with long completions (twice per micro-batch where the reference is scored live). `use_chunked_grpo_logprobs: true` computes the same log-probs from `last_hidden_state` with a vocab-chunked softmax. CP always takes this path, as do the [row-position families](#row-positions) and a one-GPU text run on Hopper that fine-tunes the whole model at `kl_beta: 0` (`supports_packed_rows`), which loads FlashAttention-3 in place of SDPA unless `attn_implementation` pins a backend. Such a run also trains without padding: the scorer flattens each micro-batch's real tokens into one varlen row, as [packed micro-batches](../async-grpo/performance.md#packed-micro-batches) do on policy, while the collated batch and evaluation stay padded. Limits: [Chunked log-probs](../async-grpo/performance.md#chunked-log-probs).
++The default path materializes `[B, T_completion, vocab]` logits, the memory peak on wide vocabularies with long completions (twice per micro-batch where the reference is scored live). `use_chunked_grpo_logprobs: true` computes the same log-probs from `last_hidden_state` with a vocab-chunked softmax. CP always takes this path, as do the [row-position families](#row-positions) and a one-GPU text run on Hopper that fine-tunes the whole model at `kl_beta: 0` and `per_device_train_batch_size` above 1 (`supports_packed_rows`), which loads FlashAttention-3 in place of SDPA unless `attn_implementation` pins a backend. Such a run also trains without padding: the scorer flattens each micro-batch's real tokens into one varlen row, as [packed micro-batches](../async-grpo/performance.md#packed-micro-batches) do on policy, while the collated batch and evaluation stay padded. Limits: [Chunked log-probs](../async-grpo/performance.md#chunked-log-probs).
+ 
+ ### MoE balancing
+ 
+diff --git a/halo/trainers/grpo/offline/offline_rules.py b/halo/trainers/grpo/offline/offline_rules.py
+index efa2c287..b3242fd8 100644
+--- a/halo/trainers/grpo/offline/offline_rules.py
++++ b/halo/trainers/grpo/offline/offline_rules.py
+@@ -141,7 +141,8 @@ def supports_packed_rows(
+ ) -> bool:
+     """Whether a run's training rows can share one flattened row, read off the configs alone so the script can ask
+     before the model load. Only the validated shape can: one GPU, text, a full fine-tune with no KL reference, and
+-    FlashAttention-3. A family that would read another row's tokens once flattened cannot."""
++    FlashAttention-3. A family that would read another row's tokens once flattened cannot. A micro-batch of one row has
++    no padding to drop, and the varlen path's extra launches slow its CPU-bound step."""
+     if (
+         attn_implementation != "flash_attention_3"
+         or parallelism_config is None
+@@ -149,6 +150,7 @@ def supports_packed_rows(
+         or is_vlm
+         or not full_fine_tune
+         or args.kl_beta != 0.0
++        or args.per_device_train_batch_size == 1
+         or attention_reads_row_positions(config)
+     ):
+         return False
+diff --git a/tests/cpu/grpo/test_offline_grpo_packed_rows.py b/tests/cpu/grpo/test_offline_grpo_packed_rows.py
+index 7e8f34a4..206ceb77 100644
+--- a/tests/cpu/grpo/test_offline_grpo_packed_rows.py
++++ b/tests/cpu/grpo/test_offline_grpo_packed_rows.py
+@@ -48,9 +48,18 @@ def _qwen3(attn: str = "sdpa"):
+     return model
+ 
+ 
+-def _supported(config=None, attn: str | None = _FA3, *, kl_beta=0.0, world_size=1, is_vlm=False, full_fine_tune=True):
++def _supported(
++    config=None,
++    attn: str | None = _FA3,
++    *,
++    kl_beta=0.0,
++    batch_size=2,
++    world_size=1,
++    is_vlm=False,
++    full_fine_tune=True,
++):
+     return supports_packed_rows(
+-        SimpleNamespace(kl_beta=kl_beta),
++        SimpleNamespace(kl_beta=kl_beta, per_device_train_batch_size=batch_size),
+         SimpleNamespace(world_size=world_size),
+         config or _qwen3().config,
+         attn,
+@@ -71,6 +80,8 @@ def test_the_validated_run_is_supported():
+         {"is_vlm": True},
+         {"full_fine_tune": False},
+         {"kl_beta": 0.1},
++        # One row has no padding to drop.
++        {"batch_size": 1},
+         {"attn": "sdpa"},
+         {"attn": "eager"},
+         {"attn": "flash_attention_2"},
+@@ -94,7 +105,11 @@ def test_a_family_that_would_mix_flattened_rows_keeps_the_padded_path(family):
+ 
+ def _scoring_supported(model) -> bool:
+     return supports_packed_scoring(
+-        model, SimpleNamespace(kl_beta=0.0), SimpleNamespace(world_size=1), ReferenceMode.RUN_START, is_vlm=False
++        model,
++        SimpleNamespace(kl_beta=0.0, per_device_train_batch_size=2),
++        SimpleNamespace(world_size=1),
++        ReferenceMode.RUN_START,
++        is_vlm=False,
+     )
+ 
+ 
+@@ -118,15 +133,16 @@ class _Stop(Exception):
+ 
+ 
+ @pytest.mark.parametrize(
+-    ("attn", "peft_config", "chunked"),
++    ("attn", "peft_config", "batch_size", "chunked"),
+     [
+-        (_FA3, None, True),
+-        ("sdpa", None, False),
+-        (_FA3, LoraConfig(task_type="CAUSAL_LM", target_modules=["q_proj"]), False),
++        (_FA3, None, 2, True),
++        (_FA3, None, 1, False),
++        ("sdpa", None, 2, False),
++        (_FA3, LoraConfig(task_type="CAUSAL_LM", target_modules=["q_proj"]), 2, False),
+     ],
+-    ids=["full_fine_tune", "sdpa", "lora"],
++    ids=["full_fine_tune", "one_row", "sdpa", "lora"],
+ )
+-def test_the_trainer_packs_a_supported_run_alone(monkeypatch, tmp_path, attn, peft_config, chunked):
++def test_the_trainer_packs_a_supported_run_alone(monkeypatch, tmp_path, attn, peft_config, batch_size, chunked):
+     def stop(*_args, **_kwargs):
+         raise _Stop
+ 
+@@ -136,7 +152,12 @@ def test_the_trainer_packs_a_supported_run_alone(monkeypatch, tmp_path, attn, pe
+         trainer.__init__(
+             model=_qwen3(attn),
+             args=OfflineGRPOConfig(
+-                output_dir=str(tmp_path), use_cpu=True, bf16=False, use_liger_kernel=False, report_to="none"
++                output_dir=str(tmp_path),
++                per_device_train_batch_size=batch_size,
++                use_cpu=True,
++                bf16=False,
++                use_liger_kernel=False,
++                report_to="none",
+             ),
+             parallelism_config=ParallelismConfig(),
+             train_dataset=offline_grpo_dataset(1),
+@@ -146,7 +167,9 @@ def test_the_trainer_packs_a_supported_run_alone(monkeypatch, tmp_path, attn, pe
+     assert trainer._use_chunked_grpo_logprobs is chunked and trainer._packs_microbatches is chunked
+ 
+ 
+-def _script_request(monkeypatch, tmp_path, *, gpu_flash=_FA3, config=None, kl_beta=0.0, pin=None, use_peft=False):
++def _script_request(
++    monkeypatch, tmp_path, *, gpu_flash=_FA3, config=None, kl_beta=0.0, batch_size=2, pin=None, use_peft=False
++):
+     """The attention backend ``offline.py`` asks the loader for on a GPU whose flash build is ``gpu_flash``."""
+     seen = {}
+ 
+@@ -159,6 +182,7 @@ def _script_request(monkeypatch, tmp_path, *, gpu_flash=_FA3, config=None, kl_be
+         OfflineGRPOConfig(
+             output_dir=str(tmp_path),
+             kl_beta=kl_beta,
++            per_device_train_batch_size=batch_size,
+             use_cpu=True,
+             bf16=False,
+             use_liger_kernel=False,
+@@ -188,7 +212,7 @@ def test_the_script_leaves_a_supported_run_to_the_loaders_flash_attention(monkey
+ 
+ @pytest.mark.parametrize(
+     "run",
+-    [{"gpu_flash": "flash_attention_2"}, {"kl_beta": 0.1}, {"use_peft": True}, {"pin": "sdpa"}],
++    [{"gpu_flash": "flash_attention_2"}, {"kl_beta": 0.1}, {"batch_size": 1}, {"use_peft": True}, {"pin": "sdpa"}],
+     ids=str,
+ )
+ def test_the_script_keeps_sdpa_for_every_other_run(monkeypatch, tmp_path, run):
+-- 
+2.48.1
+

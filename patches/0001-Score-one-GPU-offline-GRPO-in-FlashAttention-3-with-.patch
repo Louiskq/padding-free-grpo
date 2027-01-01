@@ -1,0 +1,384 @@
+From f3ee15f09934c40525c023910a84f8dbe61468c7 Mon Sep 17 00:00:00 2001
+From: louis <102479386+Louiskq@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 22:19:26 +0000
+Subject: [PATCH 1/3] Score one-GPU offline GRPO in FlashAttention-3 with the
+ chunked fp32 scorer
+
+Rows stay padded. This is version B of the padding-free experiment: it holds the attention backend and the scorer fixed, so the next commit changes the padding alone.
+---
+ agent-docs/training-methods/grpo/offline.md   |   2 +-
+ halo/trainers/grpo/offline/offline_rules.py   |  53 +++++
+ halo/trainers/grpo/offline/trainer.py         |   5 +
+ scripts/training/grpo/offline.py              |  19 +-
+ .../cpu/grpo/test_offline_grpo_packed_rows.py | 199 ++++++++++++++++++
+ 5 files changed, 276 insertions(+), 2 deletions(-)
+ create mode 100644 tests/cpu/grpo/test_offline_grpo_packed_rows.py
+
+diff --git a/agent-docs/training-methods/grpo/offline.md b/agent-docs/training-methods/grpo/offline.md
+index 267baaaa..ef9a19ce 100644
+--- a/agent-docs/training-methods/grpo/offline.md
++++ b/agent-docs/training-methods/grpo/offline.md
+@@ -102,7 +102,7 @@ DeepSeek-V4 and the towers that scale queries by position (Mistral 4, Ministral
+ 
+ ### Memory: chunked log-probs
+ 
+-The default path materializes `[B, T_completion, vocab]` logits, the memory peak on wide vocabularies with long completions (twice per micro-batch where the reference is scored live). `use_chunked_grpo_logprobs: true` computes the same log-probs from `last_hidden_state` with a vocab-chunked softmax. CP always takes this path, as do the [row-position families](#row-positions). Limits: [Chunked log-probs](../async-grpo/performance.md#chunked-log-probs).
++The default path materializes `[B, T_completion, vocab]` logits, the memory peak on wide vocabularies with long completions (twice per micro-batch where the reference is scored live). `use_chunked_grpo_logprobs: true` computes the same log-probs from `last_hidden_state` with a vocab-chunked softmax. CP always takes this path, as do the [row-position families](#row-positions) and a one-GPU text run on Hopper that fine-tunes the whole model at `kl_beta: 0` (`supports_packed_rows`), which loads FlashAttention-3 in place of SDPA unless `attn_implementation` pins a backend. Limits: [Chunked log-probs](../async-grpo/performance.md#chunked-log-probs).
+ 
+ ### MoE balancing
+ 
+diff --git a/halo/trainers/grpo/offline/offline_rules.py b/halo/trainers/grpo/offline/offline_rules.py
+index c0eca1cf..efa2c287 100644
+--- a/halo/trainers/grpo/offline/offline_rules.py
++++ b/halo/trainers/grpo/offline/offline_rules.py
+@@ -5,14 +5,19 @@ from collections.abc import Mapping
+ from datasets import Dataset
+ from transformers import ProcessorMixin
+ 
++from halo.data.collators.collator_rules import reject_multi_document_rows
+ from halo.data.collators.offline_grpo import REF_PER_TOKEN_LOGPS_COLUMN
+ from halo.model_loading.tokenizer_setup import resolve_tokenizer
++from halo.models.attention.gpt_oss_sinks import has_live_attention_sinks
++from halo.models.attention.selection import effective_attn_implementation
++from halo.models.head_transform import resolve_head_transform
+ from halo.models.introspection.context_window import is_bounded_length
+ from halo.models.moe.family_specs import attention_reads_row_positions
+ from halo.runtime.consensus import reject_across_ranks
+ from halo.trainers.construction.training_args_overrides import uses_evaluation
+ from halo.trainers.grpo.logprob_scoring import uses_dense_rows
+ from halo.trainers.grpo.offline.reference import ReferenceMode
++from halo.trainers.head_projection import resolve_output_embedding
+ from halo.trainers.parallelism.pipeline_rules import reject_pp_compute_metrics, reject_pp_peft
+ 
+ 
+@@ -131,6 +136,54 @@ def forwards_rows_alone(args, parallelism_config, config) -> bool:
+     return False
+ 
+ 
++def supports_packed_rows(
++    args, parallelism_config, config, attn_implementation: str | None, *, is_vlm: bool, full_fine_tune: bool
++) -> bool:
++    """Whether a run's training rows can share one flattened row, read off the configs alone so the script can ask
++    before the model load. Only the validated shape can: one GPU, text, a full fine-tune with no KL reference, and
++    FlashAttention-3. A family that would read another row's tokens once flattened cannot."""
++    if (
++        attn_implementation != "flash_attention_3"
++        or parallelism_config is None
++        or parallelism_config.world_size != 1
++        or is_vlm
++        or not full_fine_tune
++        or args.kl_beta != 0.0
++        or attention_reads_row_positions(config)
++    ):
++        return False
++    try:
++        reject_multi_document_rows(
++            config,
++            "packing",
++            attn_impl=attn_implementation,
++            allow_cross_document_linear_attention=False,
++            keeps_packed_rows=False,
++            varlen_rows=True,
++        )
++    except ValueError:
++        return False
++    return True
++
++
++def supports_packed_scoring(model, args, parallelism_config, reference_mode: ReferenceMode, *, is_vlm: bool) -> bool:
++    """:func:`supports_packed_rows` on the loaded policy, whose output head the chunked scorer must also reproduce."""
++    if has_live_attention_sinks(model) or not supports_packed_rows(
++        args,
++        parallelism_config,
++        model.config,
++        effective_attn_implementation(model.config),
++        is_vlm=is_vlm,
++        full_fine_tune=reference_mode is ReferenceMode.RUN_START,
++    ):
++        return False
++    try:
++        resolve_output_embedding(model, resolve_head_transform(model))
++    except (TypeError, ValueError):
++        return False
++    return True
++
++
+ def resolve_pp_max_length(args, parallelism_config) -> int | None:
+     """The fixed shape every pipeline batch pads to, which bounds the P2P buffers: the two caps' sum. ``None`` off PP."""
+     if parallelism_config is None or not parallelism_config.is_pp_mode:
+diff --git a/halo/trainers/grpo/offline/trainer.py b/halo/trainers/grpo/offline/trainer.py
+index c216a567..3e17aadb 100644
+--- a/halo/trainers/grpo/offline/trainer.py
++++ b/halo/trainers/grpo/offline/trainer.py
+@@ -80,6 +80,7 @@ from halo.trainers.grpo.offline.offline_rules import (
+     require_processor,
+     require_tokenizer,
+     resolve_pp_max_length,
++    supports_packed_scoring,
+ )
+ from halo.trainers.grpo.offline.pipeline_loss import OfflineGRPOPipelineMixin
+ from halo.trainers.grpo.offline.reference import OfflineGRPOReferenceMixin
+@@ -183,6 +184,10 @@ class OfflineGRPOTrainer(
+         self._use_chunked_grpo_logprobs |= forwards_rows_alone(
+             args, parallelism_config, getattr(model, "config", None)
+         )
++        reference_mode = self._reference_mode(model, parallelism_config, peft_config)
++        self._use_chunked_grpo_logprobs |= supports_packed_scoring(
++            model, args, parallelism_config, reference_mode, is_vlm=is_vlm
++        )
+         if is_vlm and self._use_chunked_grpo_logprobs:
+             reject_backbone_without_image_inputs(model, flag="use_chunked_grpo_logprobs")
+             reject_image_batches_cut_per_row(args, model.config, effective_attn_implementation(model.config))
+diff --git a/scripts/training/grpo/offline.py b/scripts/training/grpo/offline.py
+index da34c5b7..b7ee6204 100644
+--- a/scripts/training/grpo/offline.py
++++ b/scripts/training/grpo/offline.py
+@@ -45,15 +45,17 @@ from halo.entrypoints.script import (
+ from halo.model_loading.dtype import resolve_training_dtype
+ from halo.model_loading.parallel.frozen_models import load_frozen_reference_model
+ from halo.model_loading.parallel.loader import resolve_policy_attn_implementation
+-from halo.model_loading.parallel.model_source import probe_checkpoint
++from halo.model_loading.parallel.model_source import fetch_checkpoint_config, probe_checkpoint
+ from halo.model_loading.parallel.peft_setup import configure_adapter_training, wraps_in_peft_model
+ from halo.models.attention.gpt_oss_sinks import SinksPolicy
++from halo.models.attention.selection import preferred_flash_impl
+ from halo.runtime.collectives import barrier
+ from halo.trainers.grpo.offline.offline_rules import (
+     forwards_rows_alone,
+     reject_image_batches_cut_per_row,
+     reject_offline_vlm_parallelism,
+     reject_unsupported_reference_input,
++    supports_packed_rows,
+ )
+ from halo.trainers.grpo.offline.trainer import OfflineGRPOTrainer
+ 
+@@ -184,6 +186,21 @@ def main():
+     requested_attn = default_padded_attn_implementation(
+         model_config, sinks_reset=args.reset_sinks, context_parallel=parallelism_config.is_cp_mode
+     )
++    if (
++        requested_attn == "sdpa"
++        and model_config.attn_implementation is None
++        and preferred_flash_impl() == "flash_attention_3"
++        and supports_packed_rows(
++            offline_grpo_config,
++            parallelism_config,
++            fetch_checkpoint_config(model_config, tag="offline_grpo_row_attn"),
++            "flash_attention_3",
++            is_vlm=is_vlm,
++            full_fine_tune=not model_config.use_peft,
++        )
++    ):
++        # The loader's pick, FA3 on Hopper, whose varlen call skips a row's padding where SDPA masks it.
++        requested_attn = None
+     if is_vlm:
+         _reject_image_batches_cut_per_row(
+             args, offline_grpo_config, model_config, dist_args, parallelism_config, requested_attn
+diff --git a/tests/cpu/grpo/test_offline_grpo_packed_rows.py b/tests/cpu/grpo/test_offline_grpo_packed_rows.py
+new file mode 100644
+index 00000000..aa63bcf6
+--- /dev/null
++++ b/tests/cpu/grpo/test_offline_grpo_packed_rows.py
+@@ -0,0 +1,199 @@
++#!/usr/bin/env python
++"""Offline GRPO on one GPU: which runs score in FlashAttention-3 through the chunked fp32 scorer, and which keep the
++padded SDPA path because their rows could not safely share one flattened row."""
++
++from types import SimpleNamespace
++
++import pytest
++import torch
++from accelerate import PartialState
++from datasets import DatasetDict
++from peft import LoraConfig
++from transformers import Qwen3Config
++
++import scripts.training.grpo.offline as offline_script
++from halo.configs.grpo_offline import OfflineGRPOConfig, OfflineGRPOScriptArguments
++from halo.configs.script_arguments import ModelArguments
++from halo.distributed.parallelism_config import ParallelismConfig
++from halo.entrypoints import data_setup, model_setup
++from halo.models.attention.gpt_oss_sinks import SINKS_POLICY_ATTR, SinksPolicy
++from halo.trainers.grpo.offline import trainer as offline_module
++from halo.trainers.grpo.offline.offline_rules import supports_packed_rows, supports_packed_scoring
++from halo.trainers.grpo.offline.reference import ReferenceMode
++from halo.trainers.grpo.offline.trainer import OfflineGRPOTrainer
++from tests.common.offline_grpo import make_offline_tokenizer, offline_grpo_dataset
++from tests.common.tiny_models import (
++    TINY_BAILING_RING_FAMILY,
++    TINY_DENSE_FAMILIES,
++    TINY_MOE_FAMILIES,
++    tiny_family_model,
++)
++
++PartialState(cpu=True)
++
++_FA3 = "flash_attention_3"
++
++
++def _qwen3(attn: str = "sdpa"):
++    torch.manual_seed(0)
++    model = tiny_family_model(TINY_DENSE_FAMILIES["qwen3"]).float()
++    model.config._attn_implementation = attn
++    return model
++
++
++def _supported(config=None, attn: str | None = _FA3, *, kl_beta=0.0, world_size=1, is_vlm=False, full_fine_tune=True):
++    return supports_packed_rows(
++        SimpleNamespace(kl_beta=kl_beta),
++        SimpleNamespace(world_size=world_size),
++        config or _qwen3().config,
++        attn,
++        is_vlm=is_vlm,
++        full_fine_tune=full_fine_tune,
++    )
++
++
++def test_the_validated_run_is_supported():
++    assert _supported()
++
++
++@pytest.mark.parametrize(
++    "unsafe",
++    [
++        # Context, pipeline, tensor and expert parallelism all need a second GPU.
++        {"world_size": 2},
++        {"is_vlm": True},
++        {"full_fine_tune": False},
++        {"kl_beta": 0.1},
++        {"attn": "sdpa"},
++        {"attn": "eager"},
++        {"attn": "flash_attention_2"},
++        {"attn": "flash_attention_4"},
++        {"attn": None},
++    ],
++    ids=str,
++)
++def test_each_unvalidated_run_keeps_the_padded_path(unsafe):
++    assert not _supported(**unsafe)
++
++
++@pytest.mark.parametrize(
++    "family",
++    [TINY_MOE_FAMILIES["deepseek_v4"], TINY_MOE_FAMILIES["mistral4"], TINY_BAILING_RING_FAMILY],
++    ids=["reads_row_positions", "scales_by_position", "unmarked_linear_attention"],
++)
++def test_a_family_that_would_mix_flattened_rows_keeps_the_padded_path(family):
++    assert not _supported(tiny_family_model(family).config)
++
++
++def _scoring_supported(model) -> bool:
++    return supports_packed_scoring(
++        model, SimpleNamespace(kl_beta=0.0), SimpleNamespace(world_size=1), ReferenceMode.RUN_START, is_vlm=False
++    )
++
++
++def test_a_policy_the_chunked_scorer_cannot_reproduce_keeps_the_padded_path():
++    model = _qwen3(_FA3)
++    assert _scoring_supported(model)
++    model.set_output_embeddings(torch.nn.Sequential(model.get_output_embeddings()))
++    assert not _scoring_supported(model)
++
++
++def test_live_attention_sinks_keep_the_padded_path():
++    model = tiny_family_model(TINY_MOE_FAMILIES["gpt_oss"])
++    model.config._attn_implementation = _FA3
++    assert not _scoring_supported(model)
++    setattr(model, SINKS_POLICY_ATTR, SinksPolicy.NEUTRALIZED)
++    assert _scoring_supported(model), "the sinks alone must decide"
++
++
++class _Stop(Exception):
++    pass
++
++
++@pytest.mark.parametrize(
++    ("attn", "peft_config", "chunked"),
++    [
++        (_FA3, None, True),
++        ("sdpa", None, False),
++        (_FA3, LoraConfig(task_type="CAUSAL_LM", target_modules=["q_proj"]), False),
++    ],
++    ids=["full_fine_tune", "sdpa", "lora"],
++)
++def test_the_trainer_takes_the_chunked_scorer_on_a_supported_run_alone(
++    monkeypatch, tmp_path, attn, peft_config, chunked
++):
++    def stop(*_args, **_kwargs):
++        raise _Stop
++
++    monkeypatch.setattr(offline_module, "prepare_policy_model", stop)
++    trainer = OfflineGRPOTrainer.__new__(OfflineGRPOTrainer)
++    with pytest.raises(_Stop):
++        trainer.__init__(
++            model=_qwen3(attn),
++            args=OfflineGRPOConfig(
++                output_dir=str(tmp_path), use_cpu=True, bf16=False, use_liger_kernel=False, report_to="none"
++            ),
++            parallelism_config=ParallelismConfig(),
++            train_dataset=offline_grpo_dataset(1),
++            processing_class=make_offline_tokenizer(),
++            peft_config=peft_config,
++        )
++    assert trainer._use_chunked_grpo_logprobs is chunked
++
++
++def _script_request(monkeypatch, tmp_path, *, gpu_flash=_FA3, config=None, kl_beta=0.0, pin=None, use_peft=False):
++    """The attention backend ``offline.py`` asks the loader for on a GPU whose flash build is ``gpu_flash``."""
++    seen = {}
++
++    def model_load(_context, _training_config, model_config, _args, *, attn_default):
++        seen["attn"] = attn_default or model_config.attn_implementation
++        raise _Stop
++
++    parsed = (
++        OfflineGRPOScriptArguments(dataset="org/offline", reset_sinks=True),
++        OfflineGRPOConfig(
++            output_dir=str(tmp_path),
++            kl_beta=kl_beta,
++            use_cpu=True,
++            bf16=False,
++            use_liger_kernel=False,
++            report_to="none",
++        ),
++        ModelArguments(model_name_or_path="local-policy", use_peft=use_peft, attn_implementation=pin),
++        SimpleNamespace(),
++    )
++    splits = DatasetDict(train=offline_grpo_dataset(2), test=offline_grpo_dataset(2, offset=2))
++    context = SimpleNamespace(parallelism_config=ParallelismConfig())
++    monkeypatch.setattr(offline_script, "parse_script_args", lambda *_: parsed)
++    monkeypatch.setattr(offline_script, "init_training_script", lambda *a, **k: context)
++    monkeypatch.setattr(offline_script, "load_script_datasets", lambda *a, **k: (splits, False))
++    monkeypatch.setattr(offline_script, "fetch_checkpoint_config", lambda *a, **k: config or _qwen3().config)
++    monkeypatch.setattr(offline_script, "preferred_flash_impl", lambda: gpu_flash)
++    monkeypatch.setattr(model_setup, "preferred_flash_impl", lambda: gpu_flash)
++    monkeypatch.setattr(data_setup, "probe_checkpoint", lambda *a, **k: (Qwen3Config(), False))
++    monkeypatch.setattr(offline_script, "load_model_and_tokenizer", model_load)
++    with pytest.raises(_Stop):
++        offline_script.main()
++    return seen["attn"]
++
++
++def test_the_script_leaves_a_supported_run_to_the_loaders_flash_attention(monkeypatch, tmp_path):
++    assert _script_request(monkeypatch, tmp_path) is None
++
++
++@pytest.mark.parametrize(
++    "run",
++    [{"gpu_flash": "flash_attention_2"}, {"kl_beta": 0.1}, {"use_peft": True}, {"pin": "sdpa"}],
++    ids=str,
++)
++def test_the_script_keeps_sdpa_for_every_other_run(monkeypatch, tmp_path, run):
++    assert _script_request(monkeypatch, tmp_path, **run) == "sdpa"
++
++
++def test_the_script_keeps_sdpa_for_a_family_that_cannot_pack(monkeypatch, tmp_path):
++    config = tiny_family_model(TINY_MOE_FAMILIES["mistral4"]).config
++    assert _script_request(monkeypatch, tmp_path, config=config) == "sdpa"
++
++
++if __name__ == "__main__":
++    raise SystemExit(pytest.main([__file__, "-v"]))
+-- 
+2.48.1
+
