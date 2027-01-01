@@ -1,0 +1,9 @@
+{
+ "name": "g5-fix-offline-3",
+ "commit": "83e3dac05729fb911b256e56063319f1c507221d",
+ "command": "sysctl -qw net.ipv4.ip_local_port_range=\"32768 60999\"; pytest -m cpu -q -n 4 $(ls tests/cpu/grpo/test_*offline*.py tests/cpu/conventions/test_offline*.py | sort | awk \"NR % 4 == 3\")",
+ "gpu": "none",
+ "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+ "exit_code": 0,
+ "container_seconds": 196.0
+}

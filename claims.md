@@ -245,3 +245,12 @@ over the same three steps of each run:
 - Recording slows the CPU, so the idle times in these traces are too long to quote. The times of the GPU jobs are sound.
 
 Logs: `results/g5-profile-c-x8`, `-a-x1`, `-c-x1`. Numbers: `gate5/breakdown_*.json`, `gate5/cpu_waits.py`.
+
+## 11. Version C with batches of one row left on A's path (Gate 5)
+
+**Written:** 2027-01-01, before the run. Commit `83e3dac05729fb911b256e56063319f1c507221d`, approved by Louis.
+**Change:** one condition, so a run at batch size 1 keeps SDPA, the original scoring and its padding. Larger batches run
+the same code as before.
+
+**Expected:** A to C at `6144x1` is about 1.0x, inside the noise, with the same first loss as A (0.872188). `6144x8` is
+not measured again, because its code path did not change.

@@ -1,0 +1,231 @@
+All checks passed!
+10 files already formatted
+bringing up nodes...
+bringing up nodes...
+
+...................................                                      [100%]
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 56 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_family_that_would_mix_flattened_rows_keeps_the_padded_path[unmarked_linear_attention]
+  /usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+  /usr/local/lib/python3.12/dist-packages/multiprocess/popen_fork.py:66: DeprecationWarning: This process (pid=112) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+35 passed, 79 warnings in 64.65s (0:01:04)
+--- condition removed
+ 1 file changed, 1 deletion(-)
+bringing up nodes...
+bringing up nodes...
+
+.......F..........F.F..............                                      [100%]
+=================================== FAILURES ===================================
+______ test_each_unvalidated_run_keeps_the_padded_path[{'batch_size': 1}] ______
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+unsafe = {'batch_size': 1}
+
+    @pytest.mark.parametrize(
+        "unsafe",
+        [
+            # Context, pipeline, tensor and expert parallelism all need a second GPU.
+            {"world_size": 2},
+            {"is_vlm": True},
+            {"full_fine_tune": False},
+            {"kl_beta": 0.1},
+            # One row has no padding to drop.
+            {"batch_size": 1},
+            {"attn": "sdpa"},
+            {"attn": "eager"},
+            {"attn": "flash_attention_2"},
+            {"attn": "flash_attention_4"},
+            {"attn": None},
+        ],
+        ids=str,
+    )
+    def test_each_unvalidated_run_keeps_the_padded_path(unsafe):
+>       assert not _supported(**unsafe)
+E       AssertionError: assert not True
+E        +  where True = _supported(**{'batch_size': 1})
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py:94: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[INFO|configuration_utils.py:1159] 2027-01-01 14:45:54,314 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+____________ test_the_trainer_packs_a_supported_run_alone[one_row] _____________
+[gw3] linux -- Python 3.12.3 /usr/bin/python
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2b2987a74b90>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/popen-gw3/test_the_trainer_packs_a_suppo0')
+attn = 'flash_attention_3', peft_config = None, batch_size = 1, chunked = False
+
+    @pytest.mark.parametrize(
+        ("attn", "peft_config", "batch_size", "chunked"),
+        [
+            (_FA3, None, 2, True),
+            (_FA3, None, 1, False),
+            ("sdpa", None, 2, False),
+            (_FA3, LoraConfig(task_type="CAUSAL_LM", target_modules=["q_proj"]), 2, False),
+        ],
+        ids=["full_fine_tune", "one_row", "sdpa", "lora"],
+    )
+    def test_the_trainer_packs_a_supported_run_alone(monkeypatch, tmp_path, attn, peft_config, batch_size, chunked):
+        def stop(*_args, **_kwargs):
+            raise _Stop
+    
+        monkeypatch.setattr(offline_module, "prepare_policy_model", stop)
+        trainer = OfflineGRPOTrainer.__new__(OfflineGRPOTrainer)
+        with pytest.raises(_Stop):
+            trainer.__init__(
+                model=_qwen3(attn),
+                args=OfflineGRPOConfig(
+                    output_dir=str(tmp_path),
+                    per_device_train_batch_size=batch_size,
+                    use_cpu=True,
+                    bf16=False,
+                    use_liger_kernel=False,
+                    report_to="none",
+                ),
+                parallelism_config=ParallelismConfig(),
+                train_dataset=offline_grpo_dataset(1),
+                processing_class=make_offline_tokenizer(),
+                peft_config=peft_config,
+            )
+>       assert trainer._use_chunked_grpo_logprobs is chunked and trainer._packs_microbatches is chunked
+E       assert (True is False)
+E        +  where True = <halo.trainers.grpo.offline.trainer.OfflineGRPOTrainer object at 0x2b2987a74320>._use_chunked_grpo_logprobs
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py:167: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[INFO|configuration_utils.py:1159] 2027-01-01 14:45:54,479 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|training_args.py:1845] 2027-01-01 14:45:54,505 >> PyTorch: setting up devices
+[INFO|configuration_utils.py:1159] 2027-01-01 14:45:54,530 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+______ test_the_script_keeps_sdpa_for_every_other_run[{'batch_size': 1}] _______
+[gw2] linux -- Python 3.12.3 /usr/bin/python
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x2ae742ea4a70>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/popen-gw2/test_the_script_keeps_sdpa_for1')
+run = {'batch_size': 1}
+
+    @pytest.mark.parametrize(
+        "run",
+        [{"gpu_flash": "flash_attention_2"}, {"kl_beta": 0.1}, {"batch_size": 1}, {"use_peft": True}, {"pin": "sdpa"}],
+        ids=str,
+    )
+    def test_the_script_keeps_sdpa_for_every_other_run(monkeypatch, tmp_path, run):
+>       assert _script_request(monkeypatch, tmp_path, **run) == "sdpa"
+E       AssertionError: assert None == 'sdpa'
+E        +  where None = _script_request(<_pytest.monkeypatch.MonkeyPatch object at 0x2ae742ea4a70>, PosixPath('/tmp/pytest-of-root/pytest-1/popen-gw2/test_the_script_keeps_sdpa_for1'), **{'batch_size': 1})
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py:219: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[INFO|training_args.py:1845] 2027-01-01 14:45:54,559 >> PyTorch: setting up devices
+[INFO|configuration_utils.py:1159] 2027-01-01 14:45:54,593 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 56 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_family_that_would_mix_flattened_rows_keeps_the_padded_path[unmarked_linear_attention]
+  /usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_a_whole_run_trains_alike_without_its_padding
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_each_unvalidated_run_keeps_the_padded_path[{'batch_size': 1}]
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_the_trainer_packs_a_supported_run_alone[one_row]
+FAILED tests/cpu/grpo/test_offline_grpo_packed_rows.py::test_the_script_keeps_sdpa_for_every_other_run[{'batch_size': 1}]
+3 failed, 32 passed, 74 warnings in 60.09s (0:01:00)
