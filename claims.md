@@ -198,3 +198,20 @@ A warm-up launch is not a measurement, so no speedup is claimed from this. Logs:
 
 **Checks:** all should pass in both. `loss_mean` is the one most likely to fail for A to C, because the attention and the
 scoring precision both change. A to B is calculated from the two runs, and its checks use their saved launches.
+
+**What happened (claims 2, 5 and 9), 2027-01-01:** medians of three repeats. Every check passed in both comparisons.
+
+| Comparison | Point | Predicted | Measured | Noise margin |
+|---|---|---|---|---|
+| A to C, everything | `6144x8` | 1.8x | **1.92x** | 1.0% |
+| A to C, everything | `6144x1` | 1.5x | **0.80x, a real slowdown** | 4.9% |
+| B to C, packing alone | `6144x8` | about 1.3x | **1.38x** | 3.6% |
+| B to C, packing alone | `6144x1` | about 1.0x | 0.98x, inside the noise | 33% |
+| A to B, attention plus scoring (calculated) | `6144x8` | about 1.4x | about 1.40x | |
+| A to B, attention plus scoring (calculated) | `6144x1` | about 1.5x | about 0.8x | |
+
+The batch 8 predictions were close. The `6144x1` prediction for A to C was wrong in direction: C is 20% slower. The kit
+prints 1.000 for B to C at `6144x1` because the change is inside its margin, which one slow launch of C (2.50 samples/s)
+made very wide. B also passes the kit's checks against A at both points, on the launches these two runs saved. Peak
+memory is 31.5 to 31.6 GiB everywhere. Why batch 1 is slower is not known yet.
+Logs: `results/g5-a-to-c`, `results/g5-b-to-c`.
