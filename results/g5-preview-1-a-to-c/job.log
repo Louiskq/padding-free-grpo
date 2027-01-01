@@ -1,0 +1,48 @@
+[preview] PREVIEW at 1 repeat per side, never a judged result. One launch a side has no spread: each point's speedup is the ratio of its two launches, with no noise margin and no verdict; loss_mean, where the row lists it, is not computed; a loss or signal check's band is its floor alone, so a FAIL there may be noise to confirm at 2 repeats
+[compare] scratch root /root/scratch/reference (from REF_ROOT)
+[compare] qwen3-4b-offline-grpo-1gpu: 2 measured launches and 2 discarded warm-up launches, each a model load and 100 steps. A launch an earlier run of the same base, head and kit finished is read back.
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+01/01/2027 12:57:02 - WARNING - bitsandbytes.backends.cpu.ops - Failed to load CPU gemm_4bit_forward from kernels-community: A kernel version or revision must be specified. Use `version=<major>` for a stable kernel API version or `revision=<branch/tag/commit>` for an explicit Hub revision. See: https://huggingface.co/docs/kernels/migration. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+[data] qwen3-4b-offline-grpo-1gpu seq 6144: 1 data-parallel ranks, sha256 41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 head in /root/out/compare/6144x8/warm-up-head
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 base in /root/out/compare/6144x8/warm-up-base
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 base in /root/out/compare/6144x8/base-1
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 head in /root/out/compare/6144x8/head-1
+Traceback (most recent call last):
+  File "/root/halo-src/competition/relaxed_repeats.py", line 173, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+                     ^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/competition/relaxed_repeats.py", line 160, in main
+    return _preview(argv[1:])
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/competition/relaxed_repeats.py", line 152, in _preview
+    return compare.main(argv)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/scripts/benchmarks/reference/compare.py", line 643, in main
+    return run(args)
+           ^^^^^^^^^
+  File "/root/halo-src/competition/relaxed_repeats.py", line 150, in <lambda>
+    compare.run = lambda args: _run_preview(run, args, args.repeats)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/competition/relaxed_repeats.py", line 135, in _run_preview
+    status = command(args)
+             ^^^^^^^^^^^^^
+  File "/root/halo-src/scripts/benchmarks/reference/compare.py", line 336, in run
+    launches.setdefault((point.key, side), []).append(_measure(job, point, side, repeat))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/scripts/benchmarks/reference/compare.py", line 163, in _measure
+    outcome, recording = launch(job, point, side, run_dir)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/halo-src/scripts/benchmarks/reference/launching.py", line 547, in launch
+    outcome = run_launch(
+              ^^^^^^^^^^^
+  File "/root/halo-src/scripts/benchmarks/reference/launching.py", line 330, in run_launch
+    returncode = process.wait(timeout=timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2047, in _wait
+    time.sleep(delay)
+KeyboardInterrupt

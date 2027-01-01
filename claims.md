@@ -172,3 +172,17 @@ its losses differ from step 2 on. Version A's own 10-step run from Gate 3 has a 
 -0.1136 for B and C, -0.1134 for attention alone and -0.1135 for scoring alone. There is no 10-step run of A at `6144x1`,
 where the four variants agree with each other (0.3142 to 0.3144). The warning in claim 6 that `loss_mean` will probably fail is
 withdrawn; the 100-step comparisons will test it. Logs: `results/g5-drift`, `results/g3-profile-base-stack`.
+
+## 8. Preview 1, A to C at `6144x8` (Gate 5)
+
+**Predicted:** 1.8x (claim 5).
+**What happened, 2027-01-01:** incomplete. I set the time limit too short, and the job stopped during its fourth and last
+launch, the measured one for C. The kit gave no verdict. The three finished launches, 100 steps each:
+
+| Launch | Median step, steps 11 to 100 | Mean loss | First loss | Peak memory |
+|---|---|---|---|---|
+| A, warm-up | 0.688 s | -0.1150 | 0.11465 | 31.65 GiB |
+| C, warm-up | 0.376 s | -0.1158 | 0.11484 | 31.48 GiB |
+| A, measured | 0.679 s | -0.1177 | 0.11465 | 31.65 GiB |
+
+A warm-up launch is not a measurement, so no speedup is claimed from this. Logs: `results/g5-preview-1-a-to-c`.

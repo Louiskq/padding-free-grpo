@@ -1,0 +1,690 @@
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2027-01-01 13:05:01,160 >> PyTorch: setting up devices
+01/01/2027 13:05:01 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: DATA PARALLEL
+  World: 1 (1 nodes × 1 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 1 ranks
+============================================================
+01/01/2027 13:05:01 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /root/scratch/reference/data/qwen3-4b-offline-grpo-1gpu/s6144/canonical.jsonl] Main (rank 0)...
+01/01/2027 13:05:01 - INFO - halo.data.sources.loading - Loading dataset from local file: /root/scratch/reference/data/qwen3-4b-offline-grpo-1gpu/s6144/canonical.jsonl
+01/01/2027 13:05:01 - INFO - httpx2 - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/json/json.py "HTTP/1.1 200 OK"
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 2048 examples [00:00, 41167.53 examples/s]
+01/01/2027 13:05:02 - WARNING - halo.data.sources.corpus - Dataset /root/scratch/reference/data/qwen3-4b-offline-grpo-1gpu/s6144/canonical.jsonl has no test split, using first 100 samples as test
+01/01/2027 13:05:02 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /root/scratch/reference/data/qwen3-4b-offline-grpo-1gpu/s6144/canonical.jsonl] Main (rank 0) completed
+01/01/2027 13:05:02 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0)...
+filtering empty prompt (train):   0%|          | 0/2048 [00:00<?, ? examples/s]filtering empty prompt (train): 100%|██████████| 2048/2048 [00:00<00:00, 33198.58 examples/s]
+01/01/2027 13:05:02 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0) completed
+01/01/2027 13:05:02 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (test))] Main (rank 0)...
+filtering empty prompt (test):   0%|          | 0/100 [00:00<?, ? examples/s]filtering empty prompt (test): 100%|██████████| 100/100 [00:00<00:00, 20220.33 examples/s]
+01/01/2027 13:05:02 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (test))] Main (rank 0) completed
+01/01/2027 13:05:02 - INFO - halo.data.sources.loading - Training data after schema normalization: 2048
+01/01/2027 13:05:02 - INFO - halo.data.sources.loading - Columns in training dataset: ['prompt', 'completions', 'rewards']
+01/01/2027 13:05:02 - INFO - halo.data.sources.loading - Test data after schema normalization: 100
+01/01/2027 13:05:02 - INFO - halo.data.sources.loading - Columns in test dataset: ['prompt', 'completions', 'rewards']
+01/01/2027 13:05:02 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+[INFO|configuration_utils.py:1043] 2027-01-01 13:05:02,369 >> loading configuration file config.json from cache at /vol/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1115] 2027-01-01 13:05:02,370 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:1043] 2027-01-01 13:05:02,371 >> loading configuration file config.json from cache at /vol/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1115] 2027-01-01 13:05:02,372 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1864.52it/s]
+[INFO|configuration_utils.py:1043] 2027-01-01 13:05:02,381 >> loading configuration file config.json from cache at /vol/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1115] 2027-01-01 13:05:02,382 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+01/01/2027 13:05:02 - INFO - halo.models.attention.selection - flash_attention_3 is this GPU's flash backend (flash_attn_3 installed); model-level checks may move a model off it.
+01/01/2027 13:05:02 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+01/01/2027 13:05:02 - INFO - halo.model_loading.liger.dispatch - Applying Liger Kernel for qwen3: {'rope': True, 'cross_entropy': True, 'fused_linear_cross_entropy': False, 'rms_norm': True, 'swiglu': True}
+01/01/2027 13:05:02 - INFO - halo.model_loading.liger.dispatch - ✓ Liger Kernel applied for qwen3
+[INFO|configuration_utils.py:1043] 2027-01-01 13:05:02,437 >> loading configuration file config.json from cache at /vol/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1115] 2027-01-01 13:05:02,438 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+01/01/2027 13:05:02 - INFO - httpx2 - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+01/01/2027 13:05:02 - INFO - httpx2 - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554?recursive=true&expand=false "HTTP/1.1 200 OK"
+01/01/2027 13:05:03 - INFO - httpx2 - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-4B-Instruct-2507 "HTTP/1.1 200 OK"
+[INFO|modeling_utils.py:765] 2027-01-01 13:05:03,072 >> loading weights file model.safetensors from cache at /vol/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/model.safetensors.index.json
+[INFO|configuration_utils.py:1159] 2027-01-01 13:05:03,074 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<01:52,  3.52it/s]Loading weights:   4%|▍         | 16/398 [00:00<00:07, 49.39it/s]Loading weights:   9%|▉         | 36/398 [00:00<00:03, 90.83it/s]Loading weights:  12%|█▏        | 49/398 [00:00<00:03, 97.46it/s]Loading weights:  17%|█▋        | 66/398 [00:00<00:02, 116.16it/s]Loading weights:  20%|██        | 80/398 [00:00<00:02, 122.70it/s]Loading weights:  24%|██▎       | 94/398 [00:00<00:02, 119.20it/s]Loading weights:  28%|██▊       | 110/398 [00:01<00:02, 129.98it/s]Loading weights:  31%|███       | 124/398 [00:01<00:02, 130.16it/s]Loading weights:  35%|███▍      | 138/398 [00:01<00:02, 123.78it/s]Loading weights:  38%|███▊      | 152/398 [00:01<00:01, 126.05it/s]Loading weights:  42%|████▏     | 168/398 [00:01<00:01, 132.66it/s]Loading weights:  46%|████▌     | 182/398 [00:01<00:01, 125.04it/s]Loading weights:  50%|████▉     | 198/398 [00:01<00:01, 131.41it/s]Loading weights:  53%|█████▎    | 212/398 [00:01<00:01, 129.50it/s]Loading weights:  57%|█████▋    | 226/398 [00:01<00:01, 121.72it/s]Loading weights:  61%|██████    | 242/398 [00:02<00:01, 129.34it/s]Loading weights:  64%|██████▍   | 256/398 [00:02<00:01, 128.93it/s]Loading weights:  68%|██████▊   | 270/398 [00:02<00:01, 123.24it/s]Loading weights:  72%|███████▏  | 286/398 [00:02<00:00, 131.25it/s]Loading weights:  75%|███████▌  | 300/398 [00:02<00:00, 131.17it/s]Loading weights:  79%|███████▉  | 314/398 [00:02<00:00, 124.55it/s]Loading weights:  83%|████████▎ | 330/398 [00:02<00:00, 133.62it/s]Loading weights:  86%|████████▋ | 344/398 [00:02<00:00, 133.15it/s]Loading weights:  90%|████████▉ | 358/398 [00:03<00:00, 126.32it/s]Loading weights:  94%|█████████▍| 374/398 [00:03<00:00, 133.87it/s]Loading weights:  97%|█████████▋| 388/398 [00:03<00:00, 133.35it/s]Loading weights: 100%|██████████| 398/398 [00:03<00:00, 121.05it/s]
+[INFO|configuration_utils.py:1115] 2027-01-01 13:05:06,758 >> loading configuration file generation_config.json from cache at /vol/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/generation_config.json
+[INFO|configuration_utils.py:1159] 2027-01-01 13:05:06,759 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+01/01/2027 13:05:06 - INFO - halo.model_loading.buffer_repair - Fixed 1 rotary embedding inv_freq buffer(s) to float32
+01/01/2027 13:05:06 - INFO - halo.model_loading.parallel.loader - Model loaded with standard DDP
+01/01/2027 13:05:06 - INFO - halo.entrypoints.model_setup - Tokenizer: Qwen2Tokenizer(name_or_path='Qwen/Qwen3-4B-Instruct-2507', vocab_size=151643, model_max_length=6656, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>'}, added_tokens_decoder={
+	151643: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151644: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151645: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151646: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151647: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151648: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151649: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151650: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151651: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151652: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151653: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151654: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151655: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151656: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	151657: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151658: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151659: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151660: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151661: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151662: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151663: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151664: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151665: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151666: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151667: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	151668: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+})
+01/01/2027 13:05:06 - INFO - halo.entrypoints.model_setup - Model config: Qwen3Config {
+  "_halo_liger_applied_config": {
+    "cross_entropy": true,
+    "fused_linear_cross_entropy": false,
+    "rms_norm": true,
+    "rope": true,
+    "swiglu": true
+  },
+  "_halo_sinks_reset": true,
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+01/01/2027 13:05:07 - INFO - halo.data.pipeline.coordinated_map - [map operation (Applying chat templates)] Main (rank 0)...
+Applying chat templates (num_proc=18):   0%|          | 0/2048 [00:00<?, ? examples/s]Applying chat templates (num_proc=18):   5%|▌         | 106/2048 [00:01<00:22, 86.93 examples/s]Applying chat templates (num_proc=18):  22%|██▏       | 456/2048 [00:01<00:03, 444.75 examples/s]Applying chat templates (num_proc=18):  44%|████▍     | 907/2048 [00:01<00:01, 971.48 examples/s]Applying chat templates (num_proc=18):  61%|██████    | 1254/2048 [00:01<00:00, 1337.63 examples/s]Applying chat templates (num_proc=18):  83%|████████▎ | 1709/2048 [00:01<00:00, 1866.52 examples/s]Applying chat templates (num_proc=18): 100%|██████████| 2048/2048 [00:01<00:00, 1040.17 examples/s]
+Applying chat templates (num_proc=18):   0%|          | 0/100 [00:00<?, ? examples/s]Applying chat templates (num_proc=18):   6%|▌         | 6/100 [00:01<00:16,  5.62 examples/s]Applying chat templates (num_proc=18):  30%|███       | 30/100 [00:01<00:02, 32.40 examples/s]Applying chat templates (num_proc=18):  54%|█████▍    | 54/100 [00:01<00:00, 60.64 examples/s]Applying chat templates (num_proc=18):  75%|███████▌  | 75/100 [00:01<00:00, 81.94 examples/s]Applying chat templates (num_proc=18):  95%|█████████▌| 95/100 [00:01<00:00, 102.85 examples/s]Applying chat templates (num_proc=18): 100%|██████████| 100/100 [00:01<00:00, 55.60 examples/s]
+01/01/2027 13:05:12 - INFO - halo.data.pipeline.coordinated_map - [map operation (Applying chat templates)] Main (rank 0) completed
+01/01/2027 13:05:13 - INFO - halo.data.pipeline.coordinated_map - [map operation (Preparing generation dataset)] Main (rank 0)...
+Preparing generation dataset (num_proc=18):   0%|          | 0/100 [00:00<?, ? examples/s]Preparing generation dataset (num_proc=18):   6%|▌         | 6/100 [00:01<00:17,  5.37 examples/s]Preparing generation dataset (num_proc=18):  24%|██▍       | 24/100 [00:01<00:03, 24.47 examples/s]Preparing generation dataset (num_proc=18):  48%|████▊     | 48/100 [00:01<00:00, 52.10 examples/s]Preparing generation dataset (num_proc=18):  65%|██████▌   | 65/100 [00:01<00:00, 68.85 examples/s]Preparing generation dataset (num_proc=18):  85%|████████▌ | 85/100 [00:01<00:00, 89.38 examples/s]Preparing generation dataset (num_proc=18): 100%|██████████| 100/100 [00:01<00:00, 99.13 examples/s]Preparing generation dataset (num_proc=18): 100%|██████████| 100/100 [00:02<00:00, 49.87 examples/s]
+01/01/2027 13:05:16 - INFO - halo.data.pipeline.coordinated_map - [map operation (Preparing generation dataset)] Main (rank 0) completed
+01/01/2027 13:05:16 - INFO - halo.entrypoints.data_setup - Example(s) from train dataset:
+01/01/2027 13:05:16 - INFO - halo.entrypoints.data_setup - {'prompt': '<|im_start|>user\nHow can I avoid common travel scams and keep my personal and financial information safe while traveling abroad?<|im_end|>\n', 'completions': ['<|im_start|>assistant\nThere are several steps you can take to avoid common travel scams and keep your personal and financial information safe while traveling abroad. Before traveling, make sure that all your devices are up-to-date with the latest security patches and antivirus software. Avoid bringing unnecessary or valuable items and plan ahead for transportation and accommodations. Be aware of people who want to meet you in person in order to offer services or discounts. Research any companies or individuals offering services before parting with your money. Avoid carrying large amounts of cash or expensive electronics, and never leave your belongs unattended. Be wary of people who offer to help with everyday tasks, as they may be attempting to distract you. To protect your personal information, use secure networks, encryption, and two-factor authentication when available.<|im_end|>\n', "<|im_start|>assistant\nGreat question! As a helpful and respectful AI assistant, I'm glad you asked! Here are some tips on how to avoid common travel scams and keep your personal and financial information safe while traveling abroad:\n1️⃣ Be cautious of unsolicited offers or deals that seem too good to be true. Research the company or individual offering the deal and make sure they are reputable and legitimate.\n2️⃣ Be mindful of public Wi-Fi networks, especially when entering personal or financial information. Consider using a virtual private network (VPN) or purchasing a local SIM card to ensure secure connections.\n3️⃣ Keep your personal and financial information private and secure. Avoid sharing sensitive information with strangers or unfamiliar individuals, and never carry important documents or large amounts of cash.\n4️⃣ Be aware of your surroundings and keep an eye out for suspicious behavior from individuals or groups. If you feel uncomfortable or unsafe, trust your instincts and seek help from a trustworthy source.\n5️⃣ Research and understand local laws and regulations regarding personal and financial security. Familiarizing yourself with the local culture and customs can help you avoid potential problems and stay safe.\n6️⃣ Keep a detailed record of your personal and financial information, including contact details for your bank, credit card company, and other important contacts. This can help you prove your identity and verify your accounts in case of an emergency.\n7️⃣ Be mindful of your drinking and dining choices, especially when traveling to countries with known alcohol-related crime. Avoid leaving your drinks unattended or consuming excessive amounts of alcohol in public areas.\n8️⃣ Finally, stay informed and alert about local events and travel alerts. By keeping up-to-date with the latest news and information, you can better prepare yourself for any potential risks or challenges while traveling abroad.\nI hope these tips are informative and helpful in keeping your personal and financial information safe while traveling. If you have any further questions or concerns, please don't hesitate to ask!<|im_end|>\n", "<|im_start|>assistant\nHere are some tips to help you avoid common travel scams and keep your personal and financial information safe while traveling abroad:\n\n1. Research your destination - Do some research on your destination before you travel, so you know what to look out for and whether there are any common scams or areas of caution. The more you know, the better prepared you will be.\n\n2. Be vigilant - Be alert and cautious when using public transportation, especially in poorer or more touristy areas. Keep an eye on your belongings and avoid carrying unnecessary valuables.\n\n3. Be wary of deals that seem too good to be true - Be cautious of deals that seem too good to be true, such as cheap accommodations or tours. Always check reviews and recommendations before making a purchase.\n\n4. Use a secure Wi-Fi network - Avoid using unsecure Wi-Fi networks, especially when making online transactions or logging into sensitive sites. Always use a secure Wi-Fi network that is protected by a password.\n\n5. Use a credit card whenever possible - Using a credit card instead of cash can help you if your cards are lost or stolen. Many credit cards offer some form of travel insurance, which can help you if your items are lost or stolen.\n\n6. Keep a copy of your itinerary and documents - Keep a copy of your itinerary and important documents, such as your passport and visas, in a secure place separate from your luggage.\n\n7. Be careful when using ATMs - When using ATMs, be vigilant of your surroundings and only use ATMs in well-lit, busy areas. Avoid using ATMs that are not located in banks or hotels.\n\n8. Don't talk too much about your travels - Be cautious about talking too much about your travel plans and where you are going. Avoid posting pictures of yourself in exotic locations on social media until you are back home.<|im_end|>\n", '<|im_start|>assistant\nThere are several simple steps you can take to avoid travel scams and keep your personal and financial information safe while traveling abroad:\n\n1. Research beforehand: Before you travel, research common scams in the country or city you will be visiting. This will help you have a better idea of what to look out for.\n\n2. Verify travel documents and transportation: Check your travel documents and transport reservations to make sure they are authentic and have not been tampered with. Always verify your transportation options with a reputable source.\n\n3. Secure your finances: Keep your cash and credit cards safe by keeping them in a money belt or lock box. Avoid using public Wi-Fi for any financial transactions as it is never secure.\n\n4. Use cash only for small transactions: Use cash only for small purchases or transactions. It is safer to use credit cards for larger purchases.\n\n5. Avoid unsolicited help: Be cautious of unsolicited offers for help from strangers in busy tourist areas, especially when it involves transport or accommodation. Always ask for recommendations from locals.\n\n6. Check reviews: Before booking any tours or activities, read authentic online reviews and ask for recommendations from locals or other travelers.\n\n7. Protect personal information: Keep your personal information safe by avoiding giving out any unnecessary information, especially to strangers.\n\nBy following these tips, you can help guarantee a safe and enjoyable travel experience. Remember to always trust your instincts and ask for help when needed.<|im_end|>\n'], 'rewards': [4.5, 4.25, 5.0, 4.75]}
+01/01/2027 13:05:16 - INFO - halo.entrypoints.data_setup - Example(s) from test dataset:
+01/01/2027 13:05:16 - INFO - halo.entrypoints.data_setup - {'prompt': '<|im_start|>user\nHow can I avoid common travel scams and keep my personal and financial information safe while traveling abroad?<|im_end|>\n', 'completions': ['<|im_start|>assistant\nThere are several steps you can take to avoid common travel scams and keep your personal and financial information safe while traveling abroad. Before traveling, make sure that all your devices are up-to-date with the latest security patches and antivirus software. Avoid bringing unnecessary or valuable items and plan ahead for transportation and accommodations. Be aware of people who want to meet you in person in order to offer services or discounts. Research any companies or individuals offering services before parting with your money. Avoid carrying large amounts of cash or expensive electronics, and never leave your belongs unattended. Be wary of people who offer to help with everyday tasks, as they may be attempting to distract you. To protect your personal information, use secure networks, encryption, and two-factor authentication when available.<|im_end|>\n', "<|im_start|>assistant\nGreat question! As a helpful and respectful AI assistant, I'm glad you asked! Here are some tips on how to avoid common travel scams and keep your personal and financial information safe while traveling abroad:\n1️⃣ Be cautious of unsolicited offers or deals that seem too good to be true. Research the company or individual offering the deal and make sure they are reputable and legitimate.\n2️⃣ Be mindful of public Wi-Fi networks, especially when entering personal or financial information. Consider using a virtual private network (VPN) or purchasing a local SIM card to ensure secure connections.\n3️⃣ Keep your personal and financial information private and secure. Avoid sharing sensitive information with strangers or unfamiliar individuals, and never carry important documents or large amounts of cash.\n4️⃣ Be aware of your surroundings and keep an eye out for suspicious behavior from individuals or groups. If you feel uncomfortable or unsafe, trust your instincts and seek help from a trustworthy source.\n5️⃣ Research and understand local laws and regulations regarding personal and financial security. Familiarizing yourself with the local culture and customs can help you avoid potential problems and stay safe.\n6️⃣ Keep a detailed record of your personal and financial information, including contact details for your bank, credit card company, and other important contacts. This can help you prove your identity and verify your accounts in case of an emergency.\n7️⃣ Be mindful of your drinking and dining choices, especially when traveling to countries with known alcohol-related crime. Avoid leaving your drinks unattended or consuming excessive amounts of alcohol in public areas.\n8️⃣ Finally, stay informed and alert about local events and travel alerts. By keeping up-to-date with the latest news and information, you can better prepare yourself for any potential risks or challenges while traveling abroad.\nI hope these tips are informative and helpful in keeping your personal and financial information safe while traveling. If you have any further questions or concerns, please don't hesitate to ask!<|im_end|>\n", "<|im_start|>assistant\nHere are some tips to help you avoid common travel scams and keep your personal and financial information safe while traveling abroad:\n\n1. Research your destination - Do some research on your destination before you travel, so you know what to look out for and whether there are any common scams or areas of caution. The more you know, the better prepared you will be.\n\n2. Be vigilant - Be alert and cautious when using public transportation, especially in poorer or more touristy areas. Keep an eye on your belongings and avoid carrying unnecessary valuables.\n\n3. Be wary of deals that seem too good to be true - Be cautious of deals that seem too good to be true, such as cheap accommodations or tours. Always check reviews and recommendations before making a purchase.\n\n4. Use a secure Wi-Fi network - Avoid using unsecure Wi-Fi networks, especially when making online transactions or logging into sensitive sites. Always use a secure Wi-Fi network that is protected by a password.\n\n5. Use a credit card whenever possible - Using a credit card instead of cash can help you if your cards are lost or stolen. Many credit cards offer some form of travel insurance, which can help you if your items are lost or stolen.\n\n6. Keep a copy of your itinerary and documents - Keep a copy of your itinerary and important documents, such as your passport and visas, in a secure place separate from your luggage.\n\n7. Be careful when using ATMs - When using ATMs, be vigilant of your surroundings and only use ATMs in well-lit, busy areas. Avoid using ATMs that are not located in banks or hotels.\n\n8. Don't talk too much about your travels - Be cautious about talking too much about your travel plans and where you are going. Avoid posting pictures of yourself in exotic locations on social media until you are back home.<|im_end|>\n", '<|im_start|>assistant\nThere are several simple steps you can take to avoid travel scams and keep your personal and financial information safe while traveling abroad:\n\n1. Research beforehand: Before you travel, research common scams in the country or city you will be visiting. This will help you have a better idea of what to look out for.\n\n2. Verify travel documents and transportation: Check your travel documents and transport reservations to make sure they are authentic and have not been tampered with. Always verify your transportation options with a reputable source.\n\n3. Secure your finances: Keep your cash and credit cards safe by keeping them in a money belt or lock box. Avoid using public Wi-Fi for any financial transactions as it is never secure.\n\n4. Use cash only for small transactions: Use cash only for small purchases or transactions. It is safer to use credit cards for larger purchases.\n\n5. Avoid unsolicited help: Be cautious of unsolicited offers for help from strangers in busy tourist areas, especially when it involves transport or accommodation. Always ask for recommendations from locals.\n\n6. Check reviews: Before booking any tours or activities, read authentic online reviews and ask for recommendations from locals or other travelers.\n\n7. Protect personal information: Keep your personal information safe by avoiding giving out any unnecessary information, especially to strangers.\n\nBy following these tips, you can help guarantee a safe and enjoyable travel experience. Remember to always trust your instincts and ask for help when needed.<|im_end|>\n'], 'rewards': [4.5, 4.25, 5.0, 4.75]}
+01/01/2027 13:05:16 - INFO - halo.entrypoints.data_setup - Example(s) from generate dataset:
+01/01/2027 13:05:16 - INFO - halo.entrypoints.data_setup - {'prompt': [{'role': 'user', 'content': 'How can I avoid common travel scams and keep my personal and financial information safe while traveling abroad?'}], 'completions': [[{'role': 'assistant', 'content': 'There are several steps you can take to avoid common travel scams and keep your personal and financial information safe while traveling abroad. Before traveling, make sure that all your devices are up-to-date with the latest security patches and antivirus software. Avoid bringing unnecessary or valuable items and plan ahead for transportation and accommodations. Be aware of people who want to meet you in person in order to offer services or discounts. Research any companies or individuals offering services before parting with your money. Avoid carrying large amounts of cash or expensive electronics, and never leave your belongs unattended. Be wary of people who offer to help with everyday tasks, as they may be attempting to distract you. To protect your personal information, use secure networks, encryption, and two-factor authentication when available.'}], [{'role': 'assistant', 'content': "Great question! As a helpful and respectful AI assistant, I'm glad you asked! Here are some tips on how to avoid common travel scams and keep your personal and financial information safe while traveling abroad:\n1️⃣ Be cautious of unsolicited offers or deals that seem too good to be true. Research the company or individual offering the deal and make sure they are reputable and legitimate.\n2️⃣ Be mindful of public Wi-Fi networks, especially when entering personal or financial information. Consider using a virtual private network (VPN) or purchasing a local SIM card to ensure secure connections.\n3️⃣ Keep your personal and financial information private and secure. Avoid sharing sensitive information with strangers or unfamiliar individuals, and never carry important documents or large amounts of cash.\n4️⃣ Be aware of your surroundings and keep an eye out for suspicious behavior from individuals or groups. If you feel uncomfortable or unsafe, trust your instincts and seek help from a trustworthy source.\n5️⃣ Research and understand local laws and regulations regarding personal and financial security. Familiarizing yourself with the local culture and customs can help you avoid potential problems and stay safe.\n6️⃣ Keep a detailed record of your personal and financial information, including contact details for your bank, credit card company, and other important contacts. This can help you prove your identity and verify your accounts in case of an emergency.\n7️⃣ Be mindful of your drinking and dining choices, especially when traveling to countries with known alcohol-related crime. Avoid leaving your drinks unattended or consuming excessive amounts of alcohol in public areas.\n8️⃣ Finally, stay informed and alert about local events and travel alerts. By keeping up-to-date with the latest news and information, you can better prepare yourself for any potential risks or challenges while traveling abroad.\nI hope these tips are informative and helpful in keeping your personal and financial information safe while traveling. If you have any further questions or concerns, please don't hesitate to ask!"}], [{'role': 'assistant', 'content': "Here are some tips to help you avoid common travel scams and keep your personal and financial information safe while traveling abroad:\n\n1. Research your destination - Do some research on your destination before you travel, so you know what to look out for and whether there are any common scams or areas of caution. The more you know, the better prepared you will be.\n\n2. Be vigilant - Be alert and cautious when using public transportation, especially in poorer or more touristy areas. Keep an eye on your belongings and avoid carrying unnecessary valuables.\n\n3. Be wary of deals that seem too good to be true - Be cautious of deals that seem too good to be true, such as cheap accommodations or tours. Always check reviews and recommendations before making a purchase.\n\n4. Use a secure Wi-Fi network - Avoid using unsecure Wi-Fi networks, especially when making online transactions or logging into sensitive sites. Always use a secure Wi-Fi network that is protected by a password.\n\n5. Use a credit card whenever possible - Using a credit card instead of cash can help you if your cards are lost or stolen. Many credit cards offer some form of travel insurance, which can help you if your items are lost or stolen.\n\n6. Keep a copy of your itinerary and documents - Keep a copy of your itinerary and important documents, such as your passport and visas, in a secure place separate from your luggage.\n\n7. Be careful when using ATMs - When using ATMs, be vigilant of your surroundings and only use ATMs in well-lit, busy areas. Avoid using ATMs that are not located in banks or hotels.\n\n8. Don't talk too much about your travels - Be cautious about talking too much about your travel plans and where you are going. Avoid posting pictures of yourself in exotic locations on social media until you are back home."}], [{'role': 'assistant', 'content': 'There are several simple steps you can take to avoid travel scams and keep your personal and financial information safe while traveling abroad:\n\n1. Research beforehand: Before you travel, research common scams in the country or city you will be visiting. This will help you have a better idea of what to look out for.\n\n2. Verify travel documents and transportation: Check your travel documents and transport reservations to make sure they are authentic and have not been tampered with. Always verify your transportation options with a reputable source.\n\n3. Secure your finances: Keep your cash and credit cards safe by keeping them in a money belt or lock box. Avoid using public Wi-Fi for any financial transactions as it is never secure.\n\n4. Use cash only for small transactions: Use cash only for small purchases or transactions. It is safer to use credit cards for larger purchases.\n\n5. Avoid unsolicited help: Be cautious of unsolicited offers for help from strangers in busy tourist areas, especially when it involves transport or accommodation. Always ask for recommendations from locals.\n\n6. Check reviews: Before booking any tours or activities, read authentic online reviews and ask for recommendations from locals or other travelers.\n\n7. Protect personal information: Keep your personal information safe by avoiding giving out any unnecessary information, especially to strangers.\n\nBy following these tips, you can help guarantee a safe and enjoyable travel experience. Remember to always trust your instincts and ask for help when needed.'}]], 'rewards': [4.5, 4.25, 5.0, 4.75], 'input_ids': [151644, 872, 198, 4340, 646, 358, 5648, 4185, 5821, 63055, 323, 2506, 847, 4345, 323, 5896, 1995, 6092, 1393, 20971, 22131, 30, 151645, 198, 151644, 77091, 198], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+[INFO|configuration_utils.py:1043] 2027-01-01 13:05:16,396 >> loading configuration file config.json from cache at /vol/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+[INFO|configuration_utils.py:1115] 2027-01-01 13:05:16,399 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 2560,
+  "initializer_range": 0.02,
+  "intermediate_size": 9728,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 262144,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 5000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+01/01/2027 13:05:16 - INFO - halo.trainers.grpo.offline.trainer - Using loss type: dapo
+01/01/2027 13:05:16 - INFO - halo.trainers.grpo.offline.trainer - Using PG formulation: prob_weighted
+[INFO|configuration_utils.py:1159] 2027-01-01 13:05:16,413 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 151643,
+  "use_cache": true
+}
+
+01/01/2027 13:05:16 - INFO - halo.trainers.grpo.offline.trainer - Training rows are flattened into one row per micro-batch, without their padding.
+01/01/2027 13:05:16 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding training dataset)] Main (rank 0)...
+Tokenizing and expanding training dataset (num_proc=18):   0%|          | 0/2048 [00:00<?, ? examples/s]Tokenizing and expanding training dataset (num_proc=18):   2%|▏         | 32/2048 [00:01<01:24, 23.85 examples/s]Tokenizing and expanding training dataset (num_proc=18):   8%|▊         | 160/2048 [00:01<00:13, 140.58 examples/s]Tokenizing and expanding training dataset (num_proc=18):  19%|█▉        | 384/2048 [00:01<00:04, 380.74 examples/s]Tokenizing and expanding training dataset (num_proc=18):  40%|███▉      | 818/2048 [00:01<00:01, 906.09 examples/s]Tokenizing and expanding training dataset (num_proc=18):  61%|██████▏   | 1256/2048 [00:01<00:00, 1455.40 examples/s]Tokenizing and expanding training dataset (num_proc=18):  80%|███████▉  | 1634/2048 [00:01<00:00, 1889.07 examples/s]Tokenizing and expanding training dataset (num_proc=18):  95%|█████████▌| 1947/2048 [00:02<00:00, 2019.67 examples/s]Tokenizing and expanding training dataset (num_proc=18): 100%|██████████| 2048/2048 [00:02<00:00, 837.21 examples/s] 
+01/01/2027 13:05:20 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding training dataset)] Main (rank 0) completed
+01/01/2027 13:05:21 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding evaluation dataset)] Main (rank 0)...
+Tokenizing and expanding evaluation dataset (num_proc=18):   0%|          | 0/100 [00:00<?, ? examples/s]Tokenizing and expanding evaluation dataset (num_proc=18):   6%|▌         | 6/100 [00:01<00:20,  4.55 examples/s]Tokenizing and expanding evaluation dataset (num_proc=18):  30%|███       | 30/100 [00:01<00:02, 27.53 examples/s]Tokenizing and expanding evaluation dataset (num_proc=18):  54%|█████▍    | 54/100 [00:01<00:00, 51.65 examples/s]Tokenizing and expanding evaluation dataset (num_proc=18):  75%|███████▌  | 75/100 [00:01<00:00, 72.81 examples/s]Tokenizing and expanding evaluation dataset (num_proc=18):  95%|█████████▌| 95/100 [00:01<00:00, 89.05 examples/s]Tokenizing and expanding evaluation dataset (num_proc=18): 100%|██████████| 100/100 [00:02<00:00, 46.17 examples/s]
+01/01/2027 13:05:25 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding evaluation dataset)] Main (rank 0) completed
+01/01/2027 13:05:25 - INFO - halo.trainers.grpo.offline.trainer - Initialized model.min_log_prob = -0.5 for scheduling
+01/01/2027 13:05:25 - INFO - halo.trainers.grpo.offline.trainer - Added min_log_prob scheduler: -0.5 → -3.0
+01/01/2027 13:05:25 - WARNING - accelerate.utils.other - Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+01/01/2027 13:05:25 - INFO - halo.trainers.construction.accelerator - Created Accelerator with distributed_type: DistributedType.NO
+01/01/2027 13:05:25 - INFO - halo.trainers.construction.accelerator - Disabled native_amp to prevent fp32 output conversion (avoids OOM for long sequences)
+[INFO|trainer.py:727] 2027-01-01 13:05:25,165 >> max_steps is given, it will override any value given in num_train_epochs
+01/01/2027 13:05:25 - INFO - halo.callbacks.efficiency - Detected GPU: H200, Precision: bf16
+01/01/2027 13:05:25 - INFO - halo.callbacks.efficiency - GPU Peak FLOPS: 989.5 TFLOPS
+01/01/2027 13:05:25 - INFO - halo.callbacks.efficiency - Model FLOPS/token: 0.0359 TFLOPS
+01/01/2027 13:05:25 - INFO - halo.callbacks.efficiency -   Attention layout (this rank): 36×full @ width 8192 — score term measured per document from each batch; config fallback at max_seq_len=6656: 0.0118 TFLOPS/token
+01/01/2027 13:05:25 - INFO - halo.callbacks.efficiency - Local params: 4.02B
+01/01/2027 13:05:25 - INFO - halo.trainers.grpo.offline.group_sampler - Extracting group_ids from training dataset...
+01/01/2027 13:05:25 - INFO - halo.trainers.grpo.offline.group_sampler - Training dataset info: 8192 examples, 2048 unique groups
+01/01/2027 13:05:25 - INFO - halo.trainers.grpo.offline.group_sampler - Extracting group_ids from evaluation dataset...
+01/01/2027 13:05:25 - INFO - halo.trainers.grpo.offline.group_sampler - Eval dataset info: 400 examples, 100 unique groups
+01/01/2027 13:05:25 - INFO - halo.trainers.distributed_trainer -   Optimizer: AdamWBF16 (stochastic rounding, 6B/param)
+[INFO|configuration_utils.py:1159] 2027-01-01 13:05:25,282 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 151643,
+  "use_cache": false
+}
+
+01/01/2027 13:05:25 - INFO - halo.entrypoints.script - Starting Offline GRPO training (mode: gmm)...
+01/01/2027 13:05:25 - INFO - halo.entrypoints.script -   DP size: 1
+01/01/2027 13:05:25 - INFO - halo.entrypoints.script -   Attention: flash_attention_3
+01/01/2027 13:05:25 - INFO - halo.entrypoints.script -   modality: text
+01/01/2027 13:05:25 - INFO - halo.trainers.grpo.offline.group_sampler - MultiGroupSampler (rank 0): Created sequence of 8192 indices from 2048 groups
+01/01/2027 13:05:25 - INFO - halo.optimizers.adamw_bf16 - ✓ AdamWBF16 optimizer: 4022.5M bf16 params (SR, fused Triton step, up to 1 per launch), 0.0M fp32 params (standard)
+[INFO|trainer.py:1633] 2027-01-01 13:05:25,885 >> ***** Running training *****
+[INFO|trainer.py:1634] 2027-01-01 13:05:25,885 >>   Num examples = 8,192
+[INFO|trainer.py:1635] 2027-01-01 13:05:25,885 >>   Num Epochs = 1
+[INFO|trainer.py:1636] 2027-01-01 13:05:25,885 >>   Num update steps per epoch = 1,024
+[INFO|trainer.py:1637] 2027-01-01 13:05:25,885 >>   Instantaneous batch size per device = 8
+[INFO|trainer.py:1640] 2027-01-01 13:05:25,885 >>   Total train batch size (w. parallel, distributed & accumulation) = 8
+[INFO|trainer.py:1641] 2027-01-01 13:05:25,885 >>   Gradient Accumulation steps = 1
+[INFO|trainer.py:1642] 2027-01-01 13:05:25,885 >>   Total optimization steps = 100
+[INFO|trainer.py:1643] 2027-01-01 13:05:25,886 >>   Number of trainable parameters = 4,022,468,096
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats - 
+===== Model view inside Trainer =====
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats - Qwen3ForCausalLM(
+  (model): Qwen3Model(
+    (embed_tokens): Embedding(151936, 2560)
+    (layers): ModuleList(
+      (0-35): 36 x Qwen3DecoderLayer(
+        (self_attn): Qwen3Attention(
+          (q_proj): Linear(in_features=2560, out_features=4096, bias=False)
+          (k_proj): Linear(in_features=2560, out_features=1024, bias=False)
+          (v_proj): Linear(in_features=2560, out_features=1024, bias=False)
+          (o_proj): Linear(in_features=4096, out_features=2560, bias=False)
+          (q_norm): LigerRMSNorm(weight_shape=(128,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+          (k_norm): LigerRMSNorm(weight_shape=(128,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+        )
+        (mlp): LigerSwiGLUMLP(
+          (gate_proj): Linear(in_features=2560, out_features=9728, bias=False)
+          (up_proj): Linear(in_features=2560, out_features=9728, bias=False)
+          (down_proj): Linear(in_features=9728, out_features=2560, bias=False)
+        )
+        (input_layernorm): LigerRMSNorm(weight_shape=(2560,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+        (post_attention_layernorm): LigerRMSNorm(weight_shape=(2560,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+      )
+    )
+    (norm): LigerRMSNorm(weight_shape=(2560,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+    (rotary_emb): Qwen3RotaryEmbedding()
+  )
+  (lm_head): Linear(in_features=2560, out_features=151936, bias=False)
+)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats - Total number of parameters (this rank): 4,022,468,096
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats - Number of trainable parameters (this rank): 4,022,468,096
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats - Percentage of trainable parameters: 100.00%
+
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter statistics (per rank) =====
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats - List of module groups with normalized names:
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.embed_tokens.weight      - trainable: 388,956,160 / 388,956,160 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.q_proj.weight - trainable: 377,487,360 / 377,487,360 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.k_proj.weight - trainable: 94,371,840 / 94,371,840 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.v_proj.weight - trainable: 94,371,840 / 94,371,840 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.o_proj.weight - trainable: 377,487,360 / 377,487,360 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.q_norm.weight - trainable: 4,608 / 4,608 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.k_norm.weight - trainable: 4,608 / 4,608 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.layers.X.mlp.gate_proj.weight - trainable: 896,532,480 / 896,532,480 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.layers.X.mlp.up_proj.weight - trainable: 896,532,480 / 896,532,480 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.layers.X.mlp.down_proj.weight - trainable: 896,532,480 / 896,532,480 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.layers.X.input_layernorm.weight - trainable: 92,160 / 92,160 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.layers.X.post_attention_layernorm.weight - trainable: 92,160 / 92,160 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   model.norm.weight              - trainable: 2,560 / 2,560 (100.00%)
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter dtypes =====
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats - Parameter dtypes breakdown:
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats -   torch.bfloat16  - total: 4,022,468,096 params, trainable: 4,022,468,096 (100.00%), memory: 7.49 GB
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats - Total parameter memory: 7.49 GB
+01/01/2027 13:05:25 - INFO - halo.callbacks.parameter_stats - ========================================
+
+  0%|          | 0/100 [00:00<?, ?it/s]01/01/2027 13:05:27 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.rope' for op 'rope' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+  1%|          | 1/100 [00:03<05:40,  3.44s/it]                                               {'loss': '0.1148', 'grad_norm': '1.367', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.2893', 'negative/logps_std': '0.03892', 'negative/logps_min': '-0.3603', 'negative/logps_max': '-0.2569', 'negative/logps_range': '0.1034', 'negative/logps_unclamped_mean': '-2.211', 'negative/logps_unclamped_std': '0.4696', 'negative/logps_unclamped_min': '-2.906', 'negative/logps_unclamped_max': '-1.536', 'negative/logps_unclamped_range': '1.37', 'negative/pg_objective_mean': '-0.8843', 'negative/pg_objective_std': '0.03525', 'negative/pg_objective_min': '-0.9151', 'negative/pg_objective_max': '-0.8199', 'negative/pg_objective_range': '0.09516', 'positive/logps_mean': '-1.8', 'positive/logps_std': '0.686', 'positive/logps_min': '-2.715', 'positive/logps_max': '-1.063', 'positive/logps_range': '1.652', 'positive/pg_objective_mean': '0.3989', 'positive/pg_objective_std': '0.2946', 'positive/pg_objective_min': '0.1876', 'positive/pg_objective_max': '0.8156', 'positive/pg_objective_range': '0.6279', 'min_log_prob_restriction': '-0.5', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 2624, 'epoch': '0.0009766', 'num_input_tokens_seen': 3277, 'train_runtime': '3.464', 'train_tokens_per_second': '946.1'}
+  1%|          | 1/100 [00:03<05:40,  3.44s/it]  2%|▏         | 2/100 [00:03<02:38,  1.62s/it]                                               {'loss': '-0.07144', 'grad_norm': '1.438', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.3313', 'negative/logps_std': '0.03312', 'negative/logps_min': '-0.3916', 'negative/logps_max': '-0.3032', 'negative/logps_range': '0.0884', 'negative/logps_unclamped_mean': '-2.532', 'negative/logps_unclamped_std': '0.8022', 'negative/logps_unclamped_min': '-3.965', 'negative/logps_unclamped_max': '-1.568', 'negative/logps_unclamped_range': '2.397', 'negative/pg_objective_mean': '-0.7244', 'negative/pg_objective_std': '0.244', 'negative/pg_objective_min': '-0.873', 'negative/pg_objective_max': '-0.2396', 'negative/pg_objective_range': '0.6334', 'positive/logps_mean': '-1.38', 'positive/logps_std': '0.4462', 'positive/logps_min': '-1.994', 'positive/logps_max': '-0.9469', 'positive/logps_range': '1.047', 'positive/pg_objective_mean': '0.5882', 'positive/pg_objective_std': '0.3027', 'positive/pg_objective_min': '0.1639', 'positive/pg_objective_max': '0.8498', 'positive/pg_objective_range': '0.6859', 'min_log_prob_restriction': '-0.525', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 5445, 'epoch': '0.001953', 'num_input_tokens_seen': 6412, 'train_runtime': '3.796', 'train_tokens_per_second': '1689'}
+  2%|▏         | 2/100 [00:03<02:38,  1.62s/it]  3%|▎         | 3/100 [00:04<01:39,  1.02s/it]01/01/2027 13:05:29 - INFO - halo.callbacks.efficiency - EfficiencyCallback: no measured attention work reached this step, so the attention-score term is the config model at the declared length bound (every token in a max_seq_len document). Trainers whose batches carry no 'input_ids' stay on that model.
+                                               {'loss': '-0.2884', 'grad_norm': '1.547', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.3016', 'negative/logps_std': '0.07608', 'negative/logps_min': '-0.4086', 'negative/logps_max': '-0.2382', 'negative/logps_range': '0.1704', 'negative/logps_unclamped_mean': '-2.219', 'negative/logps_unclamped_std': '0.6281', 'negative/logps_unclamped_min': '-3.105', 'negative/logps_unclamped_max': '-1.715', 'negative/logps_unclamped_range': '1.39', 'negative/pg_objective_mean': '-0.6903', 'negative/pg_objective_std': '0.3346', 'negative/pg_objective_min': '-0.9369', 'negative/pg_objective_max': '-0.2173', 'negative/pg_objective_range': '0.7196', 'positive/logps_mean': '-1.792', 'positive/logps_std': '0.3793', 'positive/logps_min': '-2.192', 'positive/logps_max': '-1.124', 'positive/logps_range': '1.068', 'positive/pg_objective_mean': '0.51', 'positive/pg_objective_std': '0.2571', 'positive/pg_objective_min': '0.173', 'positive/pg_objective_max': '0.7814', 'positive/pg_objective_range': '0.6083', 'min_log_prob_restriction': '-0.55', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 8271, 'epoch': '0.00293', 'num_input_tokens_seen': 9699, 'train_runtime': '4.104', 'train_tokens_per_second': '2363', 'step_time_seconds': '0.31', 'avg_step_time_seconds': '0.31', 'step_tokens_per_second': '1.067e+04', 'avg_tokens_per_second': '1.067e+04', 'step_cluster_tokens_per_second': '1.067e+04', 'avg_cluster_tokens_per_second': '1.067e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '32.33', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+  3%|▎         | 3/100 [00:04<01:39,  1.02s/it]  4%|▍         | 4/100 [00:04<01:12,  1.32it/s]                                               {'loss': '-0.06556', 'grad_norm': '0.7148', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.3017', 'negative/logps_std': '0.09798', 'negative/logps_min': '-0.3984', 'negative/logps_max': '-0.1179', 'negative/logps_range': '0.2805', 'negative/logps_unclamped_mean': '-2.053', 'negative/logps_unclamped_std': '0.8527', 'negative/logps_unclamped_min': '-3.053', 'negative/logps_unclamped_max': '-0.6625', 'negative/logps_unclamped_range': '2.391', 'negative/pg_objective_mean': '-0.6107', 'negative/pg_objective_std': '0.2897', 'negative/pg_objective_min': '-0.8765', 'negative/pg_objective_max': '-0.2275', 'negative/pg_objective_range': '0.6491', 'positive/logps_mean': '-1.745', 'positive/logps_std': '0.5405', 'positive/logps_min': '-2.502', 'positive/logps_max': '-1.277', 'positive/logps_range': '1.225', 'positive/pg_objective_mean': '0.412', 'positive/pg_objective_std': '0.2801', 'positive/pg_objective_min': '0.2097', 'positive/pg_objective_max': '0.8081', 'positive/pg_objective_range': '0.5984', 'min_log_prob_restriction': '-0.575', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 11371, 'epoch': '0.003906', 'num_input_tokens_seen': 14039, 'train_runtime': '4.455', 'train_tokens_per_second': '3151', 'step_time_seconds': '0.35', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '1.238e+04', 'avg_tokens_per_second': '1.158e+04', 'step_cluster_tokens_per_second': '1.238e+04', 'avg_cluster_tokens_per_second': '1.158e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '32.64', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+  4%|▍         | 4/100 [00:04<01:12,  1.32it/s]  5%|▌         | 5/100 [00:04<00:57,  1.65it/s]                                               {'loss': '-0.1201', 'grad_norm': '0.6953', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.2224', 'negative/logps_std': '0.08445', 'negative/logps_min': '-0.3645', 'negative/logps_max': '-0.1494', 'negative/logps_range': '0.215', 'negative/logps_unclamped_mean': '-1.843', 'negative/logps_unclamped_std': '1.119', 'negative/logps_unclamped_min': '-3.684', 'negative/logps_unclamped_max': '-0.8878', 'negative/logps_unclamped_range': '2.797', 'negative/pg_objective_mean': '-0.4144', 'negative/pg_objective_std': '0.2406', 'negative/pg_objective_min': '-0.8312', 'negative/pg_objective_max': '-0.2683', 'negative/pg_objective_range': '0.5629', 'positive/logps_mean': '-1.092', 'positive/logps_std': '0.3508', 'positive/logps_min': '-1.552', 'positive/logps_max': '-0.6505', 'positive/logps_range': '0.9014', 'positive/pg_objective_mean': '0.379', 'positive/pg_objective_std': '0.2179', 'positive/pg_objective_min': '0.2211', 'positive/pg_objective_max': '0.7547', 'positive/pg_objective_range': '0.5336', 'min_log_prob_restriction': '-0.6', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 14423, 'epoch': '0.004883', 'num_input_tokens_seen': 18046, 'train_runtime': '4.79', 'train_tokens_per_second': '3768', 'step_time_seconds': '0.34', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '1.195e+04', 'avg_tokens_per_second': '1.17e+04', 'step_cluster_tokens_per_second': '1.195e+04', 'avg_cluster_tokens_per_second': '1.17e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '32.64', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+  5%|▌         | 5/100 [00:04<00:57,  1.65it/s]  6%|▌         | 6/100 [00:05<00:49,  1.90it/s]                                               {'loss': '-0.07609', 'grad_norm': '0.7109', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.2668', 'negative/logps_std': '0.04179', 'negative/logps_min': '-0.3373', 'negative/logps_max': '-0.232', 'negative/logps_range': '0.1053', 'negative/logps_unclamped_mean': '-1.647', 'negative/logps_unclamped_std': '0.3483', 'negative/logps_unclamped_min': '-2.093', 'negative/logps_unclamped_max': '-1.157', 'negative/logps_unclamped_range': '0.9363', 'negative/pg_objective_mean': '-0.421', 'negative/pg_objective_std': '0.2906', 'negative/pg_objective_min': '-0.924', 'negative/pg_objective_max': '-0.2376', 'negative/pg_objective_range': '0.6864', 'positive/logps_mean': '-1.678', 'positive/logps_std': '0.3577', 'positive/logps_min': '-2.225', 'positive/logps_max': '-1.222', 'positive/logps_range': '1.002', 'positive/pg_objective_mean': '0.5098', 'positive/pg_objective_std': '0.3199', 'positive/pg_objective_min': '0.1777', 'positive/pg_objective_max': '0.8903', 'positive/pg_objective_range': '0.7126', 'min_log_prob_restriction': '-0.625', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 18076, 'epoch': '0.005859', 'num_input_tokens_seen': 23143, 'train_runtime': '5.163', 'train_tokens_per_second': '4482', 'step_time_seconds': '0.37', 'avg_step_time_seconds': '0.34', 'step_tokens_per_second': '1.365e+04', 'avg_tokens_per_second': '1.223e+04', 'step_cluster_tokens_per_second': '1.365e+04', 'avg_cluster_tokens_per_second': '1.223e+04', 'step_data_wait_seconds': '0.0002', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+  6%|▌         | 6/100 [00:05<00:49,  1.90it/s]  7%|▋         | 7/100 [00:05<00:42,  2.18it/s]                                               {'loss': '-0.1319', 'grad_norm': '0.75', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.3117', 'negative/logps_std': '0.1192', 'negative/logps_min': '-0.4775', 'negative/logps_max': '-0.2022', 'negative/logps_range': '0.2753', 'negative/logps_unclamped_mean': '-2.547', 'negative/logps_unclamped_std': '1.171', 'negative/logps_unclamped_min': '-4.178', 'negative/logps_unclamped_max': '-1.483', 'negative/logps_unclamped_range': '2.694', 'negative/pg_objective_mean': '-0.4231', 'negative/pg_objective_std': '0.2251', 'negative/pg_objective_min': '-0.7413', 'negative/pg_objective_max': '-0.2575', 'negative/pg_objective_range': '0.4838', 'positive/logps_mean': '-2.322', 'positive/logps_std': '0.5374', 'positive/logps_min': '-3.368', 'positive/logps_max': '-1.928', 'positive/logps_range': '1.44', 'positive/pg_objective_mean': '0.5207', 'positive/pg_objective_std': '0.2954', 'positive/pg_objective_min': '0.1317', 'positive/pg_objective_max': '0.8073', 'positive/pg_objective_range': '0.6756', 'min_log_prob_restriction': '-0.65', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 21134, 'epoch': '0.006836', 'num_input_tokens_seen': 27161, 'train_runtime': '5.486', 'train_tokens_per_second': '4951', 'step_time_seconds': '0.32', 'avg_step_time_seconds': '0.34', 'step_tokens_per_second': '1.247e+04', 'avg_tokens_per_second': '1.228e+04', 'step_cluster_tokens_per_second': '1.247e+04', 'avg_cluster_tokens_per_second': '1.228e+04', 'step_data_wait_seconds': '0.0002', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+  7%|▋         | 7/100 [00:05<00:42,  2.18it/s]  8%|▊         | 8/100 [00:05<00:37,  2.42it/s]                                               {'loss': '-0.1982', 'grad_norm': '1.039', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.2981', 'negative/logps_std': '0.07404', 'negative/logps_min': '-0.4083', 'negative/logps_max': '-0.1752', 'negative/logps_range': '0.2332', 'negative/logps_unclamped_mean': '-2.349', 'negative/logps_unclamped_std': '0.7996', 'negative/logps_unclamped_min': '-3.498', 'negative/logps_unclamped_max': '-1.238', 'negative/logps_unclamped_range': '2.26', 'negative/pg_objective_mean': '-0.4923', 'negative/pg_objective_std': '0.2898', 'negative/pg_objective_min': '-0.8877', 'negative/pg_objective_max': '-0.245', 'negative/pg_objective_range': '0.6427', 'positive/logps_mean': '-1.575', 'positive/logps_std': '0.4348', 'positive/logps_min': '-2.052', 'positive/logps_max': '-1', 'positive/logps_range': '1.051', 'positive/pg_objective_mean': '0.608', 'positive/pg_objective_std': '0.2506', 'positive/pg_objective_min': '0.2587', 'positive/pg_objective_max': '0.8347', 'positive/pg_objective_range': '0.576', 'min_log_prob_restriction': '-0.675', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 23429, 'epoch': '0.007812', 'num_input_tokens_seen': 30497, 'train_runtime': '5.798', 'train_tokens_per_second': '5260', 'step_time_seconds': '0.31', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '1.067e+04', 'avg_tokens_per_second': '1.203e+04', 'step_cluster_tokens_per_second': '1.067e+04', 'avg_cluster_tokens_per_second': '1.203e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+  8%|▊         | 8/100 [00:05<00:37,  2.42it/s]  9%|▉         | 9/100 [00:06<00:35,  2.59it/s]                                               {'loss': '0.2867', 'grad_norm': '0.7617', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.2735', 'negative/logps_std': '0.08762', 'negative/logps_min': '-0.4244', 'negative/logps_max': '-0.1582', 'negative/logps_range': '0.2662', 'negative/logps_unclamped_mean': '-1.937', 'negative/logps_unclamped_std': '0.6294', 'negative/logps_unclamped_min': '-3.062', 'negative/logps_unclamped_max': '-1.112', 'negative/logps_unclamped_range': '1.95', 'negative/pg_objective_mean': '-0.5319', 'negative/pg_objective_std': '0.3509', 'negative/pg_objective_min': '-1.017', 'negative/pg_objective_max': '-0.2191', 'negative/pg_objective_range': '0.7978', 'positive/logps_mean': '-2.327', 'positive/logps_std': '0.3238', 'positive/logps_min': '-2.785', 'positive/logps_max': '-2.097', 'positive/logps_range': '0.6878', 'positive/pg_objective_mean': '0.3373', 'positive/pg_objective_std': '0.1817', 'positive/pg_objective_min': '0.1984', 'positive/pg_objective_max': '0.594', 'positive/pg_objective_range': '0.3956', 'min_log_prob_restriction': '-0.7', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 26532, 'epoch': '0.008789', 'num_input_tokens_seen': 34463, 'train_runtime': '6.125', 'train_tokens_per_second': '5627', 'step_time_seconds': '0.33', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '1.215e+04', 'avg_tokens_per_second': '1.205e+04', 'step_cluster_tokens_per_second': '1.215e+04', 'avg_cluster_tokens_per_second': '1.205e+04', 'step_data_wait_seconds': '0.0004', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+  9%|▉         | 9/100 [00:06<00:35,  2.59it/s] 10%|█         | 10/100 [00:06<00:32,  2.74it/s]                                                {'loss': '-0.3778', 'grad_norm': '0.9766', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.241', 'negative/logps_std': '0.009998', 'negative/logps_min': '-0.251', 'negative/logps_max': '-0.231', 'negative/logps_range': '0.02', 'negative/logps_unclamped_mean': '-1.622', 'negative/logps_unclamped_std': '0.2543', 'negative/logps_unclamped_min': '-1.876', 'negative/logps_unclamped_max': '-1.368', 'negative/logps_unclamped_range': '0.5085', 'negative/pg_objective_mean': '-0.2625', 'negative/pg_objective_std': '0.002353', 'negative/pg_objective_min': '-0.2649', 'negative/pg_objective_max': '-0.2601', 'negative/pg_objective_range': '0.004707', 'positive/logps_mean': '-2.441', 'positive/logps_std': '0.9569', 'positive/logps_min': '-4.316', 'positive/logps_max': '-1.177', 'positive/logps_range': '3.138', 'positive/pg_objective_mean': '0.4032', 'positive/pg_objective_std': '0.2778', 'positive/pg_objective_min': '0.159', 'positive/pg_objective_max': '0.8145', 'positive/pg_objective_range': '0.6555', 'min_log_prob_restriction': '-0.725', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 29348, 'epoch': '0.009766', 'num_input_tokens_seen': 37739, 'train_runtime': '6.442', 'train_tokens_per_second': '5858', 'step_time_seconds': '0.32', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '1.032e+04', 'avg_tokens_per_second': '1.184e+04', 'step_cluster_tokens_per_second': '1.032e+04', 'avg_cluster_tokens_per_second': '1.184e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 10%|█         | 10/100 [00:06<00:32,  2.74it/s] 11%|█         | 11/100 [00:06<00:32,  2.76it/s]                                                {'loss': '-0.2071', 'grad_norm': '1.109', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.3036', 'negative/logps_std': '0.04317', 'negative/logps_min': '-0.3499', 'negative/logps_max': '-0.2461', 'negative/logps_range': '0.1038', 'negative/logps_unclamped_mean': '-2.055', 'negative/logps_unclamped_std': '0.4911', 'negative/logps_unclamped_min': '-2.858', 'negative/logps_unclamped_max': '-1.596', 'negative/logps_unclamped_range': '1.262', 'negative/pg_objective_mean': '-0.406', 'negative/pg_objective_std': '0.2677', 'negative/pg_objective_min': '-0.8694', 'negative/pg_objective_max': '-0.2379', 'negative/pg_objective_range': '0.6315', 'positive/logps_mean': '-1.699', 'positive/logps_std': '0.1152', 'positive/logps_min': '-1.822', 'positive/logps_max': '-1.564', 'positive/logps_range': '0.258', 'positive/pg_objective_mean': '0.6628', 'positive/pg_objective_std': '0.2678', 'positive/pg_objective_min': '0.1998', 'positive/pg_objective_max': '0.8408', 'positive/pg_objective_range': '0.6409', 'min_log_prob_restriction': '-0.75', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 32781, 'epoch': '0.01074', 'num_input_tokens_seen': 42407, 'train_runtime': '6.8', 'train_tokens_per_second': '6236', 'step_time_seconds': '0.36', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '1.305e+04', 'avg_tokens_per_second': '1.198e+04', 'step_cluster_tokens_per_second': '1.305e+04', 'avg_cluster_tokens_per_second': '1.198e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 11%|█         | 11/100 [00:06<00:32,  2.76it/s] 12%|█▏        | 12/100 [00:07<00:33,  2.63it/s]                                                {'loss': '0.1551', 'grad_norm': '0.9023', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.3231', 'negative/logps_std': '0.1406', 'negative/logps_min': '-0.5503', 'negative/logps_max': '-0.1781', 'negative/logps_range': '0.3721', 'negative/logps_unclamped_mean': '-2.062', 'negative/logps_unclamped_std': '0.8086', 'negative/logps_unclamped_min': '-3.162', 'negative/logps_unclamped_max': '-1.15', 'negative/logps_unclamped_range': '2.011', 'negative/pg_objective_mean': '-0.5434', 'negative/pg_objective_std': '0.2952', 'negative/pg_objective_min': '-0.9497', 'negative/pg_objective_max': '-0.2458', 'negative/pg_objective_range': '0.7039', 'positive/logps_mean': '-2.128', 'positive/logps_std': '0.3029', 'positive/logps_min': '-2.489', 'positive/logps_max': '-1.723', 'positive/logps_range': '0.7657', 'positive/pg_objective_mean': '0.3527', 'positive/pg_objective_std': '0.2503', 'positive/pg_objective_min': '0.1985', 'positive/pg_objective_max': '0.786', 'positive/pg_objective_range': '0.5875', 'min_log_prob_restriction': '-0.775', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 36716, 'epoch': '0.01172', 'num_input_tokens_seen': 47149, 'train_runtime': '7.221', 'train_tokens_per_second': '6529', 'step_time_seconds': '0.42', 'avg_step_time_seconds': '0.34', 'step_tokens_per_second': '1.128e+04', 'avg_tokens_per_second': '1.19e+04', 'step_cluster_tokens_per_second': '1.128e+04', 'avg_cluster_tokens_per_second': '1.19e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 12%|█▏        | 12/100 [00:07<00:33,  2.63it/s] 13%|█▎        | 13/100 [00:07<00:31,  2.73it/s]                                                {'loss': '-0.248', 'grad_norm': '1.016', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.4239', 'negative/logps_std': '0.1634', 'negative/logps_min': '-0.6952', 'negative/logps_max': '-0.2756', 'negative/logps_range': '0.4196', 'negative/logps_unclamped_mean': '-3.057', 'negative/logps_unclamped_std': '1.424', 'negative/logps_unclamped_min': '-5.43', 'negative/logps_unclamped_max': '-1.702', 'negative/logps_unclamped_range': '3.728', 'negative/pg_objective_mean': '-0.4987', 'negative/pg_objective_std': '0.2865', 'negative/pg_objective_min': '-0.9254', 'negative/pg_objective_max': '-0.2277', 'negative/pg_objective_range': '0.6977', 'positive/logps_mean': '-1.818', 'positive/logps_std': '0.4833', 'positive/logps_min': '-2.473', 'positive/logps_max': '-1.116', 'positive/logps_range': '1.357', 'positive/pg_objective_mean': '0.5172', 'positive/pg_objective_std': '0.2969', 'positive/pg_objective_min': '0.2208', 'positive/pg_objective_max': '0.8815', 'positive/pg_objective_range': '0.6607', 'min_log_prob_restriction': '-0.8', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 40006, 'epoch': '0.0127', 'num_input_tokens_seen': 50937, 'train_runtime': '7.554', 'train_tokens_per_second': '6743', 'step_time_seconds': '0.33', 'avg_step_time_seconds': '0.34', 'step_tokens_per_second': '1.136e+04', 'avg_tokens_per_second': '1.185e+04', 'step_cluster_tokens_per_second': '1.136e+04', 'avg_cluster_tokens_per_second': '1.185e+04', 'step_data_wait_seconds': '0.0005', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 13%|█▎        | 13/100 [00:07<00:31,  2.73it/s] 14%|█▍        | 14/100 [00:07<00:29,  2.88it/s]                                                {'loss': '0.1198', 'grad_norm': '0.8867', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.4115', 'negative/logps_std': '0.0486', 'negative/logps_min': '-0.4929', 'negative/logps_max': '-0.3542', 'negative/logps_range': '0.1387', 'negative/logps_unclamped_mean': '-2.871', 'negative/logps_unclamped_std': '1.134', 'negative/logps_unclamped_min': '-5.023', 'negative/logps_unclamped_max': '-1.867', 'negative/logps_unclamped_range': '3.156', 'negative/pg_objective_mean': '-0.5934', 'negative/pg_objective_std': '0.3089', 'negative/pg_objective_min': '-0.8669', 'negative/pg_objective_max': '-0.2084', 'negative/pg_objective_range': '0.6585', 'positive/logps_mean': '-1.692', 'positive/logps_std': '0.057', 'positive/logps_min': '-1.735', 'positive/logps_max': '-1.611', 'positive/logps_range': '0.1232', 'positive/pg_objective_mean': '0.4018', 'positive/pg_objective_std': '0.2494', 'positive/pg_objective_min': '0.2215', 'positive/pg_objective_max': '0.7544', 'positive/pg_objective_range': '0.5329', 'min_log_prob_restriction': '-0.825', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 42156, 'epoch': '0.01367', 'num_input_tokens_seen': 53963, 'train_runtime': '7.857', 'train_tokens_per_second': '6868', 'step_time_seconds': '0.3', 'avg_step_time_seconds': '0.34', 'step_tokens_per_second': '9975', 'avg_tokens_per_second': '1.171e+04', 'step_cluster_tokens_per_second': '9975', 'avg_cluster_tokens_per_second': '1.171e+04', 'step_data_wait_seconds': '0.0004', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 14%|█▍        | 14/100 [00:07<00:29,  2.88it/s] 15%|█▌        | 15/100 [00:08<00:28,  2.94it/s]                                                {'loss': '0.2181', 'grad_norm': '1.055', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.3636', 'negative/logps_std': '0.07523', 'negative/logps_min': '-0.4988', 'negative/logps_max': '-0.2483', 'negative/logps_range': '0.2504', 'negative/logps_unclamped_mean': '-2.235', 'negative/logps_unclamped_std': '0.5351', 'negative/logps_unclamped_min': '-2.921', 'negative/logps_unclamped_max': '-1.34', 'negative/logps_unclamped_range': '1.58', 'negative/pg_objective_mean': '-0.5385', 'negative/pg_objective_std': '0.2956', 'negative/pg_objective_min': '-0.8907', 'negative/pg_objective_max': '-0.2337', 'negative/pg_objective_range': '0.657', 'positive/logps_mean': '-1.906', 'positive/logps_std': '0.7', 'positive/logps_min': '-2.606', 'positive/logps_max': '-1.206', 'positive/logps_range': '1.4', 'positive/pg_objective_mean': '0.5356', 'positive/pg_objective_std': '0.3431', 'positive/pg_objective_min': '0.1924', 'positive/pg_objective_max': '0.8787', 'positive/pg_objective_range': '0.6863', 'min_log_prob_restriction': '-0.85', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 45145, 'epoch': '0.01465', 'num_input_tokens_seen': 57467, 'train_runtime': '8.18', 'train_tokens_per_second': '7026', 'step_time_seconds': '0.32', 'avg_step_time_seconds': '0.34', 'step_tokens_per_second': '1.086e+04', 'avg_tokens_per_second': '1.165e+04', 'step_cluster_tokens_per_second': '1.086e+04', 'avg_cluster_tokens_per_second': '1.165e+04', 'step_data_wait_seconds': '0.0002', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 15%|█▌        | 15/100 [00:08<00:28,  2.94it/s] 16%|█▌        | 16/100 [00:08<00:28,  2.91it/s]                                                {'loss': '0.1036', 'grad_norm': '0.9922', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.3541', 'negative/logps_std': '0.09671', 'negative/logps_min': '-0.4907', 'negative/logps_max': '-0.28', 'negative/logps_range': '0.2107', 'negative/logps_unclamped_mean': '-2.082', 'negative/logps_unclamped_std': '0.7697', 'negative/logps_unclamped_min': '-3.094', 'negative/logps_unclamped_max': '-1.229', 'negative/logps_unclamped_range': '1.865', 'negative/pg_objective_mean': '-0.87', 'negative/pg_objective_std': '0.07535', 'negative/pg_objective_min': '-0.9269', 'negative/pg_objective_max': '-0.7635', 'negative/pg_objective_range': '0.1634', 'positive/logps_mean': '-1.641', 'positive/logps_std': '0.385', 'positive/logps_min': '-2.133', 'positive/logps_max': '-1.169', 'positive/logps_range': '0.9638', 'positive/pg_objective_mean': '0.4459', 'positive/pg_objective_std': '0.2837', 'positive/pg_objective_min': '0.1994', 'positive/pg_objective_max': '0.8258', 'positive/pg_objective_range': '0.6263', 'min_log_prob_restriction': '-0.875', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 48332, 'epoch': '0.01562', 'num_input_tokens_seen': 61823, 'train_runtime': '8.532', 'train_tokens_per_second': '7246', 'step_time_seconds': '0.35', 'avg_step_time_seconds': '0.34', 'step_tokens_per_second': '1.238e+04', 'avg_tokens_per_second': '1.17e+04', 'step_cluster_tokens_per_second': '1.238e+04', 'avg_cluster_tokens_per_second': '1.17e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 16%|█▌        | 16/100 [00:08<00:28,  2.91it/s] 17%|█▋        | 17/100 [00:08<00:28,  2.95it/s]                                                {'loss': '-0.5519', 'grad_norm': '1.438', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.5761', 'negative/logps_std': '0', 'negative/logps_min': '-0.5761', 'negative/logps_max': '-0.5761', 'negative/logps_range': '0', 'negative/logps_unclamped_mean': '-2.894', 'negative/logps_unclamped_std': '0', 'negative/logps_unclamped_min': '-2.894', 'negative/logps_unclamped_max': '-2.894', 'negative/logps_unclamped_range': '0', 'negative/pg_objective_mean': '-0.1941', 'negative/pg_objective_std': '0', 'negative/pg_objective_min': '-0.1941', 'negative/pg_objective_max': '-0.1941', 'negative/pg_objective_range': '0', 'positive/logps_mean': '-2.048', 'positive/logps_std': '0.3944', 'positive/logps_min': '-2.898', 'positive/logps_max': '-1.612', 'positive/logps_range': '1.286', 'positive/pg_objective_mean': '0.566', 'positive/pg_objective_std': '0.236', 'positive/pg_objective_min': '0.1941', 'positive/pg_objective_max': '0.7845', 'positive/pg_objective_range': '0.5905', 'min_log_prob_restriction': '-0.9', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 51240, 'epoch': '0.0166', 'num_input_tokens_seen': 65806, 'train_runtime': '8.86', 'train_tokens_per_second': '7427', 'step_time_seconds': '0.33', 'avg_step_time_seconds': '0.34', 'step_tokens_per_second': '1.211e+04', 'avg_tokens_per_second': '1.173e+04', 'step_cluster_tokens_per_second': '1.211e+04', 'avg_cluster_tokens_per_second': '1.173e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 17%|█▋        | 17/100 [00:08<00:28,  2.95it/s] 18%|█▊        | 18/100 [00:09<00:26,  3.08it/s]                                                {'loss': '0.4644', 'grad_norm': '1.906', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.4305', 'negative/logps_std': '0.1022', 'negative/logps_min': '-0.5624', 'negative/logps_max': '-0.2699', 'negative/logps_range': '0.2925', 'negative/logps_unclamped_mean': '-2.374', 'negative/logps_unclamped_std': '0.7499', 'negative/logps_unclamped_min': '-3.982', 'negative/logps_unclamped_max': '-1.573', 'negative/logps_unclamped_range': '2.409', 'negative/pg_objective_mean': '-0.4715', 'negative/pg_objective_std': '0.2817', 'negative/pg_objective_min': '-0.8644', 'negative/pg_objective_max': '-0.2021', 'negative/pg_objective_range': '0.6623', 'positive/logps_mean': '-2.135', 'positive/logps_std': '0', 'positive/logps_min': '-2.135', 'positive/logps_max': '-2.135', 'positive/logps_range': '0', 'positive/pg_objective_mean': '0.2389', 'positive/pg_objective_std': '0', 'positive/pg_objective_min': '0.2389', 'positive/pg_objective_max': '0.2389', 'positive/pg_objective_range': '0', 'min_log_prob_restriction': '-0.925', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 52655, 'epoch': '0.01758', 'num_input_tokens_seen': 68113, 'train_runtime': '9.153', 'train_tokens_per_second': '7442', 'step_time_seconds': '0.29', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '7896', 'avg_tokens_per_second': '1.152e+04', 'step_cluster_tokens_per_second': '7896', 'avg_cluster_tokens_per_second': '1.152e+04', 'step_data_wait_seconds': '0.0004', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 18%|█▊        | 18/100 [00:09<00:26,  3.08it/s] 19%|█▉        | 19/100 [00:09<00:26,  3.08it/s]                                                {'loss': '-0.1337', 'grad_norm': '0.9414', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.3712', 'negative/logps_std': '0.04227', 'negative/logps_min': '-0.4431', 'negative/logps_max': '-0.3342', 'negative/logps_range': '0.1089', 'negative/logps_unclamped_mean': '-2.233', 'negative/logps_unclamped_std': '0.3748', 'negative/logps_unclamped_min': '-2.837', 'negative/logps_unclamped_max': '-1.819', 'negative/logps_unclamped_range': '1.018', 'negative/pg_objective_mean': '-0.7187', 'negative/pg_objective_std': '0.2855', 'negative/pg_objective_min': '-0.8897', 'negative/pg_objective_max': '-0.2241', 'negative/pg_objective_range': '0.6655', 'positive/logps_mean': '-1.537', 'positive/logps_std': '0.3811', 'positive/logps_min': '-2.02', 'positive/logps_max': '-1.097', 'positive/logps_range': '0.9231', 'positive/pg_objective_mean': '0.5003', 'positive/pg_objective_std': '0.2623', 'positive/pg_objective_min': '0.2353', 'positive/pg_objective_max': '0.7864', 'positive/pg_objective_range': '0.5511', 'min_log_prob_restriction': '-0.95', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 56101, 'epoch': '0.01855', 'num_input_tokens_seen': 71971, 'train_runtime': '9.475', 'train_tokens_per_second': '7596', 'step_time_seconds': '0.32', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '1.196e+04', 'avg_tokens_per_second': '1.154e+04', 'step_cluster_tokens_per_second': '1.196e+04', 'avg_cluster_tokens_per_second': '1.154e+04', 'step_data_wait_seconds': '0.0004', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 19%|█▉        | 19/100 [00:09<00:26,  3.08it/s] 20%|██        | 20/100 [00:09<00:26,  3.01it/s]                                                {'loss': '-0.3397', 'grad_norm': '0.8125', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.6183', 'negative/logps_std': '0.118', 'negative/logps_min': '-0.7362', 'negative/logps_max': '-0.5003', 'negative/logps_range': '0.2359', 'negative/logps_unclamped_mean': '-3.786', 'negative/logps_unclamped_std': '1.555', 'negative/logps_unclamped_min': '-5.341', 'negative/logps_unclamped_max': '-2.23', 'negative/logps_unclamped_range': '3.111', 'negative/pg_objective_mean': '-0.4078', 'negative/pg_objective_std': '0.195', 'negative/pg_objective_min': '-0.6028', 'negative/pg_objective_max': '-0.2128', 'negative/pg_objective_range': '0.39', 'positive/logps_mean': '-1.466', 'positive/logps_std': '0.2667', 'positive/logps_min': '-1.904', 'positive/logps_max': '-1.019', 'positive/logps_range': '0.8847', 'positive/pg_objective_mean': '0.4199', 'positive/pg_objective_std': '0.2724', 'positive/pg_objective_min': '0.2138', 'positive/pg_objective_max': '0.8847', 'positive/pg_objective_range': '0.6709', 'min_log_prob_restriction': '-0.975', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 59517, 'epoch': '0.01953', 'num_input_tokens_seen': 76825, 'train_runtime': '9.827', 'train_tokens_per_second': '7818', 'step_time_seconds': '0.35', 'avg_step_time_seconds': '0.34', 'step_tokens_per_second': '1.38e+04', 'avg_tokens_per_second': '1.168e+04', 'step_cluster_tokens_per_second': '1.38e+04', 'avg_cluster_tokens_per_second': '1.168e+04', 'step_data_wait_seconds': '0.0004', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 20%|██        | 20/100 [00:09<00:26,  3.01it/s] 21%|██        | 21/100 [00:10<00:26,  2.98it/s]                                                {'loss': '-0.5666', 'grad_norm': '1.445', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.4994', 'negative/logps_std': '0.09206', 'negative/logps_min': '-0.6253', 'negative/logps_max': '-0.4076', 'negative/logps_range': '0.2177', 'negative/logps_unclamped_mean': '-2.282', 'negative/logps_unclamped_std': '0.6768', 'negative/logps_unclamped_min': '-3.225', 'negative/logps_unclamped_max': '-1.672', 'negative/logps_unclamped_range': '1.554', 'negative/pg_objective_mean': '-0.2141', 'negative/pg_objective_std': '0.01826', 'negative/pg_objective_min': '-0.2324', 'negative/pg_objective_max': '-0.1892', 'negative/pg_objective_range': '0.04325', 'positive/logps_mean': '-1.452', 'positive/logps_std': '0.5195', 'positive/logps_min': '-2.366', 'positive/logps_max': '-0.9251', 'positive/logps_range': '1.44', 'positive/pg_objective_mean': '0.6042', 'positive/pg_objective_std': '0.3378', 'positive/pg_objective_min': '0.1802', 'positive/pg_objective_max': '0.8957', 'positive/pg_objective_range': '0.7155', 'min_log_prob_restriction': '-1', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 62510, 'epoch': '0.02051', 'num_input_tokens_seen': 81199, 'train_runtime': '10.17', 'train_tokens_per_second': '7984', 'step_time_seconds': '0.34', 'avg_step_time_seconds': '0.34', 'step_tokens_per_second': '1.273e+04', 'avg_tokens_per_second': '1.173e+04', 'step_cluster_tokens_per_second': '1.273e+04', 'avg_cluster_tokens_per_second': '1.173e+04', 'step_data_wait_seconds': '0.0002', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 21%|██        | 21/100 [00:10<00:26,  2.98it/s] 22%|██▏       | 22/100 [00:10<00:25,  3.04it/s]                                                {'loss': '0.1538', 'grad_norm': '1.039', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.4465', 'negative/logps_std': '0.1795', 'negative/logps_min': '-0.6987', 'negative/logps_max': '-0.1614', 'negative/logps_range': '0.5373', 'negative/logps_unclamped_mean': '-2.324', 'negative/logps_unclamped_std': '1.189', 'negative/logps_unclamped_min': '-4.411', 'negative/logps_unclamped_max': '-0.7709', 'negative/logps_unclamped_range': '3.64', 'negative/pg_objective_mean': '-0.7095', 'negative/pg_objective_std': '0.2821', 'negative/pg_objective_min': '-1.028', 'negative/pg_objective_max': '-0.203', 'negative/pg_objective_range': '0.8249', 'positive/logps_mean': '-2.276', 'positive/logps_std': '0.2166', 'positive/logps_min': '-2.579', 'positive/logps_max': '-2.084', 'positive/logps_range': '0.495', 'positive/pg_objective_mean': '0.4995', 'positive/pg_objective_std': '0.2228', 'positive/pg_objective_min': '0.1892', 'positive/pg_objective_max': '0.7022', 'positive/pg_objective_range': '0.5129', 'min_log_prob_restriction': '-1.025', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 65510, 'epoch': '0.02148', 'num_input_tokens_seen': 84932, 'train_runtime': '10.48', 'train_tokens_per_second': '8101', 'step_time_seconds': '0.31', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '1.189e+04', 'avg_tokens_per_second': '1.174e+04', 'step_cluster_tokens_per_second': '1.189e+04', 'avg_cluster_tokens_per_second': '1.174e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 22%|██▏       | 22/100 [00:10<00:25,  3.04it/s] 23%|██▎       | 23/100 [00:10<00:25,  3.07it/s]                                                {'loss': '-0.242', 'grad_norm': '0.8047', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.2636', 'negative/logps_std': '0.09426', 'negative/logps_min': '-0.3578', 'negative/logps_max': '-0.1693', 'negative/logps_range': '0.1885', 'negative/logps_unclamped_mean': '-1.222', 'negative/logps_unclamped_std': '0.4696', 'negative/logps_unclamped_min': '-1.692', 'negative/logps_unclamped_max': '-0.7529', 'negative/logps_unclamped_range': '0.9392', 'negative/pg_objective_mean': '-0.2642', 'negative/pg_objective_std': '0.01909', 'negative/pg_objective_min': '-0.2833', 'negative/pg_objective_max': '-0.2451', 'negative/pg_objective_range': '0.03817', 'positive/logps_mean': '-1.896', 'positive/logps_std': '0.2097', 'positive/logps_min': '-2.233', 'positive/logps_max': '-1.584', 'positive/logps_range': '0.649', 'positive/pg_objective_mean': '0.3622', 'positive/pg_objective_std': '0.2168', 'positive/pg_objective_min': '0.1992', 'positive/pg_objective_max': '0.6753', 'positive/pg_objective_range': '0.4761', 'min_log_prob_restriction': '-1.05', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 68712, 'epoch': '0.02246', 'num_input_tokens_seen': 88913, 'train_runtime': '10.8', 'train_tokens_per_second': '8231', 'step_time_seconds': '0.32', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '1.254e+04', 'avg_tokens_per_second': '1.178e+04', 'step_cluster_tokens_per_second': '1.254e+04', 'avg_cluster_tokens_per_second': '1.178e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 23%|██▎       | 23/100 [00:10<00:25,  3.07it/s] 24%|██▍       | 24/100 [00:11<00:24,  3.08it/s]                                                {'loss': '-0.2849', 'grad_norm': '0.9961', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.3527', 'negative/logps_std': '0.007239', 'negative/logps_min': '-0.3621', 'negative/logps_max': '-0.3445', 'negative/logps_range': '0.01758', 'negative/logps_unclamped_mean': '-1.536', 'negative/logps_unclamped_std': '0.1334', 'negative/logps_unclamped_min': '-1.724', 'negative/logps_unclamped_max': '-1.435', 'negative/logps_unclamped_range': '0.2888', 'negative/pg_objective_mean': '-0.4588', 'negative/pg_objective_std': '0.2993', 'negative/pg_objective_min': '-0.8821', 'negative/pg_objective_max': '-0.2469', 'negative/pg_objective_range': '0.6352', 'positive/logps_mean': '-2.037', 'positive/logps_std': '0.454', 'positive/logps_min': '-2.629', 'positive/logps_max': '-1.329', 'positive/logps_range': '1.3', 'positive/pg_objective_mean': '0.5412', 'positive/pg_objective_std': '0.2728', 'positive/pg_objective_min': '0.2144', 'positive/pg_objective_max': '0.8705', 'positive/pg_objective_range': '0.6561', 'min_log_prob_restriction': '-1.075', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 72145, 'epoch': '0.02344', 'num_input_tokens_seen': 92919, 'train_runtime': '11.12', 'train_tokens_per_second': '8354', 'step_time_seconds': '0.32', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '1.248e+04', 'avg_tokens_per_second': '1.181e+04', 'step_cluster_tokens_per_second': '1.248e+04', 'avg_cluster_tokens_per_second': '1.181e+04', 'step_data_wait_seconds': '0.0003', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 24%|██▍       | 24/100 [00:11<00:24,  3.08it/s] 25%|██▌       | 25/100 [00:11<00:23,  3.16it/s]                                                {'loss': '0.1214', 'grad_norm': '1.188', 'learning_rate': '5e-06', 'negative/logps_mean': '-0.4772', 'negative/logps_std': '0.1', 'negative/logps_min': '-0.6307', 'negative/logps_max': '-0.3553', 'negative/logps_range': '0.2755', 'negative/logps_unclamped_mean': '-2.062', 'negative/logps_unclamped_std': '0.4623', 'negative/logps_unclamped_min': '-2.654', 'negative/logps_unclamped_max': '-1.447', 'negative/logps_unclamped_range': '1.208', 'negative/pg_objective_mean': '-0.434', 'negative/pg_objective_std': '0.2453', 'negative/pg_objective_min': '-0.7752', 'negative/pg_objective_max': '-0.2159', 'negative/pg_objective_range': '0.5593', 'positive/logps_mean': '-1.764', 'positive/logps_std': '0.3308', 'positive/logps_min': '-2.193', 'positive/logps_max': '-1.388', 'positive/logps_range': '0.8049', 'positive/pg_objective_mean': '0.5715', 'positive/pg_objective_std': '0.2734', 'positive/pg_objective_min': '0.1985', 'positive/pg_objective_max': '0.8462', 'positive/pg_objective_range': '0.6478', 'min_log_prob_restriction': '-1.1', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 74895, 'epoch': '0.02441', 'num_input_tokens_seen': 96084, 'train_runtime': '11.42', 'train_tokens_per_second': '8411', 'step_time_seconds': '0.3', 'avg_step_time_seconds': '0.33', 'step_tokens_per_second': '1.056e+04', 'avg_tokens_per_second': '1.176e+04', 'step_cluster_tokens_per_second': '1.056e+04', 'avg_cluster_tokens_per_second': '1.176e+04', 'step_data_wait_seconds': '0.0002', 'avg_data_wait_seconds': '0.0003', 'allocated_gb': '22.54', 'reserved_gb': '33.04', 'peak_allocated_gb': '31.48', 'training_peak_allocated_gb': '31.48'}
+ 25%|██▌       | 25/100 [00:11<00:23,  3.16it/s]
