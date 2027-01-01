@@ -1,0 +1,26 @@
+{
+ "b-x8": {
+  "step1_loss": 0.11496948450803757,
+  "base": 0.114651,
+  "off_by_percent": 0.278,
+  "within_1_percent": true
+ },
+ "c-x8": {
+  "step1_loss": 0.1148412749171257,
+  "base": 0.114651,
+  "off_by_percent": 0.166,
+  "within_1_percent": true
+ },
+ "b-x1": {
+  "step1_loss": 0.8720824718475342,
+  "base": 0.872188,
+  "off_by_percent": -0.012,
+  "within_1_percent": true
+ },
+ "c-x1": {
+  "step1_loss": 0.8720824718475342,
+  "base": 0.872188,
+  "off_by_percent": -0.012,
+  "within_1_percent": true
+ }
+}

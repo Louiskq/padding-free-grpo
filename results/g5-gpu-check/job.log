@@ -1,0 +1,74 @@
+[compare] scratch root /root/scratch/reference (from REF_ROOT)
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+01/01/2027 01:54:24 - WARNING - bitsandbytes.backends.cpu.ops - Failed to load CPU gemm_4bit_forward from kernels-community: A kernel version or revision must be specified. Use `version=<major>` for a stable kernel API version or `revision=<branch/tag/commit>` for an explicit Hub revision. See: https://huggingface.co/docs/kernels/migration. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+[data] qwen3-4b-offline-grpo-1gpu seq 6144: 1 data-parallel ranks, sha256 41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5
+[compare] qwen3-4b-offline-grpo-1gpu 6144: sha256 41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5
+Preparing worktree (detached HEAD f3ee15f0)
+HEAD is now at f3ee15f0 Score one-GPU offline GRPO in FlashAttention-3 with the chunked fp32 scorer
+b-x8: exit 0
+c-x8: exit 0
+isolation: exit 0
+b-x1: exit 0
+c-x1: exit 0
+{
+ "b-x8": {
+  "step1_loss": 0.11496948450803757,
+  "base": 0.114651,
+  "off_by_percent": 0.278,
+  "within_1_percent": true
+ },
+ "c-x8": {
+  "step1_loss": 0.1148412749171257,
+  "base": 0.114651,
+  "off_by_percent": 0.166,
+  "within_1_percent": true
+ },
+ "b-x1": {
+  "step1_loss": 0.8720824718475342,
+  "base": 0.872188,
+  "off_by_percent": -0.012,
+  "within_1_percent": true
+ },
+ "c-x1": {
+  "step1_loss": 0.8720824718475342,
+  "base": 0.872188,
+  "off_by_percent": -0.012,
+  "within_1_percent": true
+ }
+}
+{
+ "attention": "flash_attention_3",
+ "rows": 8,
+ "answer_tokens": [
+  163,
+  363,
+  229,
+  144,
+  443,
+  188,
+  308,
+  786
+ ],
+ "tokens_changed_in_answer_0": 160,
+ "same_batch_twice": {
+  "max": 0.0,
+  "mean": 0.0
+ },
+ "answer_0_changed__answer_0": {
+  "max": 31.101696014404297,
+  "mean": 4.9920854568481445
+ },
+ "answer_0_changed__other_answers": {
+  "max": 0.0,
+  "mean": 0.0
+ },
+ "packed_vs_each_row_alone": {
+  "max": 0.5222187042236328,
+  "mean": 0.01975022442638874
+ },
+ "restarts_removed__other_answers": {
+  "max": 7.240246772766113,
+  "mean": 0.0646977424621582
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "attention": "flash_attention_3",
+ "rows": 8,
+ "answer_tokens": [
+  163,
+  363,
+  229,
+  144,
+  443,
+  188,
+  308,
+  786
+ ],
+ "tokens_changed_in_answer_0": 160,
+ "same_batch_twice": {
+  "max": 0.0,
+  "mean": 0.0
+ },
+ "answer_0_changed__answer_0": {
+  "max": 31.101696014404297,
+  "mean": 4.9920854568481445
+ },
+ "answer_0_changed__other_answers": {
+  "max": 0.0,
+  "mean": 0.0
+ },
+ "packed_vs_each_row_alone": {
+  "max": 0.5222187042236328,
+  "mean": 0.01975022442638874
+ },
+ "restarts_removed__other_answers": {
+  "max": 7.240246772766113,
+  "mean": 0.0646977424621582
+ }
+}

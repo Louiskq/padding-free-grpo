@@ -148,3 +148,19 @@ launches at each point: 0.114651 at `6144x8` and 0.872188 at `6144x1`.
 **Expected:** every first loss within 1% of A's. This could fail at `6144x8` with correct code: the loss there is small, so
 1% is only 0.0011, and both the attention and the scoring precision change. Changing the first answer of a packed batch
 should move no other answer's scores beyond rounding. With the position restarts removed on purpose, it should.
+
+**What happened (claim 6), 2027-01-01:** every first loss was within 1% of A's (B +0.28% and C +0.17% at `6144x8`, both
+-0.01% at `6144x1`), and the batches were A's. On the first real batch of 8, changing the first answer moved the other
+answers' scores by exactly 0. With the position restarts removed they moved by up to 7.24. Packed and one-at-a-time
+scores differ by 0.02 on average and 0.52 at most.
+**Not expected:** after step 1, B and C drift away from A and match each other. Mean loss over 10 steps at `6144x8` is
+-0.0928 for A, -0.1136 for B and -0.1136 for C; at `6144x1` it is 0.3967, 0.3143 and 0.3144. So packing is not the cause,
+and the kit's `loss_mean` check will probably fail for A to B and A to C. Logs: `results/g5-gpu-check`.
+
+## 7. What makes B drift from A (Gate 5)
+
+**Written:** 2027-01-01, before the test. **By:** Louis.
+**Setup:** version A's code for 10 steps at each point, with one setting changed at a time: only FlashAttention 3, or only
+the chunked fp32 scoring.
+
+**Prediction:** the scoring causes the drift, because changing the precision of the numbers changes the loss.
