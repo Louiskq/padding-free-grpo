@@ -254,3 +254,15 @@ the same code as before.
 
 **Expected:** A to C at `6144x1` is about 1.0x, inside the noise, with the same first loss as A (0.872188). `6144x8` is
 not measured again, because its code path did not change.
+
+**What happened (claim 11), 2027-01-01:** as expected. At `6144x1` the middle rates are 4.55 samples/s for A and 4.59 for
+C, a 1.01x ratio inside an 8.8% noise margin, so the kit reports 1.000. The first losses equal A's to the last digit, the
+log shows SDPA, and every check passed. Logs: `results/g5-a-to-c-x1-fixed`. The 0.80x in claim 9 belongs to the commit
+before this fix, `ba8b504f92c82d7777fc76df3137c7124a9c66e8`, and so does the 1.92x at `6144x8`, whose path did not change.
+
+### What Gate 5 taught me
+
+At batch 8, version C is 1.92x as fast as A. Packing gives 1.38x of that, and the rest comes from attention and scoring.
+At batch 1, C was 20% slower. Packing was not the cause: the change of attention and scoring hurt, because there was no
+padding to skip and the CPU had more small jobs to send. At batch 8 the limit is now the CPU, because the GPU has 3.3x
+less work and sometimes waits for it.
