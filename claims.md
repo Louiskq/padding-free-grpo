@@ -118,3 +118,11 @@ would make a step faster but use more memory. A gap in the GPU's row means the G
 
 From B to C the MLP gets faster, because it goes from every cell to only the real ones. Attention's comparing work does
 not, because B already skips the padding there: it is the same 44 cells out of 100 in both.
+
+### What Gate 4 taught me
+
+Version C switches on packing in the scoring step to remove the padding. Answers do not see each other because the token
+positions restart at 0 for each answer. B and C use the same attention and scoring, so B to C measures the packing alone,
+and the rest of A to C comes from attention and scoring. Speedups multiply: 1.8x overall with 1.2x from packing leaves
+1.5x for the rest. At batch size 1 packing changes nothing, since there is no padding, which fits my prediction. Breaking
+the code on purpose shows that the tests work, so the code cannot be secretly broken while they pass.
