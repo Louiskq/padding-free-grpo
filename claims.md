@@ -126,3 +126,25 @@ positions restart at 0 for each answer. B and C use the same attention and scori
 and the rest of A to C comes from attention and scoring. Speedups multiply: 1.8x overall with 1.2x from packing leaves
 1.5x for the rest. At batch size 1 packing changes nothing, since there is no padding, which fits my prediction. Breaking
 the code on purpose shows that the tests work, so the code cannot be secretly broken while they pass.
+
+## 5. A to C: everything together (Gate 5)
+
+**Written:** 2027-01-01, before any GPU run of versions B or C. **By:** Louis.
+**Setup:** `qwen3-4b-offline-grpo-1gpu`. C adds FlashAttention 3, the chunked fp32 scoring and packing to A.
+
+| Point | Predicted speedup |
+|---|---|
+| `6144x8` | 1.8x |
+| `6144x1` | 1.5x |
+
+With claim 2 (1.3x and 1.0x for B to C), this implies about 1.4x and 1.5x for A to B, attention plus scoring.
+
+## 6. The cheap GPU check (Gate 5)
+
+**Written:** 2027-01-01, before the check.
+**Setup:** versions B and C on the H200, 10 steps at each point. Version A's first loss was the same in all 8 Gate 0
+launches at each point: 0.114651 at `6144x8` and 0.872188 at `6144x1`.
+
+**Expected:** every first loss within 1% of A's. This could fail at `6144x8` with correct code: the loss there is small, so
+1% is only 0.0011, and both the attention and the scoring precision change. Changing the first answer of a packed batch
+should move no other answer's scores beyond rounding. With the position restarts removed on purpose, it should.
