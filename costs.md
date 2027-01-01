@@ -17,3 +17,5 @@ A GPU job asks for 8 cores and 64 GiB, so it costs $5.88/h. A CPU job asks for 4
 | 2027-01-01 | g5-gpu-check (H200) | 209 | $0.34 | $0.34 (estimate) | $5.23 |
 | 2027-01-01 | g5-drift (H200) | 215 | $0.35 | $0.35 (estimate) | $5.58 |
 | 2027-01-01 | g5-preview-1-a-to-c (H200), stopped by my time limit | 556 | $0.91 | $0.91 (estimate) | $6.49 |
+| 2027-01-01 | g5-a-to-c (H200), full comparison | 1683 | $2.75 | $2.75 (estimate) | $9.24 |
+| 2027-01-01 | g5-b-to-c (H200), full comparison | 1668 | $2.72 | $2.72 (estimate) | $11.96 |
