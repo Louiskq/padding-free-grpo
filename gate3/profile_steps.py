@@ -1,4 +1,4 @@
-"""Profiles training steps 7 to 9 of the benchmark row at batch size 8 with Halo's own profiler, outside the benchmark.
+"""Profiles training steps 7 to 9 of the benchmark row at batch size $BATCH (8 by default) with Halo's own profiler, outside the benchmark.
 Runs inside the Halo image on a GPU, after `compare.py data`.
 
 Two launches of the same steps, because recording costs CPU time:
@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROW, SEQ, BATCH = "qwen3-4b-offline-grpo-1gpu", 6144, 8
+ROW, SEQ, BATCH = "qwen3-4b-offline-grpo-1gpu", 6144, int(os.environ.get("BATCH", "8"))
 SCRIPT = "scripts/training/grpo/offline.py"
 
 

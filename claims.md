@@ -215,3 +215,12 @@ prints 1.000 for B to C at `6144x1` because the change is inside its margin, whi
 made very wide. B also passes the kit's checks against A at both points, on the launches these two runs saved. Peak
 memory is 31.5 to 31.6 GiB everywhere. Why batch 1 is slower is not known yet.
 Logs: `results/g5-a-to-c`, `results/g5-b-to-c`.
+
+## 10. Why C is slower at batch 1 (Gate 5)
+
+**Written:** 2027-01-01, before the profiles. **By:** Claude; Louis did not give a prediction.
+**Setup:** Gate 3's profile of steps 7 to 9, for C at `6144x8`, A at `6144x1` and C at `6144x1`.
+
+**Expected:** at `6144x1`, more of C's step is the GPU waiting for the CPU, because packing reads each row's length back
+from the GPU and builds the positions on the CPU, and a batch 1 step is too short to hide that. At `6144x8`, the MLP's
+time falls by about the padding share, 56%, and attention's by more than in A.
