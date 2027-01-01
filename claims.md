@@ -273,3 +273,9 @@ less work and sometimes waits for it.
 README gave the result it should reproduce, 1.38x, before the run.
 **What happened, 2027-01-01:** 1.36x, with a 3.9% noise margin and every check passing. This is also the first
 measurement at `6144x8` of the code with the batch 1 fix. Logs: `results/g6-reproduce-clean-clone`.
+
+### What Gate 6 taught me
+
+Removing half the tokens does not double the speed, because some of the training, like the optimizer and CPU tasks, is not
+related to padding at all. Packing does not help with batches of one, where there is no padding, or when the GPU is
+constantly waiting for the CPU. We do not know if the result holds up beyond the number of steps we tested.

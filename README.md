@@ -99,3 +99,6 @@ check passing. The first measurement was 1.38x. Its output is in `results/g6-rep
 | [`gate4/tests.md`](gate4/tests.md) | The tests, and the bugs they were shown to catch |
 | [`ideas.md`](ideas.md) | What I would try next |
 | [`transcripts/`](transcripts) | The working sessions. I made the predictions and decisions; Claude Code wrote the code and ran the jobs |
+
+The files in `patches/` change [Halo](https://github.com/whitecircle/halo), copyright White Circle, PBC, and fall under the
+[Halo License](patches/LICENSE).
